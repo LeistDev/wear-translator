@@ -85,9 +85,15 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Design
 
-The UI uses native Wear OS Material 3 components with a dark, high-contrast palette and
-monospace labels inspired by the OpenCode brand guidelines (`#0C0C0C` background,
-`#161616` cards, `#FAFAFA` text, `#6B8FFF` accent).
+The UI uses native Wear OS Material 3 components with a dark, high-contrast palette, rounded
+corners and a monochrome OpenCode-style switch, inspired by the OpenCode app (`#0C0C0C`
+background, `#161616` cards, `#FAFAFA` text, `#6B8FFF` accent).
+
+Headings, buttons and labels use the official **OpenMono** typeface (OpenMono 1.001, built by
+Anomaly on Iosevka, SIL Open Font License 1.1). Body text and translations use the system
+sans-serif font so every language renders correctly. The font license is included in
+[`licenses/OpenMono-OFL.txt`](licenses/OpenMono-OFL.txt) and bundled in the APK under
+`assets/licenses/`.
 
 ## License
 
