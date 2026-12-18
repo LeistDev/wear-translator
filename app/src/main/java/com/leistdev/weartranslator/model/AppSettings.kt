@@ -20,10 +20,10 @@ data class AppSettings(
                 }
         } else if (target == source) {
             target =
-                if (source == LanguageCatalog.DEFAULT_SOURCE_CODE) {
-                    LanguageCatalog.DEFAULT_TARGET_CODE
-                } else {
+                if (source == LanguageCatalog.DEFAULT_TARGET_CODE) {
                     LanguageCatalog.DEFAULT_SOURCE_CODE
+                } else {
+                    LanguageCatalog.DEFAULT_TARGET_CODE
                 }
         }
         return copy(sourceLanguageCode = source, targetLanguageCode = target)
