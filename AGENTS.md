@@ -28,7 +28,7 @@
 |---|---|
 | Платформа | Wear OS 3+ (minSdk 30), только часы, standalone |
 | Язык и UI | Kotlin + Jetpack Compose for Wear OS (Material 3) |
-| Платформа сборки | Android SDK 37 (compileSdk 37), targetSdk 36, JDK 21, Gradle Wrapper 9.5.0, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Wear Compose 1.7.2 |
+| Платформа сборки | Android SDK 37 (compileSdk 37), targetSdk 36, JDK 21, Gradle Wrapper 9.6.0, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Wear Compose 1.7.2 |
 | Перевод | Google ML Kit Translate (`com.google.mlkit:translate:17.0.3`), на устройстве |
 | Языки | Все языки ML Kit (таблица в разделе 8), по умолчанию Русский → Английский |
 | Ввод | Системная клавиатура часов + системное распознавание речи (RecognizerIntent) |
@@ -222,7 +222,7 @@ app/src/main/java/com/leistdev/weartranslator/
   - `com.google.mlkit:translate:17.0.3`
   - тесты: `junit:junit:4.13.2`, `org.jetbrains.kotlinx:kotlinx-coroutines-test`
   - Версии проверены по Google Maven в декабре 2026. Если сборка ругается на несовместимость AGP/Gradle/Kotlin/Compose — подобрать актуальные стабильные совместимые версии (не alpha/beta) и зафиксировать изменение здесь.
-- **Gradle:** Kotlin DSL (`build.gradle.kts`), version catalog `gradle/libs.versions.toml`, wrapper Gradle 9.5.0 (дистрибутив уже есть в кэше `~/.gradle/wrapper/dists/gradle-9.5.0-all`). `compileSdk = 37`, `targetSdk = 36`, `minSdk = 30`. **Важно:** Wear Compose Material3 1.7.x требует `compileSdk >= 37` и AGP >= 9.1; платформу `android-37` нужно доустановить в Android SDK, если её ещё нет (`sdkmanager "platforms;android-37"`). JVM target — совместимый с AGP 9.x/Kotlin (обычно 17; проверить при настройке). `applicationId = "com.leistdev.weartranslator"`. При настройке сборки на AGP 9 загрузить скилл `agp-9-upgrade` (в AGP 9 встроенная поддержка Kotlin и новый DSL).
+- **Gradle:** Kotlin DSL (`build.gradle.kts`), version catalog `gradle/libs.versions.toml`, wrapper Gradle 9.6.0 (AGP 9.5.3 требует Gradle >= 9.6.0; дистрибутив скачивается wrapper'ом при первой сборке; старый кэш `gradle-9.5.0-all` не подходит). `compileSdk = 37`, `targetSdk = 36`, `minSdk = 30`. **Важно:** Wear Compose Material3 1.7.x требует `compileSdk >= 37` и AGP >= 9.1; платформу `android-37` нужно доустановить в Android SDK, если её ещё нет (`sdkmanager "platforms;android-37"`). JVM target — совместимый с AGP 9.x/Kotlin (обычно 17; проверить при настройке). `applicationId = "com.leistdev.weartranslator"`. При настройке сборки на AGP 9 загрузить скилл `agp-9-upgrade` (в AGP 9 встроенная поддержка Kotlin и новый DSL).
 - **Манифест:** `<uses-feature android:name="android.hardware.type.watch" android:required="true" />`, `<meta-data android:name="com.google.android.wearable.standalone" android:value="true" />`, разрешение `android.permission.INTERNET`. Activity — launcher, тема Wear OS (тёмный фон, без ActionBar). Не добавлять `RECORD_AUDIO` без реальной записи звука.
 - **DataStore Preferences:** ключи, например, `source_language` (default `"ru"`), `target_language` (default `"en"`), `voice_button_enabled` (default `true`). Читать при старте, отдавать в UI через `StateFlow`; при отсутствии/невалидном коде языка — откатываться на `ru`/`en`.
 - **ML Kit Translate:**
@@ -333,7 +333,7 @@ app/src/main/java/com/leistdev/weartranslator/
 - JDK 21: `C:\Users\User\jdk-21` (`JAVA_HOME` задан), `java`/`javac` доступны.
 - Android SDK: `C:\Users\User\android-sdk` (`ANDROID_HOME`/`ANDROID_SDK_ROOT` заданы): платформы `android-35`, `android-36` (нужную для Wear Compose 1.7.x платформу `android-37` доустановить через `sdkmanager`); build-tools `36.0.0`, `36.1.0`; `platform-tools` (`adb` в PATH); `cmdline-tools/latest`.
 - Android CLI: установлен в `C:\Users\User\android-cli\android.exe`, папка добавлена в пользовательский `PATH` (в новых терминалах команда `android` доступна; в текущей сессии при необходимости использовать полный путь). Позволяет ставить компоненты SDK, устанавливать APK, рендерить Compose-превью без Android Studio/эмулятора (`android preview`), смотреть экран часов и др. Инструкции — в скилле `android-cli`.
-- Глобального `gradle` нет — использовать Gradle Wrapper (`gradlew.bat`). В кэше уже есть дистрибутив `gradle-9.5.0-all`.
+- Глобального `gradle` нет — использовать Gradle Wrapper (`gradlew.bat`). Для AGP 9.5.3 нужен Gradle 9.6.0 (скачается wrapper'ом при первой сборке).
 - Рабочая папка: `C:\Users\User\Desktop\wear-translator`.
 - Тестовое устройство: Samsung Galaxy Watch 7 владельца, отладка по Wi-Fi (adb wireless debugging). Эмулятор не использовать.
 - Настройки памяти Gradle для слабого ПК (`gradle.properties`): например `org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8`, `kotlin.daemon.jvmargs=-Xmx1024m`, `org.gradle.parallel=false`, `org.gradle.workers.max=2`, `android.useAndroidX=true`. Если сборка падает по памяти — уменьшить heap/воркеры, а не отключать тесты.

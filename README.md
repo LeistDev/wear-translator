@@ -1,1 +1,88 @@
-# wear-translator
+# Wear Translator
+
+English | [Русский](README.ru.md)
+
+A free, open-source, standalone translator for Wear OS smartwatches. Pick a language pair,
+type text on the watch keyboard or dictate it with voice input, then tap **Translate**.
+Translation runs entirely on the watch using Google ML Kit — no accounts, no ads, no analytics.
+
+## Features
+
+- **On-device translation** powered by Google ML Kit Translate (59 languages).
+- **Any language pair**: choose source and target languages manually, swap them with one tap.
+- **Text input** with the watch keyboard and a quick clear button.
+- **Voice input** through the watch's system speech recognizer (result goes into the text field; translation still starts with the button).
+- **Automatic model download** on first use of a language pair (~30 MB per language, any network, with a clear loading state and friendly errors).
+- **Single setting**: hide or show the voice input button on the main screen.
+- **Bilingual UI**: English and Russian, following the watch system language.
+- **Offline after models are downloaded.**
+
+## Installation
+
+Grab the latest APK from [GitHub Releases](../../releases) once available.
+
+### Installing on a Wear OS watch via adb
+
+1. Enable **Developer options → ADB debugging → Wireless debugging** on the watch.
+2. Pair the computer with the watch (once):
+   ```powershell
+   adb pair WATCH_IP:PAIRING_PORT
+   ```
+3. Connect using the IP and **connection** port shown in Wireless debugging:
+   ```powershell
+   adb connect WATCH_IP:CONNECTION_PORT
+   adb devices
+   ```
+4. Install the APK:
+   ```powershell
+   adb install -r wear-translator-vX.Y.Z.apk
+   ```
+
+The watch and computer must be on the same Wi-Fi network (or connected through a phone hotspot).
+Wear OS 3 or newer is required.
+
+## Building from source
+
+Requirements: JDK 21 and Android SDK with platform `android-37.0` (compileSdk 37).
+
+Windows (PowerShell):
+
+```powershell
+.\gradlew.bat assembleDebug
+.\gradlew.bat testDebugUnitTest
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+```
+
+Linux/macOS:
+
+```bash
+./gradlew assembleDebug
+./gradlew testDebugUnitTest
+```
+
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Tech stack
+
+- Kotlin + Jetpack Compose for Wear OS Material 3
+- Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`)
+- Google ML Kit Translate (on-device models)
+- DataStore Preferences for the selected languages and the single voice-button setting
+- System `RecognizerIntent` for speech-to-text
+
+## Privacy
+
+- Translation happens on the watch. Your text is not sent to any server.
+- No accounts, no ads, no analytics, no crash reporters.
+- Internet access is used only to download ML Kit language models.
+- Voice input is handled by the watch's system speech recognizer; its online/offline behavior depends on the watch and its system apps.
+
+## Design
+
+The UI uses native Wear OS Material 3 components with a dark, high-contrast palette and
+monospace labels inspired by the OpenCode brand guidelines (`#0C0C0C` background,
+`#161616` cards, `#FAFAFA` text, `#6B8FFF` accent).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
