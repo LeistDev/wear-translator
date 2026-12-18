@@ -1,0 +1,10 @@
+package com.leistdev.weartranslator.navigation
+
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+@Serializable data object MainRoute : NavKey
+
+@Serializable data class LanguagePickerRoute(val forSource: Boolean) : NavKey
+
+@Serializable data object SettingsRoute : NavKey
