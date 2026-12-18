@@ -1,6 +1,5 @@
 package com.leistdev.weartranslator.data
 
-import com.leistdev.weartranslator.model.LanguageCatalog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

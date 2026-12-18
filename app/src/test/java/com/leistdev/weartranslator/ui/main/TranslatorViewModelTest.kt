@@ -2,10 +2,10 @@ package com.leistdev.weartranslator.ui.main
 
 import com.leistdev.weartranslator.data.FakeSettingsRepository
 import com.leistdev.weartranslator.data.FakeTranslationEngine
+import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.data.TranslationOutcome
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.AppSettings
-import com.leistdev.weartranslator.model.LanguageCatalog
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
