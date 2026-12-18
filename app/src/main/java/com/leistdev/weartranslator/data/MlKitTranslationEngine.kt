@@ -123,7 +123,7 @@ class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) : Tr
     }
 
     private suspend fun Task<*>.awaitCompletion() {
-        suspendCancellableCoroutine { continuation ->
+        return suspendCancellableCoroutine { continuation ->
             addOnCompleteListener { task ->
                 if (!continuation.isActive) return@addOnCompleteListener
                 if (task.isSuccessful) {
@@ -138,7 +138,7 @@ class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) : Tr
     }
 
     private suspend fun <T> Task<T>.awaitResult(): T {
-        suspendCancellableCoroutine { continuation ->
+        return suspendCancellableCoroutine { continuation ->
             addOnCompleteListener { task ->
                 if (!continuation.isActive) return@addOnCompleteListener
                 if (task.isSuccessful) {
