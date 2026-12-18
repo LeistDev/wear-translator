@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Переводчик</string>
+
+    <string name="input_placeholder">Введите текст</string>
+    <string name="translate_button">Перевести</string>
+    <string name="voice_input">Голосовой ввод</string>
+    <string name="voice_prompt">Скажите фразу</string>
+    <string name="clear_input">Очистить текст</string>
+    <string name="swap_languages">Поменять языки</string>
+    <string name="source_language_label">С языка</string>
+    <string name="target_language_label">На язык</string>
+
+    <string name="pick_source_title">Исходный язык</string>
+    <string name="pick_target_title">Язык перевода</string>
+    <string name="selected_language">Выбран</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="voice_button_setting">Кнопка голосового ввода</string>
+    <string name="voice_button_setting_description">Показывать микрофон на главном экране</string>
+
+    <string name="downloading_language">Скачиваю язык… (~30 МБ)</string>
+    <string name="translating">Перевожу…</string>
+    <string name="translation_label">Перевод</string>
+    <string name="error_label">Ошибка</string>
+
+    <string name="error_no_internet">Нет подключения к интернету. Подключите сеть и попробуйте ещё раз.</string>
+    <string name="error_download_failed">Не удалось скачать язык. Проверьте подключение и попробуйте ещё раз.</string>
+    <string name="error_translation_failed">Не удалось перевести. Попробуйте ещё раз.</string>
+    <string name="error_voice_unavailable">Голосовой ввод недоступен на этих часах. Его можно скрыть в настройках.</string>
+    <string name="error_voice_not_recognized">Не удалось распознать речь. Попробуйте ещё раз.</string>
+</resources>

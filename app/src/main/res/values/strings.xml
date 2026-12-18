@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Translator</string>
+
+    <string name="input_placeholder">Enter text</string>
+    <string name="translate_button">Translate</string>
+    <string name="voice_input">Voice input</string>
+    <string name="voice_prompt">Say a phrase</string>
+    <string name="clear_input">Clear text</string>
+    <string name="swap_languages">Swap languages</string>
+    <string name="source_language_label">From</string>
+    <string name="target_language_label">To</string>
+
+    <string name="pick_source_title">Source language</string>
+    <string name="pick_target_title">Target language</string>
+    <string name="selected_language">Selected</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="voice_button_setting">Voice input button</string>
+    <string name="voice_button_setting_description">Show microphone on the main screen</string>
+
+    <string name="downloading_language">Downloading language… (~30 MB)</string>
+    <string name="translating">Translating…</string>
+    <string name="translation_label">Translation</string>
+    <string name="error_label">Error</string>
+
+    <string name="error_no_internet">No internet connection. Connect and try again.</string>
+    <string name="error_download_failed">Couldn\'t download the language. Check your connection and try again.</string>
+    <string name="error_translation_failed">Translation failed. Try again.</string>
+    <string name="error_voice_unavailable">Voice input isn\'t available on this watch. You can hide it in settings.</string>
+    <string name="error_voice_not_recognized">Couldn\'t recognize speech. Try again.</string>
+</resources>
