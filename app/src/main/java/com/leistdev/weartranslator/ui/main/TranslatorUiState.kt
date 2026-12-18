@@ -1,0 +1,34 @@
+package com.leistdev.weartranslator.ui.main
+
+import com.leistdev.weartranslator.data.LanguageCatalog
+import com.leistdev.weartranslator.model.AppError
+import com.leistdev.weartranslator.model.Language
+
+sealed interface TranslationState {
+    data object Idle : TranslationState
+
+    data object DownloadingModel : TranslationState
+
+    data object Translating : TranslationState
+
+    data class Success(val translatedText: String) : TranslationState
+
+    data class Error(val error: AppError) : TranslationState
+}
+
+data class TranslatorUiState(
+    val sourceLanguage: Language = LanguageCatalog.defaultSource,
+    val targetLanguage: Language = LanguageCatalog.defaultTarget,
+    val voiceButtonEnabled: Boolean = true,
+    val inputText: String = "",
+    val translationState: TranslationState = TranslationState.Idle,
+    val resultScrollRequest: Int = 0,
+) {
+    val isBusy: Boolean
+        get() =
+            translationState is TranslationState.DownloadingModel ||
+                translationState is TranslationState.Translating
+
+    val canTranslate: Boolean
+        get() = inputText.isNotBlank() && !isBusy
+}
