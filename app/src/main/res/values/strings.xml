@@ -16,8 +16,8 @@
     <string name="selected_language">Selected</string>
 
     <string name="settings_title">Settings</string>
-    <string name="voice_button_setting">Voice input button</string>
-    <string name="voice_button_setting_description">Show microphone on the main screen</string>
+    <string name="voice_button_setting">Mic button</string>
+    <string name="voice_button_setting_description">Show on main screen</string>
 
     <string name="downloading_language">Downloading language… (~30 MB)</string>
     <string name="translating">Translating…</string>

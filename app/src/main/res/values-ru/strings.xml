@@ -16,8 +16,8 @@
     <string name="selected_language">Выбран</string>
 
     <string name="settings_title">Настройки</string>
-    <string name="voice_button_setting">Кнопка голосового ввода</string>
-    <string name="voice_button_setting_description">Показывать микрофон на главном экране</string>
+    <string name="voice_button_setting">Кнопка микрофона</string>
+    <string name="voice_button_setting_description">Показывать на экране</string>
 
     <string name="downloading_language">Скачиваю язык… (~30 МБ)</string>
     <string name="translating">Перевожу…</string>
