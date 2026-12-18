@@ -43,7 +43,7 @@ Wear OS 3 or newer is required.
 
 ## Building from source
 
-Requirements: JDK 21 and Android SDK with platform `android-37.0` (compileSdk 37).
+Requirements: JDK 21 and Android SDK with platform `android-37.1` (compileSdk 37.1).
 
 Windows (PowerShell):
 

@@ -44,7 +44,7 @@
 
 ## Сборка из исходников
 
-Нужны JDK 21 и Android SDK с платформой `android-37.0` (compileSdk 37).
+Нужны JDK 21 и Android SDK с платформой `android-37.1` (compileSdk 37.1).
 
 Windows (PowerShell):
 

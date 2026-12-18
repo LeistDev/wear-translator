@@ -28,13 +28,13 @@
 |---|---|
 | Платформа | Wear OS 3+ (minSdk 30), только часы, standalone |
 | Язык и UI | Kotlin + Jetpack Compose for Wear OS (Material 3) |
-| Платформа сборки | Android SDK 37 (compileSdk 37), targetSdk 36, JDK 21, Gradle Wrapper 9.6.0, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Wear Compose 1.7.2 |
+| Платформа сборки | Android SDK 37.1 (compileSdk 37 + compileSdkMinor 1), targetSdk 36, JDK 21, Gradle Wrapper 9.6.0, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Wear Compose 1.7.2 |
 | Перевод | Google ML Kit Translate (`com.google.mlkit:translate:17.0.3`), на устройстве |
 | Языки | Все языки ML Kit (таблица в разделе 8), по умолчанию Русский → Английский |
 | Ввод | Системная клавиатура часов + системное распознавание речи (RecognizerIntent) |
 | Озвучка (TTS) | Нет и в MVP не добавлять |
 | История / избранное | Нет и в MVP не добавлять |
-| Настройки | Один переключатель «Кнопка голосового ввода» (по умолчанию включён) |
+| Настройки | Один переключатель «Кнопка микрофона» (по умолчанию включён; скрывает/показывает кнопку микрофона на главном экране) |
 | Хранение | DataStore Preferences: выбранные языки и переключатель голоса |
 | Сеть | Только для скачивания языковых моделей ML Kit |
 | Язык интерфейса | Русский и английский по языку системы, запасной — английский |
@@ -214,7 +214,7 @@ app/src/main/java/com/leistdev/weartranslator/
   - `platform("androidx.compose:compose-bom:2026.12.00")`
   - `androidx.wear.compose:compose-material3:1.7.2`
   - `androidx.wear.compose:compose-foundation:1.7.2`
-  - `androidx.wear.compose:compose-navigation3` (актуальная стабильная версия, совместимая с Wear Compose 1.7.2; для нового проекта использовать Navigation 3, а не старый `compose-navigation`)
+  - `androidx.wear.compose:compose-navigation3:1.7.2` (для нового проекта использовать Navigation 3, а не старый `compose-navigation`; базовые `androidx.navigation3:navigation3-runtime` и `navigation3-ui` — стабильные 1.2.2, где есть `sceneStrategies`)
   - `androidx.wear.compose:compose-ui-tooling:1.7.2` (для превью `WearPreviewDevices`/`WearPreviewFontScales`)
   - `androidx.activity:activity-compose:1.13.0`
   - `androidx.lifecycle:lifecycle-viewmodel-compose` (актуальная стабильная версия, совместимая с BOM/AGP)
@@ -222,8 +222,8 @@ app/src/main/java/com/leistdev/weartranslator/
   - `com.google.mlkit:translate:17.0.3`
   - тесты: `junit:junit:4.13.2`, `org.jetbrains.kotlinx:kotlinx-coroutines-test`
   - Версии проверены по Google Maven в декабре 2026. Если сборка ругается на несовместимость AGP/Gradle/Kotlin/Compose — подобрать актуальные стабильные совместимые версии (не alpha/beta) и зафиксировать изменение здесь.
-- **Gradle:** Kotlin DSL (`build.gradle.kts`), version catalog `gradle/libs.versions.toml`, wrapper Gradle 9.6.0 (AGP 9.5.3 требует Gradle >= 9.6.0; дистрибутив скачивается wrapper'ом при первой сборке; старый кэш `gradle-9.5.0-all` не подходит). `compileSdk = 37`, `targetSdk = 36`, `minSdk = 30`. **Важно:** Wear Compose Material3 1.7.x требует `compileSdk >= 37` и AGP >= 9.1; платформу `android-37` нужно доустановить в Android SDK, если её ещё нет (`sdkmanager "platforms;android-37"`). JVM target — совместимый с AGP 9.x/Kotlin (обычно 17; проверить при настройке). `applicationId = "com.leistdev.weartranslator"`. При настройке сборки на AGP 9 загрузить скилл `agp-9-upgrade` (в AGP 9 встроенная поддержка Kotlin и новый DSL).
-- **Манифест:** `<uses-feature android:name="android.hardware.type.watch" android:required="true" />`, `<meta-data android:name="com.google.android.wearable.standalone" android:value="true" />`, разрешение `android.permission.INTERNET`. Activity — launcher, тема Wear OS (тёмный фон, без ActionBar). Не добавлять `RECORD_AUDIO` без реальной записи звука.
+- **Gradle:** Kotlin DSL (`build.gradle.kts`), version catalog `gradle/libs.versions.toml`, wrapper Gradle 9.6.0 (AGP 9.5.3 требует Gradle >= 9.6.0; дистрибутив скачивается wrapper'ом при первой сборке; старый кэш `gradle-9.5.0-all` не подходит). `compileSdk = 37`, `compileSdkMinor = 1`, `targetSdk = 36`, `minSdk = 30`. **Важно:** Wear Compose Material3 1.7.x требует `compileSdk >= 37`, а Compose BOM 2026.12.00 (Compose 1.13.x) требует уже `compileSdk >= 37.1` — поэтому установлена платформа `android-37.1` и задан `compileSdkMinor = 1`. AGP 9.5 поддерживает максимум API 37. JVM target — совместимый с AGP 9.x/Kotlin (обычно 17; проверить при настройке). `applicationId = "com.leistdev.weartranslator"`. При настройке сборки на AGP 9 загрузить скилл `agp-9-upgrade` (в AGP 9 встроенная поддержка Kotlin и новый DSL).
+- **Манифест:** `<uses-feature android:name="android.hardware.type.watch" android:required="true" />`, `<meta-data android:name="com.google.android.wearable.standalone" android:value="true" />`, разрешения `android.permission.INTERNET` и `android.permission.ACCESS_NETWORK_STATE` (обычное разрешение для проверки наличия сети, у пользователя не запрашивается), а также `<queries>` для `android.speech.action.RECOGNIZE_SPEECH`. Activity — launcher, тема Wear OS (тёмный фон, без ActionBar). Не добавлять `RECORD_AUDIO` без реальной записи звука.
 - **DataStore Preferences:** ключи, например, `source_language` (default `"ru"`), `target_language` (default `"en"`), `voice_button_enabled` (default `true`). Читать при старте, отдавать в UI через `StateFlow`; при отсутствии/невалидном коде языка — откатываться на `ru`/`en`.
 - **ML Kit Translate:**
   - `TranslatorOptions.Builder().setSourceLanguage(...).setTargetLanguage(...)`, `Translation.getClient(options)`.
@@ -250,7 +250,7 @@ app/src/main/java/com/leistdev/weartranslator/
 | Голос недоступен | Голосовой ввод недоступен на этих часах. Его можно скрыть в настройках. | Voice input isn't available on this watch. You can hide it in settings. |
 | Речь не распознана | Не удалось распознать речь. Попробуйте ещё раз. | Couldn't recognize speech. Try again. |
 | Настройки | Настройки | Settings |
-| Переключатель голоса | Кнопка голосового ввода | Voice input button |
+| Переключатель голоса | Кнопка микрофона | Mic button |
 | Экран выбора языка | Выберите язык | Choose language |
 
 ---
@@ -331,7 +331,7 @@ app/src/main/java/com/leistdev/weartranslator/
 
 - ОС: Windows 10 Pro (10.0.19045), слабый ноутбук HP Pavilion g6: AMD A8-4500M, **7.5 ГБ ОЗУ**. Android Studio и эмулятор не установлены и не запустятся — сборка и установка только из командной строки.
 - JDK 21: `C:\Users\User\jdk-21` (`JAVA_HOME` задан), `java`/`javac` доступны.
-- Android SDK: `C:\Users\User\android-sdk` (`ANDROID_HOME`/`ANDROID_SDK_ROOT` заданы): платформы `android-35`, `android-36` (нужную для Wear Compose 1.7.x платформу `android-37` доустановить через `sdkmanager`); build-tools `36.0.0`, `36.1.0`; `platform-tools` (`adb` в PATH); `cmdline-tools/latest`.
+- Android SDK: `C:\Users\User\android-sdk` (`ANDROID_HOME`/`ANDROID_SDK_ROOT` заданы): платформы `android-35`, `android-36`, `android-37.0`, `android-37.1`; build-tools `36.0.0`, `36.1.0`, `37.0.0`; `platform-tools` (`adb` в PATH); `cmdline-tools/latest`.
 - Android CLI: установлен в `C:\Users\User\android-cli\android.exe`, папка добавлена в пользовательский `PATH` (в новых терминалах команда `android` доступна; в текущей сессии при необходимости использовать полный путь). Позволяет ставить компоненты SDK, устанавливать APK, рендерить Compose-превью без Android Studio/эмулятора (`android preview`), смотреть экран часов и др. Инструкции — в скилле `android-cli`.
 - Глобального `gradle` нет — использовать Gradle Wrapper (`gradlew.bat`). Для AGP 9.5.3 нужен Gradle 9.6.0 (скачается wrapper'ом при первой сборке).
 - Рабочая папка: `C:\Users\User\Desktop\wear-translator`.
