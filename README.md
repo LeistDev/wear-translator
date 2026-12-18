@@ -17,6 +17,12 @@ Translation runs entirely on the watch using Google ML Kit — no accounts, no a
 - **Bilingual UI**: English and Russian, following the watch system language.
 - **Offline after models are downloaded.**
 
+## Screenshots
+
+| Main screen | Translation | Settings |
+|---|---|---|
+| ![Main screen](docs/screenshots/main.png) | ![Translation](docs/screenshots/translation.png) | ![Settings](docs/screenshots/settings.png) |
+
 ## Installation
 
 Grab the latest APK from [GitHub Releases](../../releases) once available.
