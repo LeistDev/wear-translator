@@ -28,7 +28,7 @@
 |---|---|
 | Платформа | Wear OS 3+ (minSdk 30), только часы, standalone |
 | Язык и UI | Kotlin + Jetpack Compose for Wear OS (Material 3) |
-| Платформа сборки | Android SDK 36, JDK 21, Gradle Wrapper 9.5.0, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Wear Compose 1.7.2 |
+| Платформа сборки | Android SDK 37 (compileSdk 37), targetSdk 36, JDK 21, Gradle Wrapper 9.5.0, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Wear Compose 1.7.2 |
 | Перевод | Google ML Kit Translate (`com.google.mlkit:translate:17.0.3`), на устройстве |
 | Языки | Все языки ML Kit (таблица в разделе 8), по умолчанию Русский → Английский |
 | Ввод | Системная клавиатура часов + системное распознавание речи (RecognizerIntent) |
@@ -97,7 +97,7 @@
 
 ## 5. Экраны и навигация
 
-Основа — официальные гайды Wear OS: `AppScaffold`, `ScreenScaffold`, `TransformingLazyColumn`, `SwipeDismissableNavHost` из `androidx.wear.compose:compose-navigation`, `TimeText` через ScreenScaffold, адаптивные отступы из `contentPadding`, поддержка колесика/безeля (rotary). Оптимизировано под круглый экран, но не ломается на других размерах и при увеличенном шрифте.
+Основа — официальные гайды Wear OS: `AppScaffold`, `ScreenScaffold`, `TransformingLazyColumn`, навигация Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`, `rememberSwipeDismissableSceneStrategy`), `TimeText` через ScreenScaffold, адаптивные отступы из `contentPadding`, поддержка колесика и жестов (rotary). Оптимизировано под круглый экран, но не ломается на других размерах и при увеличенном шрифте. Перед работой с Wear Compose обязательно загрузить скилл `wear-compose-m3` (см. раздел 15).
 
 ### 5.1. Главный экран (стартовый)
 
@@ -214,7 +214,7 @@ app/src/main/java/com/leistdev/weartranslator/
   - `platform("androidx.compose:compose-bom:2026.12.00")`
   - `androidx.wear.compose:compose-material3:1.7.2`
   - `androidx.wear.compose:compose-foundation:1.7.2`
-  - `androidx.wear.compose:compose-navigation:1.7.2`
+  - `androidx.wear.compose:compose-navigation3` (актуальная стабильная версия, совместимая с Wear Compose 1.7.2; для нового проекта использовать Navigation 3, а не старый `compose-navigation`)
   - `androidx.wear.compose:compose-ui-tooling:1.7.2` (для превью `WearPreviewDevices`/`WearPreviewFontScales`)
   - `androidx.activity:activity-compose:1.13.0`
   - `androidx.lifecycle:lifecycle-viewmodel-compose` (актуальная стабильная версия, совместимая с BOM/AGP)
@@ -222,7 +222,7 @@ app/src/main/java/com/leistdev/weartranslator/
   - `com.google.mlkit:translate:17.0.3`
   - тесты: `junit:junit:4.13.2`, `org.jetbrains.kotlinx:kotlinx-coroutines-test`
   - Версии проверены по Google Maven в декабре 2026. Если сборка ругается на несовместимость AGP/Gradle/Kotlin/Compose — подобрать актуальные стабильные совместимые версии (не alpha/beta) и зафиксировать изменение здесь.
-- **Gradle:** Kotlin DSL (`build.gradle.kts`), version catalog `gradle/libs.versions.toml`, wrapper Gradle 9.5.0 (дистрибутив уже есть в кэше `~/.gradle/wrapper/dists/gradle-9.5.0-all`). `compileSdk = 36`, `targetSdk = 36`, `minSdk = 30`. JVM target — совместимый с AGP 9.x/Kotlin (обычно 17; проверить при настройке). `applicationId = "com.leistdev.weartranslator"`.
+- **Gradle:** Kotlin DSL (`build.gradle.kts`), version catalog `gradle/libs.versions.toml`, wrapper Gradle 9.5.0 (дистрибутив уже есть в кэше `~/.gradle/wrapper/dists/gradle-9.5.0-all`). `compileSdk = 37`, `targetSdk = 36`, `minSdk = 30`. **Важно:** Wear Compose Material3 1.7.x требует `compileSdk >= 37` и AGP >= 9.1; платформу `android-37` нужно доустановить в Android SDK, если её ещё нет (`sdkmanager "platforms;android-37"`). JVM target — совместимый с AGP 9.x/Kotlin (обычно 17; проверить при настройке). `applicationId = "com.leistdev.weartranslator"`. При настройке сборки на AGP 9 загрузить скилл `agp-9-upgrade` (в AGP 9 встроенная поддержка Kotlin и новый DSL).
 - **Манифест:** `<uses-feature android:name="android.hardware.type.watch" android:required="true" />`, `<meta-data android:name="com.google.android.wearable.standalone" android:value="true" />`, разрешение `android.permission.INTERNET`. Activity — launcher, тема Wear OS (тёмный фон, без ActionBar). Не добавлять `RECORD_AUDIO` без реальной записи звука.
 - **DataStore Preferences:** ключи, например, `source_language` (default `"ru"`), `target_language` (default `"en"`), `voice_button_enabled` (default `true`). Читать при старте, отдавать в UI через `StateFlow`; при отсутствии/невалидном коде языка — откатываться на `ru`/`en`.
 - **ML Kit Translate:**
@@ -232,7 +232,7 @@ app/src/main/java/com/leistdev/weartranslator/
   - Хранить один актуальный `Translator`; при смене пары языков или очистке ViewModel вызывать `close()`, чтобы не течь памятью и не держать лишние модели.
   - Ошибки `MlKitException` (например, модель не скачана, нет сети) маппить в понятные сообщения. Точный процент скачивания недоступен — индикатор неопределённый.
 - **Голос:** `ActivityResultContracts.StartActivityForResult` + `Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)` с `EXTRA_LANGUAGE_MODEL = LANGUAGE_MODEL_FREE_FORM`, `EXTRA_LANGUAGE = sourceLanguage.code`, `EXTRA_PROMPT` = локализованная строка. Перед запуском проверить `intent.resolveActivity(packageManager) != null`; обработать `ActivityNotFoundException`, `RESULT_CANCELED`, пустой `EXTRA_RESULTS`. Текст результата вставлять в поле ввода (не автоперевод).
-- **Навигация:** `AppScaffold` + `rememberSwipeDismissableNavController()` + `SwipeDismissableNavHost` (маршруты: main, language picker с аргументом source/target, settings). Диалоги — не отдельные destinations (по гайдам Wear).
+- **Навигация:** `AppScaffold` + Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`, `NavDisplay`, `rememberSwipeDismissableSceneStrategy` / `SwipeDismissableSceneStrategy`; маршруты: main, language picker с аргументом source/target, settings). Точные API и примеры брать из скилла `wear-compose-m3` (`references/navigation3/SwipeDismissableSceneStrategySample.kt.md`). Диалоги — не отдельные destinations (по гайдам Wear).
 - **Производительность:** не делать тяжёлую работу в main thread; release-сборка с R8 (`isMinifyEnabled = true`, `isShrinkResources = true`) — после включения проверить работу ML Kit и голоса на часах. Бережно относиться к батарее: не держать бесконечные подписки, отменять корутины при уходе с экрана.
 
 ### 7.4. Примеры текстов (можно уточнять формулировки, смысл сохранять)
@@ -331,7 +331,8 @@ app/src/main/java/com/leistdev/weartranslator/
 
 - ОС: Windows 10 Pro (10.0.19045), слабый ноутбук HP Pavilion g6: AMD A8-4500M, **7.5 ГБ ОЗУ**. Android Studio и эмулятор не установлены и не запустятся — сборка и установка только из командной строки.
 - JDK 21: `C:\Users\User\jdk-21` (`JAVA_HOME` задан), `java`/`javac` доступны.
-- Android SDK: `C:\Users\User\android-sdk` (`ANDROID_HOME`/`ANDROID_SDK_ROOT` заданы): платформы `android-35`, `android-36`; build-tools `36.0.0`, `36.1.0`; `platform-tools` (`adb` в PATH); `cmdline-tools/latest`.
+- Android SDK: `C:\Users\User\android-sdk` (`ANDROID_HOME`/`ANDROID_SDK_ROOT` заданы): платформы `android-35`, `android-36` (нужную для Wear Compose 1.7.x платформу `android-37` доустановить через `sdkmanager`); build-tools `36.0.0`, `36.1.0`; `platform-tools` (`adb` в PATH); `cmdline-tools/latest`.
+- Android CLI: установлен в `C:\Users\User\android-cli\android.exe`, папка добавлена в пользовательский `PATH` (в новых терминалах команда `android` доступна; в текущей сессии при необходимости использовать полный путь). Позволяет ставить компоненты SDK, устанавливать APK, рендерить Compose-превью без Android Studio/эмулятора (`android preview`), смотреть экран часов и др. Инструкции — в скилле `android-cli`.
 - Глобального `gradle` нет — использовать Gradle Wrapper (`gradlew.bat`). В кэше уже есть дистрибутив `gradle-9.5.0-all`.
 - Рабочая папка: `C:\Users\User\Desktop\wear-translator`.
 - Тестовое устройство: Samsung Galaxy Watch 7 владельца, отладка по Wi-Fi (adb wireless debugging). Эмулятор не использовать.
@@ -432,3 +433,19 @@ adb logcat                            # смотреть логи при отл�
 - Не выдумывать процент скачивания модели ML Kit — API его не даёт.
 - Не делать один большой коммит в конце задачи и не забывать push.
 - Не ломать договорённости из этого файла молча: если что-то объективно невозможно или противоречит друг другу — объясни владельцу простыми словами и предложи вариант.
+
+---
+
+## 15. Установленные скиллы и Android CLI
+
+В проекте установлены официальные Android-скиллы от Google (репозиторий <https://github.com/android/skills>, лицензия Apache-2.0, текст лицензии — `.opencode/skills/android-skills-LICENSE.txt`). OpenCode подхватывает их автоматически из `.opencode/skills/`.
+
+- `wear-compose-m3` — главный скилл проекта. Загружать его перед любой задачей, связанной с UI Wear OS / Wear Compose Material 3: компоненты, примеры, превью, навигация, адаптивность. Содержит актуальные требования (Wear Compose 1.7.x требует `compileSdk >= 37`; для новой навигации — Navigation 3). Внутри есть готовые примеры `references/...` — использовать их как источник истины по API.
+- `android-cli` — инструкции по работе с установленным `android` CLI: SDK, сборка/установка/запуск, `android preview` (рендер Compose-превью в картинки без Android Studio и эмулятора), проверка экрана часов, список/установка скиллов.
+- `agp-9-upgrade` — правила и подводные камни AGP 9 (встроенный Kotlin, новый DSL, совместимость Gradle/JDK). Использовать при настройке и изменении Gradle-сборки.
+
+Правила работы со скиллами:
+- Файлы в `.opencode/skills/` — копии официальных скиллов; не редактировать их вручную (обновление перезапишет изменения). Если нужен свой вариант — скопировать под другим именем.
+- Перед изменением Wear UI или Gradle-сборки явно загрузить соответствующий скилл через инструмент `skill` (или упомянуть `@wear-compose-m3` / `@agp-9-upgrade` в задаче).
+- Если скилл рекомендует что-то, что расходится с этим файлом (например, требование `compileSdk 37`), приоритет у актуального официального скилла, а этот файл нужно обновить и сообщить владельцу.
+- Android CLI (`C:\Users\User\android-cli\android.exe`) добавлен в пользовательский PATH; при проблемах с запуском использовать полный путь. Для команд, меняющих SDK (установка `android-37`), достаточно `sdkmanager "platforms;android-37"` или `android sdk ...` по инструкции из скилла `android-cli`.
