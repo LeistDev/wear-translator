@@ -4,12 +4,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.Shapes
 
-/** Square-cornered OpenCode-inspired shapes; round icon buttons keep their own circular shape. */
+/**
+ * OpenCode-inspired rounded shapes. Cards and buttons use `large` (12 dp); compact controls
+ * use smaller radii. Round icon buttons keep their own circular shape.
+ */
 val TranslatorShapes: Shapes =
     Shapes(
-        extraSmall = RoundedCornerShape(0.dp),
-        small = RoundedCornerShape(0.dp),
-        medium = RoundedCornerShape(2.dp),
-        large = RoundedCornerShape(2.dp),
-        extraLarge = RoundedCornerShape(2.dp),
+        extraSmall = RoundedCornerShape(4.dp),
+        small = RoundedCornerShape(6.dp),
+        medium = RoundedCornerShape(8.dp),
+        large = RoundedCornerShape(12.dp),
+        extraLarge = RoundedCornerShape(16.dp),
     )
