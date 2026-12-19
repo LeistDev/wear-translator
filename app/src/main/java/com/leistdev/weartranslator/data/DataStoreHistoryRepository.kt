@@ -32,6 +32,14 @@ class DataStoreHistoryRepository(context: Context) : HistoryRepository {
         }
     }
 
+    override suspend fun setFavorite(entry: HistoryEntry, favorite: Boolean) {
+        dataStore.edit { preferences ->
+            val current = HistoryCodec.decode(preferences[Keys.HISTORY_JSON])
+            preferences[Keys.HISTORY_JSON] =
+                HistoryCodec.encode(HistoryCodec.setFavorite(current, entry, favorite))
+        }
+    }
+
     override suspend fun clear() {
         dataStore.edit { preferences -> preferences.remove(Keys.HISTORY_JSON) }
     }

@@ -16,6 +16,10 @@ class FakeHistoryRepository(initial: List<HistoryEntry> = emptyList()) : History
         state.value = HistoryCodec.addEntry(state.value, entry)
     }
 
+    override suspend fun setFavorite(entry: HistoryEntry, favorite: Boolean) {
+        state.value = HistoryCodec.setFavorite(state.value, entry, favorite)
+    }
+
     override suspend fun clear() {
         state.value = emptyList()
     }

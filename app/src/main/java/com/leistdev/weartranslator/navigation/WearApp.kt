@@ -18,6 +18,7 @@ import androidx.wear.compose.navigation3.rememberSwipeDismissableSceneStrategy
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.ui.about.AboutScreen
 import com.leistdev.weartranslator.ui.about.LicenseScreen
+import com.leistdev.weartranslator.ui.history.FavoritesScreen
 import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
 import com.leistdev.weartranslator.ui.main.MainScreen
@@ -34,6 +35,12 @@ fun WearApp(viewModel: TranslatorViewModel) {
     val uriHandler = LocalUriHandler.current
     val recentLanguages = state.recentLanguageCodes.mapNotNull { LanguageCatalog.byCode(it) }
     val favoriteLanguages = state.favoriteLanguageCodes.mapNotNull { LanguageCatalog.byCode(it) }
+
+    fun returnToMain() {
+        while (backStack.size > 1) {
+            backStack.removeLastOrNull()
+        }
+    }
 
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.stopSpeaking() }
 
@@ -60,6 +67,7 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             onVoiceUnavailable = viewModel::onVoiceUnavailable,
                             onSpeakInput = viewModel::onSpeakInput,
                             onSpeakResult = viewModel::onSpeakResult,
+                            onToggleResultFavorite = viewModel::onToggleResultFavorite,
                             onHistoryClick = { backStack.add(HistoryRoute) },
                             onSettingsClick = { backStack.add(SettingsRoute) },
                             modifier = Modifier.fillMaxSize(),
@@ -86,9 +94,22 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             history = state.history,
                             onEntryClick = { entry ->
                                 viewModel.onHistoryEntrySelected(entry)
-                                backStack.removeLastOrNull()
+                                returnToMain()
                             },
                             onClearHistory = viewModel::onClearHistory,
+                            onToggleFavorite = viewModel::onToggleHistoryFavorite,
+                            onFavoritesClick = { backStack.add(FavoritesRoute) },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    entry<FavoritesRoute> {
+                        FavoritesScreen(
+                            favorites = state.favoriteTranslations,
+                            onEntryClick = { entry ->
+                                viewModel.onHistoryEntrySelected(entry)
+                                returnToMain()
+                            },
+                            onToggleFavorite = viewModel::onToggleHistoryFavorite,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }

@@ -2,6 +2,8 @@ package com.leistdev.weartranslator.data
 
 import com.leistdev.weartranslator.model.HistoryEntry
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HistoryCodecTest {
@@ -48,6 +50,42 @@ class HistoryCodecTest {
         val duplicateUpdated = entry(3)
         val deduped = HistoryCodec.addEntry(withSecond, duplicateUpdated)
         assertEquals(listOf(duplicateUpdated, second), deduped)
+    }
+
+    @Test
+    fun favorites_roundTripAndMissingFieldDefaultsToFalse() {
+        val favorite = entry(1).copy(favorite = true)
+
+        assertEquals(listOf(favorite), HistoryCodec.decode(HistoryCodec.encode(listOf(favorite))))
+
+        val legacyJson =
+            "[{\"createdAtMillis\":5,\"sourceLanguageCode\":\"ru\",\"targetLanguageCode\":\"en\"," +
+                "\"sourceText\":\"Да\",\"translatedText\":\"Yes\"}]"
+        val legacy = HistoryCodec.decode(legacyJson)
+        assertEquals(1, legacy.size)
+        assertFalse(legacy.single().favorite)
+    }
+
+    @Test
+    fun addEntry_keepsFavoriteFlagOfRepeatedTranslation() {
+        val favorite = entry(1).copy(favorite = true)
+
+        val result = HistoryCodec.addEntry(listOf(favorite), entry(2))
+
+        assertEquals(1, result.size)
+        assertEquals(2L, result.single().createdAtMillis)
+        assertTrue(result.single().favorite)
+    }
+
+    @Test
+    fun setFavorite_updatesOnlyMatchingEntry() {
+        val first = entry(1)
+        val second = entry(2, source = "Пока", translated = "Bye")
+
+        val updated = HistoryCodec.setFavorite(listOf(first, second), first, true)
+
+        assertTrue(updated[0].favorite)
+        assertFalse(updated[1].favorite)
     }
 
     @Test

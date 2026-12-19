@@ -9,4 +9,5 @@ data class HistoryEntry(
     val targetLanguageCode: String,
     val sourceText: String,
     val translatedText: String,
+    val favorite: Boolean = false,
 )

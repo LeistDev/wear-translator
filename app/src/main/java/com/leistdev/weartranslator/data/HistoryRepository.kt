@@ -8,5 +8,7 @@ interface HistoryRepository {
 
     suspend fun addEntry(entry: HistoryEntry)
 
+    suspend fun setFavorite(entry: HistoryEntry, favorite: Boolean)
+
     suspend fun clear()
 }

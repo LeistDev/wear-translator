@@ -1,12 +1,16 @@
 package com.leistdev.weartranslator.ui.history
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -17,6 +21,8 @@ import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.Card
 import androidx.wear.compose.material3.CardDefaults
 import androidx.wear.compose.material3.FilledTonalButton
+import androidx.wear.compose.material3.Icon
+import androidx.wear.compose.material3.IconButton
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.ListHeaderDefaults
 import androidx.wear.compose.material3.MaterialTheme
@@ -29,11 +35,17 @@ import com.leistdev.weartranslator.R
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.HistoryEntry
 
+internal fun historyEntryKey(entry: HistoryEntry): String =
+    "${entry.createdAtMillis}-${entry.sourceLanguageCode}-${entry.targetLanguageCode}-" +
+        "${entry.sourceText.hashCode()}-${entry.translatedText.hashCode()}"
+
 @Composable
 fun HistoryScreen(
     history: List<HistoryEntry>,
     onEntryClick: (HistoryEntry) -> Unit,
     onClearHistory: () -> Unit,
+    onToggleFavorite: (HistoryEntry) -> Unit,
+    onFavoritesClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val columnState = rememberTransformingLazyColumnState()
@@ -59,6 +71,31 @@ fun HistoryScreen(
                     Text(text = stringResource(R.string.history_title))
                 }
             }
+            item(key = "favorites") {
+                FilledTonalButton(
+                    onClick = onFavoritesClick,
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .transformedHeight(this, transformationSpec)
+                            .minimumVerticalContentPadding(
+                                ButtonDefaults.minimumVerticalListContentPadding,
+                            ),
+                    transformation = SurfaceTransformation(transformationSpec),
+                    icon = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_star_filled),
+                            contentDescription = null,
+                        )
+                    },
+                    label = {
+                        Text(
+                            text = stringResource(R.string.favorite_translations_title),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                )
+            }
             if (history.isEmpty()) {
                 item(key = "empty") {
                     Card(
@@ -82,10 +119,11 @@ fun HistoryScreen(
                     }
                 }
             } else {
-                items(history, key = { it.createdAtMillis }) { entry ->
+                items(history, key = { historyEntryKey(it) }) { entry ->
                     HistoryCard(
                         entry = entry,
                         onClick = { onEntryClick(entry) },
+                        onToggleFavorite = { onToggleFavorite(entry) },
                         modifier =
                             Modifier.fillMaxWidth()
                                 .transformedHeight(this, transformationSpec)
@@ -120,9 +158,10 @@ fun HistoryScreen(
 }
 
 @Composable
-private fun HistoryCard(
+internal fun HistoryCard(
     entry: HistoryEntry,
     onClick: () -> Unit,
+    onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier,
     transformation: SurfaceTransformation? = null,
 ) {
@@ -137,14 +176,40 @@ private fun HistoryCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = stringResource(R.string.history_pair, sourceName, targetName),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.secondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(modifier = Modifier.height(4.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.history_pair, sourceName, targetName),
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                IconButton(onClick = onToggleFavorite) {
+                    Icon(
+                        painter =
+                            painterResource(
+                                if (entry.favorite) R.drawable.ic_star_filled
+                                else R.drawable.ic_star,
+                            ),
+                        contentDescription =
+                            stringResource(
+                                if (entry.favorite) R.string.remove_from_favorites
+                                else R.string.add_to_favorites,
+                            ),
+                        modifier = Modifier.size(20.dp),
+                        tint =
+                            if (entry.favorite) {
+                                MaterialTheme.colorScheme.secondary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                    )
+                }
+            }
             Text(
                 text = entry.sourceText,
                 style = MaterialTheme.typography.bodyLarge,

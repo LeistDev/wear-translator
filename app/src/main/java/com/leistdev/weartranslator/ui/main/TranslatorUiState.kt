@@ -70,4 +70,23 @@ data class TranslatorUiState(
         get() =
             speakButtonMode.showsOutput &&
                 (translationState as? TranslationState.Success)?.translatedText?.isNotBlank() == true
+
+    /** History record matching the currently displayed successful translation, if any. */
+    val currentResultEntry: HistoryEntry?
+        get() {
+            val success = translationState as? TranslationState.Success ?: return null
+            val sourceText = inputText.trim()
+            return history.firstOrNull {
+                it.sourceLanguageCode == sourceLanguage.code &&
+                    it.targetLanguageCode == targetLanguage.code &&
+                    it.sourceText == sourceText &&
+                    it.translatedText == success.translatedText
+            }
+        }
+
+    val isResultFavorite: Boolean
+        get() = currentResultEntry?.favorite == true
+
+    val favoriteTranslations: List<HistoryEntry>
+        get() = history.filter { it.favorite }
 }

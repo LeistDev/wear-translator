@@ -17,6 +17,7 @@ import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.model.UiLanguage
 import com.leistdev.weartranslator.ui.about.AboutScreen
 import com.leistdev.weartranslator.ui.about.LicenseScreen
+import com.leistdev.weartranslator.ui.history.FavoritesScreen
 import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
 import com.leistdev.weartranslator.ui.main.DownloadedModelsState
@@ -45,6 +46,7 @@ fun MainScreenIdlePreview() {
             onVoiceClick = {},
             onSpeakInput = {},
             onSpeakResult = {},
+            onToggleResultFavorite = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -71,6 +73,7 @@ fun MainScreenResultPreview() {
             onVoiceClick = {},
             onSpeakInput = {},
             onSpeakResult = {},
+            onToggleResultFavorite = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -97,6 +100,7 @@ fun MainScreenErrorPreview() {
             onVoiceClick = {},
             onSpeakInput = {},
             onSpeakResult = {},
+            onToggleResultFavorite = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -124,6 +128,7 @@ fun MainScreenSpeechErrorPreview() {
             onVoiceClick = {},
             onSpeakInput = {},
             onSpeakResult = {},
+            onToggleResultFavorite = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -254,6 +259,8 @@ fun HistoryEmptyPreview() {
             history = emptyList(),
             onEntryClick = {},
             onClearHistory = {},
+            onToggleFavorite = {},
+            onFavoritesClick = {},
             modifier = Modifier.fillMaxSize(),
         )
     }
@@ -284,6 +291,54 @@ fun HistoryListPreview() {
                 ),
             onEntryClick = {},
             onClearHistory = {},
+            onToggleFavorite = {},
+            onFavoritesClick = {},
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun FavoritesEmptyPreview() {
+    PreviewScaffold {
+        FavoritesScreen(
+            favorites = emptyList(),
+            onEntryClick = {},
+            onToggleFavorite = {},
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun FavoritesListPreview() {
+    PreviewScaffold {
+        FavoritesScreen(
+            favorites =
+                listOf(
+                    HistoryEntry(
+                        createdAtMillis = 2L,
+                        sourceLanguageCode = "ru",
+                        targetLanguageCode = "en",
+                        sourceText = "Привет, как дела?",
+                        translatedText = "Hi, how are you?",
+                        favorite = true,
+                    ),
+                    HistoryEntry(
+                        createdAtMillis = 1L,
+                        sourceLanguageCode = "en",
+                        targetLanguageCode = "ru",
+                        sourceText = "Thank you",
+                        translatedText = "Спасибо",
+                        favorite = true,
+                    ),
+                ),
+            onEntryClick = {},
+            onToggleFavorite = {},
             modifier = Modifier.fillMaxSize(),
         )
     }

@@ -179,6 +179,58 @@ class TranslatorViewModelTest {
     }
 
     @Test
+    fun toggleHistoryFavorite_updatesStateAndRepository() {
+        val entry = HistoryEntry(10L, "de", "fr", "Hallo", "Bonjour")
+        historyRepository = FakeHistoryRepository(listOf(entry))
+        val viewModel = createViewModel()
+
+        viewModel.onToggleHistoryFavorite(entry)
+
+        assertTrue(viewModel.uiState.value.history.single().favorite)
+        assertTrue(historyRepository.entries.single().favorite)
+        assertEquals(1, viewModel.uiState.value.favoriteTranslations.size)
+
+        viewModel.onToggleHistoryFavorite(viewModel.uiState.value.history.single())
+
+        assertFalse(viewModel.uiState.value.history.single().favorite)
+        assertFalse(historyRepository.entries.single().favorite)
+        assertTrue(viewModel.uiState.value.favoriteTranslations.isEmpty())
+    }
+
+    @Test
+    fun toggleResultFavorite_marksResultAndHistory() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+
+        assertFalse(viewModel.uiState.value.isResultFavorite)
+
+        viewModel.onToggleResultFavorite()
+
+        assertTrue(viewModel.uiState.value.isResultFavorite)
+        assertTrue(historyRepository.entries.single().favorite)
+        assertEquals(1, viewModel.uiState.value.favoriteTranslations.size)
+
+        viewModel.onToggleResultFavorite()
+
+        assertFalse(viewModel.uiState.value.isResultFavorite)
+        assertFalse(historyRepository.entries.single().favorite)
+    }
+
+    @Test
+    fun historyFavorite_restoresFavoriteStateOnMainScreen() {
+        val entry = HistoryEntry(10L, "de", "fr", "Hallo", "Bonjour", favorite = true)
+        historyRepository = FakeHistoryRepository(listOf(entry))
+        val viewModel = createViewModel()
+
+        viewModel.onHistoryEntrySelected(entry)
+
+        assertTrue(viewModel.uiState.value.isResultFavorite)
+        assertEquals(listOf(entry), viewModel.uiState.value.favoriteTranslations)
+    }
+
+    @Test
     fun clearHistory_removesAllEntries() {
         engine.outcome = TranslationOutcome.Success("Hello")
         val viewModel = createViewModel()

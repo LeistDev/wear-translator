@@ -75,6 +75,7 @@ fun MainScreen(
     onVoiceUnavailable: () -> Unit,
     onSpeakInput: () -> Unit,
     onSpeakResult: () -> Unit,
+    onToggleResultFavorite: () -> Unit,
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -122,6 +123,7 @@ fun MainScreen(
         },
         onSpeakInput = onSpeakInput,
         onSpeakResult = onSpeakResult,
+        onToggleResultFavorite = onToggleResultFavorite,
         onHistoryClick = onHistoryClick,
         onSettingsClick = onSettingsClick,
         modifier = modifier,
@@ -139,6 +141,7 @@ fun MainScreenContent(
     onVoiceClick: () -> Unit,
     onSpeakInput: () -> Unit,
     onSpeakResult: () -> Unit,
+    onToggleResultFavorite: () -> Unit,
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -244,6 +247,8 @@ fun MainScreenContent(
                         showSpeakButton = state.showResultSpeakButton,
                         isSpeaking = state.speakingTarget == SpeakTarget.OUTPUT,
                         onSpeak = onSpeakResult,
+                        isFavorite = state.isResultFavorite,
+                        onToggleFavorite = onToggleResultFavorite,
                         modifier =
                             Modifier.fillMaxWidth()
                                 .transformedHeight(this, transformationSpec)
@@ -499,6 +504,8 @@ private fun ResultCard(
     showSpeakButton: Boolean,
     isSpeaking: Boolean,
     onSpeak: () -> Unit,
+    isFavorite: Boolean,
+    onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier,
     transformation: SurfaceTransformation? = null,
 ) {
@@ -553,6 +560,32 @@ private fun ResultCard(
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                    ) {
+                        IconButton(onClick = onToggleFavorite) {
+                            Icon(
+                                painter =
+                                    painterResource(
+                                        if (isFavorite) R.drawable.ic_star_filled
+                                        else R.drawable.ic_star,
+                                    ),
+                                contentDescription =
+                                    stringResource(
+                                        if (isFavorite) R.string.remove_from_favorites
+                                        else R.string.add_to_favorites,
+                                    ),
+                                tint =
+                                    if (isFavorite) {
+                                        MaterialTheme.colorScheme.secondary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
+                            )
+                        }
+                    }
                 }
                 is TranslationState.Error -> ErrorMessage(error = state.error)
             }

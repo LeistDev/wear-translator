@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.leistdev.weartranslator.data.HistoryCodec
 import com.leistdev.weartranslator.data.HistoryRepository
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.data.SettingsRepository
@@ -192,6 +193,46 @@ class TranslatorViewModel(
 
     fun onClearHistory() {
         viewModelScope.launch { historyRepository.clear() }
+    }
+
+    fun onToggleHistoryFavorite(entry: HistoryEntry) {
+        val newFavorite = !entry.favorite
+        _uiState.update { state ->
+            state.copy(history = HistoryCodec.setFavorite(state.history, entry, newFavorite))
+        }
+        viewModelScope.launch { historyRepository.setFavorite(entry, newFavorite) }
+    }
+
+    fun onToggleResultFavorite() {
+        val state = _uiState.value
+        val success = state.translationState as? TranslationState.Success ?: return
+        val sourceCode = state.sourceLanguage.code
+        val targetCode = state.targetLanguage.code
+        val sourceText = state.inputText.trim()
+        val existing =
+            state.history.firstOrNull {
+                it.sourceLanguageCode == sourceCode &&
+                    it.targetLanguageCode == targetCode &&
+                    it.sourceText == sourceText &&
+                    it.translatedText == success.translatedText
+            }
+        if (existing != null) {
+            onToggleHistoryFavorite(existing)
+            return
+        }
+        val entry =
+            HistoryEntry(
+                createdAtMillis = System.currentTimeMillis(),
+                sourceLanguageCode = sourceCode,
+                targetLanguageCode = targetCode,
+                sourceText = sourceText,
+                translatedText = success.translatedText,
+                favorite = true,
+            )
+        _uiState.update { current ->
+            current.copy(history = HistoryCodec.addEntry(current.history, entry))
+        }
+        viewModelScope.launch { historyRepository.addEntry(entry) }
     }
 
     fun refreshDownloadedModels() {
