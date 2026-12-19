@@ -26,7 +26,7 @@
 
 ## Установка
 
-Готовый APK появится в [GitHub Releases](../../releases). Release-сборки оптимизированы R8 и
+Скачай готовый APK в [GitHub Releases](../../releases). Release-сборки оптимизированы R8 и
 работают на часах заметно быстрее debug-версий.
 
 ### Установка на часы Wear OS через adb

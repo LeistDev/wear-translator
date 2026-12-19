@@ -25,8 +25,8 @@ Translation runs entirely on the watch using Google ML Kit — no accounts, no a
 
 ## Installation
 
-Grab the latest APK from [GitHub Releases](../../releases) once available. Release builds are
-optimized with R8 and are much faster on a watch than debug builds.
+Download the latest APK from [GitHub Releases](../../releases). Release builds are optimized
+with R8 and are much faster on a watch than debug builds.
 
 ### Installing on a Wear OS watch via adb
 
