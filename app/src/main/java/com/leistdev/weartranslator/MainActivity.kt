@@ -26,6 +26,7 @@ class MainActivity : ComponentActivity() {
                                 container.settingsRepository,
                                 container.historyRepository,
                                 container.translationEngine,
+                                container.textSpeaker,
                             ),
                     )
                 CompositionLocalProvider(

@@ -4,6 +4,7 @@ import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.Language
+import com.leistdev.weartranslator.model.SpeakButtonMode
 
 sealed interface TranslationState {
     data object Idle : TranslationState
@@ -17,16 +18,25 @@ sealed interface TranslationState {
     data class Error(val error: AppError) : TranslationState
 }
 
+/** Which speak button is currently playing. */
+enum class SpeakTarget {
+    INPUT,
+    OUTPUT,
+}
+
 data class TranslatorUiState(
     val sourceLanguage: Language = LanguageCatalog.defaultSource,
     val targetLanguage: Language = LanguageCatalog.defaultTarget,
     val voiceButtonEnabled: Boolean = true,
     val autoTranslateAfterVoice: Boolean = false,
+    val speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
     val recentLanguageCodes: List<String> = emptyList(),
     val favoriteLanguageCodes: List<String> = emptyList(),
     val history: List<HistoryEntry> = emptyList(),
     val inputText: String = "",
     val translationState: TranslationState = TranslationState.Idle,
+    val speechError: AppError? = null,
+    val speakingTarget: SpeakTarget? = null,
     val resultScrollRequest: Int = 0,
 ) {
     val isBusy: Boolean
@@ -36,4 +46,12 @@ data class TranslatorUiState(
 
     val canTranslate: Boolean
         get() = inputText.isNotBlank() && !isBusy
+
+    val showInputSpeakButton: Boolean
+        get() = speakButtonMode.showsInput && inputText.isNotBlank()
+
+    val showResultSpeakButton: Boolean
+        get() =
+            speakButtonMode.showsOutput &&
+                (translationState as? TranslationState.Success)?.translatedText?.isNotBlank() == true
 }

@@ -2,12 +2,14 @@ package com.leistdev.weartranslator.ui.main
 
 import com.leistdev.weartranslator.data.FakeHistoryRepository
 import com.leistdev.weartranslator.data.FakeSettingsRepository
+import com.leistdev.weartranslator.data.FakeTextSpeaker
 import com.leistdev.weartranslator.data.FakeTranslationEngine
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.data.TranslationOutcome
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.AppSettings
 import com.leistdev.weartranslator.model.HistoryEntry
+import com.leistdev.weartranslator.model.SpeakButtonMode
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,6 +29,7 @@ class TranslatorViewModelTest {
     private lateinit var repository: FakeSettingsRepository
     private lateinit var historyRepository: FakeHistoryRepository
     private lateinit var engine: FakeTranslationEngine
+    private lateinit var speaker: FakeTextSpeaker
 
     @Before
     fun setUp() {
@@ -34,6 +37,7 @@ class TranslatorViewModelTest {
         repository = FakeSettingsRepository()
         historyRepository = FakeHistoryRepository()
         engine = FakeTranslationEngine()
+        speaker = FakeTextSpeaker()
     }
 
     @After
@@ -41,7 +45,8 @@ class TranslatorViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun createViewModel() = TranslatorViewModel(repository, historyRepository, engine)
+    private fun createViewModel() =
+        TranslatorViewModel(repository, historyRepository, engine, speaker)
 
     @Test
     fun initialState_usesDefaults() {
@@ -52,11 +57,16 @@ class TranslatorViewModelTest {
         assertEquals("en", state.targetLanguage.code)
         assertTrue(state.voiceButtonEnabled)
         assertFalse(state.autoTranslateAfterVoice)
+        assertEquals(SpeakButtonMode.BOTH, state.speakButtonMode)
         assertEquals(emptyList<String>(), state.recentLanguageCodes)
         assertEquals(emptyList<String>(), state.favoriteLanguageCodes)
         assertEquals(emptyList<HistoryEntry>(), state.history)
         assertEquals("", state.inputText)
         assertEquals(TranslationState.Idle, state.translationState)
+        assertEquals(null, state.speechError)
+        assertEquals(null, state.speakingTarget)
+        assertFalse(state.showInputSpeakButton)
+        assertFalse(state.showResultSpeakButton)
         assertFalse(state.canTranslate)
     }
 
@@ -69,6 +79,7 @@ class TranslatorViewModelTest {
                     "fr",
                     voiceButtonEnabled = false,
                     autoTranslateAfterVoice = true,
+                    speakButtonMode = SpeakButtonMode.INPUT_ONLY,
                     recentLanguageCodes = listOf("de", "fr"),
                     favoriteLanguageCodes = listOf("fr"),
                 ),
@@ -81,6 +92,7 @@ class TranslatorViewModelTest {
         assertEquals("fr", state.targetLanguage.code)
         assertFalse(state.voiceButtonEnabled)
         assertTrue(state.autoTranslateAfterVoice)
+        assertEquals(SpeakButtonMode.INPUT_ONLY, state.speakButtonMode)
         assertEquals(listOf("de", "fr"), state.recentLanguageCodes)
         assertEquals(listOf("fr"), state.favoriteLanguageCodes)
         assertEquals(1, state.history.size)
@@ -407,5 +419,227 @@ class TranslatorViewModelTest {
 
         assertTrue(viewModel.uiState.value.autoTranslateAfterVoice)
         assertEquals(true, repository.lastSavedAutoTranslateAfterVoice)
+    }
+
+    @Test
+    fun speakInput_speaksTrimmedTextInSourceLanguage() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("  Привет  ")
+
+        viewModel.onSpeakInput()
+
+        assertEquals(FakeTextSpeaker.Call("Привет", "ru"), speaker.calls.single())
+        assertEquals(SpeakTarget.INPUT, viewModel.uiState.value.speakingTarget)
+        assertEquals(null, viewModel.uiState.value.speechError)
+        assertTrue(viewModel.uiState.value.showInputSpeakButton)
+    }
+
+    @Test
+    fun speakInput_blankInputDoesNothing() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("   ")
+
+        viewModel.onSpeakInput()
+
+        assertTrue(speaker.calls.isEmpty())
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+    }
+
+    @Test
+    fun speakResult_speaksTranslationInTargetLanguage() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+
+        viewModel.onSpeakResult()
+
+        assertEquals(FakeTextSpeaker.Call("Hello", "en"), speaker.calls.single())
+        assertEquals(SpeakTarget.OUTPUT, viewModel.uiState.value.speakingTarget)
+        assertTrue(viewModel.uiState.value.showResultSpeakButton)
+    }
+
+    @Test
+    fun speakResult_withoutSuccessDoesNothing() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+
+        viewModel.onSpeakResult()
+
+        assertTrue(speaker.calls.isEmpty())
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+    }
+
+    @Test
+    fun speakingSameButtonTwice_stopsPlayback() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onSpeakInput()
+
+        viewModel.onSpeakInput()
+
+        assertEquals(1, speaker.calls.size)
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+        assertTrue(speaker.stopCalls > 0)
+    }
+
+    @Test
+    fun speakingOtherButton_replacesPlayback() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+        viewModel.onSpeakInput()
+
+        viewModel.onSpeakResult()
+
+        assertEquals(
+            listOf(FakeTextSpeaker.Call("Привет", "ru"), FakeTextSpeaker.Call("Hello", "en")),
+            speaker.calls,
+        )
+        assertEquals(SpeakTarget.OUTPUT, viewModel.uiState.value.speakingTarget)
+    }
+
+    @Test
+    fun speechFinished_clearsSpeakingTarget() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onSpeakInput()
+        assertEquals(SpeakTarget.INPUT, viewModel.uiState.value.speakingTarget)
+
+        speaker.finishSpeaking()
+
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+    }
+
+    @Test
+    fun speechError_isShownAndDoesNotReplaceTranslationResult() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        speaker.speakError = AppError.SPEECH_UNAVAILABLE
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+        val scrollBefore = viewModel.uiState.value.resultScrollRequest
+
+        viewModel.onSpeakResult()
+
+        val state = viewModel.uiState.value
+        assertEquals(AppError.SPEECH_UNAVAILABLE, state.speechError)
+        assertEquals(TranslationState.Success("Hello"), state.translationState)
+        assertEquals(null, state.speakingTarget)
+        assertEquals(scrollBefore + 1, state.resultScrollRequest)
+    }
+
+    @Test
+    fun changingText_stopsSpeakingAndClearsSpeechError() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onSpeakInput()
+        assertEquals(SpeakTarget.INPUT, viewModel.uiState.value.speakingTarget)
+
+        viewModel.onInputTextChange("Пока")
+
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+        assertTrue(speaker.stopCalls > 0)
+
+        speaker.speakError = AppError.SPEECH_FAILED
+        viewModel.onSpeakInput()
+        assertEquals(AppError.SPEECH_FAILED, viewModel.uiState.value.speechError)
+
+        viewModel.onClearInput()
+        assertEquals(null, viewModel.uiState.value.speechError)
+    }
+
+    @Test
+    fun changingLanguages_stopsSpeaking() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onSpeakInput()
+        assertEquals(SpeakTarget.INPUT, viewModel.uiState.value.speakingTarget)
+
+        viewModel.onLanguageSelected(forSource = false, language = LanguageCatalog.byCode("fr")!!)
+
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+    }
+
+    @Test
+    fun swap_stopsSpeaking() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+        viewModel.onSpeakResult()
+
+        viewModel.onSwapLanguages()
+
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+    }
+
+    @Test
+    fun translate_stopsSpeaking() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onSpeakInput()
+
+        viewModel.onTranslate()
+
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+        assertTrue(speaker.stopCalls > 0)
+    }
+
+    @Test
+    fun historyEntrySelected_stopsSpeaking() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onSpeakInput()
+
+        viewModel.onHistoryEntrySelected(HistoryEntry(10L, "de", "fr", "Hallo", "Bonjour"))
+
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+    }
+
+    @Test
+    fun speakButtonModeChange_updatesStateAndPersists() {
+        val viewModel = createViewModel()
+
+        viewModel.onSpeakButtonModeChange(SpeakButtonMode.OUTPUT_ONLY)
+
+        assertEquals(SpeakButtonMode.OUTPUT_ONLY, viewModel.uiState.value.speakButtonMode)
+        assertEquals(SpeakButtonMode.OUTPUT_ONLY, repository.lastSavedSpeakButtonMode)
+        viewModel.onInputTextChange("Привет")
+        assertFalse(viewModel.uiState.value.showInputSpeakButton)
+        assertEquals(SpeakButtonMode.OUTPUT_ONLY, viewModel.uiState.value.speakButtonMode)
+    }
+
+    @Test
+    fun hidingActiveSpeakButton_stopsSpeaking() {
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onSpeakInput()
+        assertEquals(SpeakTarget.INPUT, viewModel.uiState.value.speakingTarget)
+
+        viewModel.onSpeakButtonModeChange(SpeakButtonMode.OUTPUT_ONLY)
+
+        assertEquals(null, viewModel.uiState.value.speakingTarget)
+        assertFalse(viewModel.uiState.value.showInputSpeakButton)
+    }
+
+    @Test
+    fun speakButtons_areVisibleOnlyWhenModeAndContentAllow() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+
+        assertTrue(viewModel.uiState.value.showInputSpeakButton)
+        assertTrue(viewModel.uiState.value.showResultSpeakButton)
+
+        viewModel.onSpeakButtonModeChange(SpeakButtonMode.INPUT_ONLY)
+        assertTrue(viewModel.uiState.value.showInputSpeakButton)
+        assertFalse(viewModel.uiState.value.showResultSpeakButton)
+
+        viewModel.onSpeakButtonModeChange(SpeakButtonMode.OFF)
+        assertFalse(viewModel.uiState.value.showInputSpeakButton)
+        assertFalse(viewModel.uiState.value.showResultSpeakButton)
     }
 }
