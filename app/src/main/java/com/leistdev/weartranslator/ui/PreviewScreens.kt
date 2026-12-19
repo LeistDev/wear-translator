@@ -4,10 +4,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.ui.tooling.preview.WearPreviewDevices
 import androidx.wear.compose.ui.tooling.preview.WearPreviewFontScales
+import com.leistdev.weartranslator.R
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.HistoryEntry
@@ -16,9 +18,12 @@ import com.leistdev.weartranslator.ui.about.AboutScreen
 import com.leistdev.weartranslator.ui.about.LicenseScreen
 import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
+import com.leistdev.weartranslator.ui.main.DownloadedModelsState
 import com.leistdev.weartranslator.ui.main.MainScreenContent
 import com.leistdev.weartranslator.ui.main.TranslationState
 import com.leistdev.weartranslator.ui.main.TranslatorUiState
+import com.leistdev.weartranslator.ui.models.ConfirmModelDeletionDialog
+import com.leistdev.weartranslator.ui.models.ModelsScreen
 import com.leistdev.weartranslator.ui.settings.SettingsScreen
 import com.leistdev.weartranslator.ui.settings.SpeakButtonModeDialog
 import com.leistdev.weartranslator.ui.theme.TranslatorTheme
@@ -168,6 +173,58 @@ fun SettingsSpeakModeDialogPreview() {
         SpeakButtonModeDialog(
             selectedMode = SpeakButtonMode.BOTH,
             onModeSelected = {},
+            onDismiss = {},
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun ModelsEmptyPreview() {
+    PreviewScaffold {
+        ModelsScreen(
+            state = DownloadedModelsState(loaded = true),
+            onRefresh = {},
+            onDeleteLanguage = {},
+            onDeleteAll = {},
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun ModelsListPreview() {
+    PreviewScaffold {
+        ModelsScreen(
+            state =
+                DownloadedModelsState(
+                    loaded = true,
+                    languages =
+                        listOfNotNull(
+                            LanguageCatalog.byCode("ru"),
+                            LanguageCatalog.byCode("de"),
+                        ),
+                ),
+            onRefresh = {},
+            onDeleteLanguage = {},
+            onDeleteAll = {},
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun ModelsDeleteDialogPreview() {
+    PreviewScaffold {
+        ConfirmModelDeletionDialog(
+            title = stringResource(R.string.delete_model_title, "Русский"),
+            text = stringResource(R.string.delete_model_text),
+            onConfirm = {},
             onDismiss = {},
         )
     }

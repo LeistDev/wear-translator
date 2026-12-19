@@ -49,6 +49,7 @@ fun SettingsScreen(
     onAutoTranslateAfterVoiceChange: (Boolean) -> Unit,
     speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
     onSpeakButtonModeChange: (SpeakButtonMode) -> Unit = {},
+    onModelsClick: () -> Unit = {},
     onAboutClick: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -108,6 +109,18 @@ fun SettingsScreen(
                     label = stringResource(R.string.speak_button_setting),
                     value = stringResource(speakButtonModeLabelRes(speakButtonMode)),
                     onClick = { showSpeakModeDialog = true },
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .minimumVerticalContentPadding(
+                                CardDefaults.minimumVerticalListContentPadding,
+                            ),
+                )
+            }
+            item(key = "downloaded_models") {
+                ChoiceSettingRow(
+                    label = stringResource(R.string.downloaded_models_title),
+                    value = stringResource(R.string.downloaded_models_description),
+                    onClick = onModelsClick,
                     modifier =
                         Modifier.fillMaxWidth()
                             .minimumVerticalContentPadding(

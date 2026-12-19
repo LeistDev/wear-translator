@@ -30,6 +30,22 @@
     <string name="speak_mode_output">Translation only</string>
     <string name="speak_mode_off">Hidden</string>
 
+    <string name="downloaded_models_title">Downloaded models</string>
+    <string name="downloaded_models_description">Remove unused models</string>
+    <string name="models_loading">Loading models…</string>
+    <string name="models_empty">No translation models downloaded</string>
+    <string name="models_translation_component">Translation model</string>
+    <string name="models_delete">Delete model</string>
+    <string name="models_delete_all">Delete all models</string>
+    <string name="models_deleting">Deleting…</string>
+    <string name="models_retry">Try again</string>
+    <string name="models_builtin_info">English is built into ML Kit and isn\'t stored as a downloaded model.</string>
+    <string name="models_tts_info">Speech output uses the watch\'s system text-to-speech engine and doesn\'t store models in the app, so there is nothing to delete for it.</string>
+    <string name="delete_model_title">Delete the %1$s model?</string>
+    <string name="delete_model_text">It will be downloaded again on the next translation with this language (~30 MB).</string>
+    <string name="delete_all_models_title">Delete all translation models?</string>
+    <string name="delete_all_models_text">All downloaded languages will be removed. They will be downloaded again on the next translation (~30 MB per language).</string>
+
     <string name="history_title">History</string>
     <string name="history_empty">No translations yet</string>
     <string name="history_clear">Clear history</string>

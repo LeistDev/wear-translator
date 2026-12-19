@@ -22,6 +22,7 @@ import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
 import com.leistdev.weartranslator.ui.main.MainScreen
 import com.leistdev.weartranslator.ui.main.TranslatorViewModel
+import com.leistdev.weartranslator.ui.models.ModelsScreen
 import com.leistdev.weartranslator.ui.settings.SettingsScreen
 
 private const val GITHUB_URL = "https://github.com/LeistDev/wear-translator"
@@ -101,7 +102,20 @@ fun WearApp(viewModel: TranslatorViewModel) {
                                 viewModel::onAutoTranslateAfterVoiceChange,
                             speakButtonMode = state.speakButtonMode,
                             onSpeakButtonModeChange = viewModel::onSpeakButtonModeChange,
+                            onModelsClick = {
+                                viewModel.refreshDownloadedModels()
+                                backStack.add(ModelsRoute)
+                            },
                             onAboutClick = { backStack.add(AboutRoute) },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    entry<ModelsRoute> {
+                        ModelsScreen(
+                            state = state.downloadedModels,
+                            onRefresh = viewModel::refreshDownloadedModels,
+                            onDeleteLanguage = viewModel::onDeleteDownloadedModel,
+                            onDeleteAll = viewModel::onDeleteAllDownloadedModels,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }

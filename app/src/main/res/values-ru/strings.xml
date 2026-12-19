@@ -30,6 +30,22 @@
     <string name="speak_mode_output">Только перевод</string>
     <string name="speak_mode_off">Скрыть</string>
 
+    <string name="downloaded_models_title">Скачанные модели</string>
+    <string name="downloaded_models_description">Удалить ненужные модели</string>
+    <string name="models_loading">Загружаю список…</string>
+    <string name="models_empty">Модели перевода не скачаны</string>
+    <string name="models_translation_component">Модель перевода</string>
+    <string name="models_delete">Удалить модель</string>
+    <string name="models_delete_all">Удалить все модели</string>
+    <string name="models_deleting">Удаляю…</string>
+    <string name="models_retry">Повторить</string>
+    <string name="models_builtin_info">Английский язык встроен в ML Kit и не хранится как скачанная модель.</string>
+    <string name="models_tts_info">Озвучка работает через системный синтезатор речи часов и не хранит модели в приложении, поэтому удалять её не нужно.</string>
+    <string name="delete_model_title">Удалить модель «%1$s»?</string>
+    <string name="delete_model_text">При следующем переводе с этим языком модель скачается заново (~30 МБ).</string>
+    <string name="delete_all_models_title">Удалить все модели перевода?</string>
+    <string name="delete_all_models_text">Все скачанные языки будут удалены. При следующем переводе модели скачаются заново (~30 МБ на язык).</string>
+
     <string name="history_title">История</string>
     <string name="history_empty">Переводов пока нет</string>
     <string name="history_clear">Очистить историю</string>
