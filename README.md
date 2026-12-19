@@ -25,7 +25,8 @@ Translation runs entirely on the watch using Google ML Kit — no accounts, no a
 
 ## Installation
 
-Grab the latest APK from [GitHub Releases](../../releases) once available.
+Grab the latest APK from [GitHub Releases](../../releases) once available. Release builds are
+optimized with R8 and are much faster on a watch than debug builds.
 
 ### Installing on a Wear OS watch via adb
 
@@ -66,7 +67,10 @@ Linux/macOS:
 ./gradlew testDebugUnitTest
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. It is intended for
+development only: Compose debug builds are noticeably slower on a watch, so use a release APK
+for real use and performance checks (`./gradlew assembleRelease`, signed with your release key
+or a temporary local keystore).
 
 ## Tech stack
 

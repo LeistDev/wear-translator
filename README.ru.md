@@ -26,7 +26,8 @@
 
 ## Установка
 
-Готовый APK появится в [GitHub Releases](../../releases).
+Готовый APK появится в [GitHub Releases](../../releases). Release-сборки оптимизированы R8 и
+работают на часах заметно быстрее debug-версий.
 
 ### Установка на часы Wear OS через adb
 
@@ -67,7 +68,10 @@ Linux/macOS:
 ./gradlew testDebugUnitTest
 ```
 
-Debug APK появится в `app/build/outputs/apk/debug/app-debug.apk`.
+Debug APK появится в `app/build/outputs/apk/debug/app-debug.apk`. Он только для разработки:
+Compose в debug на часах заметно тормозит, поэтому для использования и проверки
+производительности собирай release (`.\gradlew.bat assembleRelease` с ключом подписи или
+временным локальным keystore).
 
 ## Технологии
 

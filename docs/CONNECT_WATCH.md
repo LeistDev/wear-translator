@@ -50,10 +50,15 @@
 
 ## 4. Установка и запуск приложения
 
+Лучше ставить **release** APK (оптимизирован R8 и работает на часах плавно; debug-сборка Compose сильно тормозит):
+
 ```powershell
-adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb install -r app\build\outputs\apk\release\app-release.apk
 adb shell am start -n com.leistdev.weartranslator/.MainActivity
 ```
+
+Готовый release-APK из GitHub Releases ставится так же: `adb install -r wear-translator-vX.Y.Z.apk`.
+Для отладки кода можно ставить и debug: `adb install -r app\build\outputs\apk\debug\app-debug.apk`, но не судить по нему о скорости.
 
 После установки приложение появится в меню часов под названием **«Переводчик»**
 (на русском языке системы) или **Translator** (на других языках).
