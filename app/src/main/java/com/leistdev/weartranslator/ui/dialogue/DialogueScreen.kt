@@ -138,25 +138,6 @@ fun DialogueScreen(
                     Text(text = stringResource(R.string.dialogue_title))
                 }
             }
-            item(key = "hint") {
-                Card(
-                    modifier =
-                        Modifier.fillMaxWidth()
-                            .minimumVerticalContentPadding(
-                                CardDefaults.minimumVerticalListContentPadding,
-                            ),
-                    colors =
-                        CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                ) {
-                    Text(
-                        text = stringResource(R.string.dialogue_hint),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
             item(key = "source") {
                 Button(
                     onClick = { launchVoice(DialogueSide.SOURCE) },
@@ -209,6 +190,25 @@ fun DialogueScreen(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+                }
+            }
+            item(key = "hint") {
+                Card(
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .minimumVerticalContentPadding(
+                                CardDefaults.minimumVerticalListContentPadding,
+                            ),
+                    colors =
+                        CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        ),
+                ) {
+                    Text(
+                        text = stringResource(R.string.dialogue_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
             if (state.isBusy) {
