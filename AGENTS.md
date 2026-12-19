@@ -122,9 +122,16 @@
 
 - Отдельный экран, заголовок «Настройки» / «Settings».
 - Один пункт: переключатель «Кнопка микрофона» / «Mic button» (по умолчанию включён). Визуал — собственный `OpenCodeSwitch` в стиле OpenCode: скруглённый прямоугольный трек 42×24 dp и ползунок 16×16 dp; включён — белый трек `#FAFAFA` с тёмным ползунком `#0C0C0C`, выключен — серый трек `#4B4B4B` с белым ползунком. Вся строка кликабельна (`Role.Switch`), фон строки — `surfaceContainer`. Изменение сразу сохраняется в DataStore.
+- Второй пункт: кнопка «О приложении» / «About» → открывает экран `AboutRoute`.
 - Свайп вправо / back — возврат на главный экран.
 
-### 5.4. Общие требования к UI/UX
+### 5.4. Экран «О приложении» и лицензия
+
+- `AboutRoute`: заголовок «О приложении» / «About», карточки с версией (из `PackageManager`), описанием, приватностью и лицензиями (MIT, OpenMono OFL 1.1, Google ML Kit), кнопки «Исходный код на GitHub» (открывает `https://github.com/LeistDev/wear-translator` через `LocalUriHandler`, ошибки открытия игнорируются) и «Лицензия OpenMono» → `LicenseRoute`.
+- `LicenseRoute`: заголовок «Лицензия OpenMono» и текст `assets/licenses/OpenMono-OFL.txt` одной прокручиваемой карточкой.
+- Свайп вправо / back — возврат назад (в настройки / в «О приложении»).
+
+### 5.5. Общие требования к UI/UX
 - Минимальная зона нажатия — 48 dp; у всех иконок-кнопок есть локализованные `contentDescription`.
 - Никаких обрезанных/наложенных элементов на круглом экране; используем `contentPadding` от `ScreenScaffold`, процентные отступы, `minimumVerticalContentPadding` для элементов списка.
 - Все пользовательские строки — только через строковые ресурсы (`strings.xml`, `values-ru/strings.xml`), никакого текста в коде.
@@ -235,10 +242,11 @@ app/src/main/java/com/leistdev/weartranslator/
   - Хранить один актуальный `Translator`; при смене пары языков или очистке ViewModel вызывать `close()`, чтобы не течь памятью и не держать лишние модели.
   - Ошибки `MlKitException` (например, модель не скачана, нет сети) маппить в понятные сообщения. Точный процент скачивания недоступен — индикатор неопределённый.
 - **Голос:** `ActivityResultContracts.StartActivityForResult` + `Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)` с `EXTRA_LANGUAGE_MODEL = LANGUAGE_MODEL_FREE_FORM`, `EXTRA_LANGUAGE = sourceLanguage.code`, `EXTRA_PROMPT` = локализованная строка. Перед запуском проверить `intent.resolveActivity(packageManager) != null`; обработать `ActivityNotFoundException`, `RESULT_CANCELED`, пустой `EXTRA_RESULTS`. Текст результата вставлять в поле ввода (не автоперевод).
-- **Навигация:** `AppScaffold` + Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`, `NavDisplay`, `rememberSwipeDismissableSceneStrategy` / `SwipeDismissableSceneStrategy`; маршруты: main, language picker с аргументом source/target, settings). Точные API и примеры брать из скилла `wear-compose-m3` (`references/navigation3/SwipeDismissableSceneStrategySample.kt.md`). Диалоги — не отдельные destinations (по гайдам Wear).
+- **Навигация:** `AppScaffold` + Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`, `NavDisplay`, `rememberSwipeDismissableSceneStrategy` / `SwipeDismissableSceneStrategy`; маршруты: `MainRoute`, `LanguagePickerRoute`, `SettingsRoute`, `AboutRoute`, `LicenseRoute`). Точные API и примеры брать из скилла `wear-compose-m3` (`references/navigation3/SwipeDismissableSceneStrategySample.kt.md`). Диалоги — не отдельные destinations (по гайдам Wear).
 - **Производительность:** не делать тяжёлую работу в main thread; release-сборка с R8 (`isMinifyEnabled = true`, `isShrinkResources = true`) — после включения проверить работу ML Kit и голоса на часах. Бережно относиться к батарее: не держать бесконечные подписки, отменять корутины при уходе с экрана.
 - **R8 и ML Kit (важно):** в `app/proguard-rules.pro` обязательно остаются keep-правила для `com.google.mlkit.nl.translate.NaturalLanguageTranslateRegistrar` и `com.google.mlkit.common.internal.CommonComponentRegistrar` (ML Kit создаёт их через reflection; без правил release-перевод падает с `TRANSLATION_FAILED`, в logcat — `ComponentDiscovery: Could not instantiate ... NoSuchMethodException`). После обновления ML Kit или изменений R8 обязательно проверять перевод именно в release-сборке.
 - **Проверка производительности:** только на **release** APK. Debug-сборка Compose на часах заметно тормозит (фризы при скролле, задержка нажатий), поэтому для реального использования и замеров (`dumpsys gfxinfo`) выпускать/устанавливать release (сейчас ~31 МБ против ~72 МБ debug). Локально release можно собрать, временно подписав debug-keystore через переменные окружения `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; для GitHub Releases — постоянный ключ в секретах. Ориентир плавности release на Galaxy Watch 7: ~1% janky frames, p90 около 18 мс.
+- **Baseline/startup profile:** release APK уже содержит скомпилированный профиль (`assets/dexopt/baseline.prof`) из startup-профилей библиотек (Compose/Wear/ML Kit) и `androidx.profileinstaller`; проверять наличие после сборки (`jar tf app-release.apk | findstr dexopt`). Отдельный macrobenchmark-модуль для генерации пользовательского профиля не добавлять без необходимости (тяжёлая сборка на слабом ПК).
 
 ### 7.4. Примеры текстов (можно уточнять формулировки, смысл сохранять)
 
@@ -382,17 +390,13 @@ adb logcat                            # смотреть логи при отл�
 ## 11. CI/CD, релизы и подпись
 
 ### 11.1. GitHub Actions
-- `.github/workflows/ci.yml`: на `push` в `main` и `pull_request` — JDK 21 (Temurin), Android SDK (есть на ubuntu-latest), `./gradlew assembleDebug testDebugUnitTest`. Кэшировать Gradle через `gradle/actions/setup-gradle`.
-- `.github/workflows/release.yml`: на push тега `v*` — собрать и прогнать тесты, собрать релизный APK, подписать ключом из секретов и прикрепить APK к GitHub Release (например, `gh release create "$TAG" ...` или `softprops/action-gh-release`). Имя файла: `wear-translator-vX.Y.Z.apk`.
+- `.github/workflows/ci.yml`: на `push` в `main` и `pull_request` — JDK 21 (Temurin), `android-actions/setup-android`, установка `platforms;android-37.1` и `build-tools;37.0.0` через `sdkmanager`, затем `./gradlew assembleDebug testDebugUnitTest`. Кэшировать Gradle через `gradle/actions/setup-gradle`.
+- `.github/workflows/release.yml`: на push тега `v*` — те же шаги SDK, сборка и тесты, сборка подписанного релизного APK с ключом из секретов и прикрепление APK к GitHub Release (например, `gh release create "$TAG" ...` или `softprops/action-gh-release`). Имя файла: `wear-translator-vX.Y.Z.apk`. Если репозиторий приватный, владелец должен убедиться, что Actions включены (Settings → Actions → General).
 - Ветка `main` — основная; работаем напрямую в ней (Pull Request не обязателен).
 
 ### 11.2. Подпись релиза
 - В репозиторий **никогда** не коммитить keystore и пароли. Добавить в `.gitignore`: `*.jks`, `*.keystore`, `keystore.properties`, `*.p12`.
-- Секреты GitHub (Settings → Secrets and variables → Actions):
-  - `ANDROID_KEYSTORE_BASE64` — keystore-файл в base64;
-  - `ANDROID_KEYSTORE_PASSWORD` — пароль хранилища;
-  - `ANDROID_KEY_ALIAS` — алиас ключа;
-  - `ANDROID_KEY_PASSWORD` — пароль ключа.
+- **Ключ подписи релиза (создан):** хранится вне репозитория в `C:\Users\User\wear-translator-release-keystore\` (`wear-translator-release.jks`, `secrets.txt`, `keystore-base64.txt`, `README.txt`), алиас `wear-translator`. В репозиторий не коммитить, значения секретов не выводить в чат/log; владельцу напомнить сделать резервную копию папки. Секреты GitHub добавляет владелец через веб-интерфейс по `docs/RELEASING.md`.
 - В `app/build.gradle.kts` настроить `signingConfigs.release` из переменных окружения (в CI workflow их прокинуть из секретов). Локальная сборка debug не должна требовать секретов; `assembleRelease` без ключа может собираться без подписи или с понятной ошибкой — но CI-релиз обязан быть подписан.
 - Агент при настройке релиза готовит: генерацию keystore через `keytool` (JDK 21 уже есть), команду получения base64 для Windows PowerShell, пошаговую инструкцию загрузки секретов в GitHub (веб-интерфейс, т.к. `gh` CLI на машине нет) и проверку workflow. Секретные значения не выводить в чат и не коммитить.
 - Ключ подписи нельзя терять: без него новые версии не установятся поверх старых. Ответственность за хранение копии keystore и паролей — на владельце; агент должен напомнить ему сохранить копию в надёжном месте.

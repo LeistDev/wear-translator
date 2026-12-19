@@ -2,45 +2,42 @@
 
 Релиз собирается автоматически на GitHub Actions при пуше тега вида `v0.1.0`.
 
-## 1. Один раз создать ключ подписи
+## 1. Ключ подписи (уже создан)
 
-Ключ подписи — это электронная печать приложения. Без одинакового ключа новые версии
-не установятся поверх старых. Ключ и пароли **нельзя** коммитить в репозиторий и
-нельзя терять.
+Постоянный ключ подписи создан и хранится **вне репозитория**:
 
-В PowerShell из корня проекта (JDK 21 уже установлен):
-
-```powershell
-keytool -genkeypair -v `
-  -keystore wear-translator-release.jks `
-  -alias wear-translator `
-  -keyalg RSA -keysize 2048 -validity 10000 `
-  -storepass "ПРИДУМАЙ_ПАРОЛЬ_ХРАНИЛИЩА" `
-  -keypass "ПРИДУМАЙ_ПАРОЛЬ_КЛЮЧА"
+```
+C:\Users\User\wear-translator-release-keystore\
+  wear-translator-release.jks   — сам ключ (не коммитить!)
+  keystore-base64.txt           — ключ в base64 для секрета GitHub
+  secrets.txt                   — готовые значения четырёх секретов
+  README.txt                    — краткая памятка
 ```
 
-Файл `wear-translator-release.jks` уже добавлен в `.gitignore`. Сохрани его копию
-и пароли в надёжном месте (например, в менеджере паролей).
+Алиас ключа: `wear-translator`.
 
-Получить base64 для секрета GitHub:
-
-```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("wear-translator-release.jks")) | Set-Clipboard
-```
-
-(или вывести в файл: `... > keystore.b64`, затем скопировать содержимое файла).
+**Обязательно сделай резервную копию этой папки** (менеджер паролей / флешка / облако).
+Без ключа и паролей новые версии не установятся поверх старых. Никогда не коммить `.jks`
+и не пересылай `secrets.txt` в открытые чаты.
 
 ## 2. Добавить секреты в GitHub
 
-Открой на GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
-Создай четыре секрета:
+1. Открой на GitHub: **Settings → Secrets and variables → Actions → New repository secret**
+   (`https://github.com/LeistDev/wear-translator/settings/secrets/actions`).
+2. Открой файл `secrets.txt` и создай четыре секрета с такими именами:
 
-| Имя секрета | Значение |
+| Имя секрета | Откуда взять значение |
 |---|---|
-| `ANDROID_KEYSTORE_BASE64` | содержимое base64 из шага 1 |
-| `ANDROID_KEYSTORE_PASSWORD` | пароль хранилища |
-| `ANDROID_KEY_ALIAS` | алиас ключа (`wear-translator`) |
-| `ANDROID_KEY_PASSWORD` | пароль ключа |
+| `ANDROID_KEYSTORE_BASE64` | строка после `ANDROID_KEYSTORE_BASE64=` в `secrets.txt` |
+| `ANDROID_KEYSTORE_PASSWORD` | строка после `ANDROID_KEYSTORE_PASSWORD=` |
+| `ANDROID_KEY_ALIAS` | `wear-translator` |
+| `ANDROID_KEY_PASSWORD` | строка после `ANDROID_KEY_PASSWORD=` |
+
+3. Если репозиторий приватный, проверь, что Actions включены:
+   **Settings → Actions → General → Allow all actions and reusable workflows**.
+
+Workflow `Release` сам устанавливает Android SDK 37.1 (`android-actions/setup-android` +
+`sdkmanager`), собирает и подписывает release APK, прикрепляет его к GitHub Release.
 
 ## 3. Выпустить версию
 
@@ -54,19 +51,32 @@ git push
 git push origin v0.1.0
 ```
 
-Workflow `Release` соберёт тесты, подпишет релизный APK и прикрепит файл
-`wear-translator-v0.1.0.apk` к GitHub Release.
+После этого открой вкладку **Actions** на GitHub и убедись, что workflow `Release` прошёл
+успешно; APK `wear-translator-v0.1.0.apk` появится в разделе **Releases**.
 
-## Локальная сборка релиза (по желанию)
-
-Можно собирать подписанный релиз и на своём компьютере:
+## Локальная сборка подписанного релиза
 
 ```powershell
-$env:ANDROID_KEYSTORE_PATH = "C:\путь\wear-translator-release.jks"
-$env:ANDROID_KEYSTORE_PASSWORD = "..."
-$env:ANDROID_KEY_ALIAS = "wear-translator"
-$env:ANDROID_KEY_PASSWORD = "..."
+$dir = "$env:USERPROFILE\wear-translator-release-keystore"
+$sec = @{}
+Get-Content "$dir\secrets.txt" | ForEach-Object {
+    $i = $_.IndexOf('=')
+    if ($i -gt 0) { $sec[$_.Substring(0, $i)] = $_.Substring($i + 1) }
+}
+$env:ANDROID_KEYSTORE_PATH = "$dir\wear-translator-release.jks"
+$env:ANDROID_KEYSTORE_PASSWORD = $sec['ANDROID_KEYSTORE_PASSWORD']
+$env:ANDROID_KEY_ALIAS = $sec['ANDROID_KEY_ALIAS']
+$env:ANDROID_KEY_PASSWORD = $sec['ANDROID_KEY_PASSWORD']
 .\gradlew.bat assembleRelease
 ```
 
 APK появится в `app\build\outputs\apk\release\app-release.apk`.
+
+## Проверка подписи APK
+
+```powershell
+& "$env:ANDROID_HOME\build-tools\37.0.0\apksigner.bat" verify --print-certs `
+  "app\build\outputs\apk\release\app-release.apk"
+```
+
+Отпечаток сертификата должен совпадать с ключом `wear-translator-release.jks`.
