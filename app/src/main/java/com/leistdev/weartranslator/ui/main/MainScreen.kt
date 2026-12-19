@@ -494,4 +494,6 @@ private fun errorMessageRes(error: AppError): Int =
         AppError.TRANSLATION_FAILED -> R.string.error_translation_failed
         AppError.VOICE_UNAVAILABLE -> R.string.error_voice_unavailable
         AppError.VOICE_NOT_RECOGNIZED -> R.string.error_voice_not_recognized
+        AppError.SPEECH_UNAVAILABLE -> R.string.error_speech_unavailable
+        AppError.SPEECH_FAILED -> R.string.error_speech_failed
     }

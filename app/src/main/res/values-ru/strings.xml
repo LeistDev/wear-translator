@@ -51,4 +51,6 @@
     <string name="error_translation_failed">Не удалось перевести. Попробуйте ещё раз.</string>
     <string name="error_voice_unavailable">Голосовой ввод недоступен на этих часах. Его можно скрыть в настройках.</string>
     <string name="error_voice_not_recognized">Не удалось распознать речь. Попробуйте ещё раз.</string>
+    <string name="error_speech_unavailable">Озвучка недоступна на этих часах. Проверьте, что синтез речи установлен и поддерживает этот язык.</string>
+    <string name="error_speech_failed">Не удалось озвучить текст. Попробуйте ещё раз.</string>
 </resources>
