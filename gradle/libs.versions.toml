@@ -9,6 +9,7 @@ lifecycle = "2.10.0"
 navigation3 = "1.2.2"
 datastore = "1.3.0"
 mlkitTranslate = "17.0.3"
+serializationJson = "1.13.0"
 coroutines = "1.10.2"
 junit = "4.13.2"
 
@@ -34,6 +35,7 @@ androidx-datastore-preferences = { module = "androidx.datastore:datastore-prefer
 mlkit-translate = { module = "com.google.mlkit:translate", version.ref = "mlkitTranslate" }
 
 junit = { module = "junit:junit", version.ref = "junit" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serializationJson" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 
 [plugins]

@@ -11,6 +11,9 @@ class AppSettingsTest {
         assertEquals("ru", settings.sourceLanguageCode)
         assertEquals("en", settings.targetLanguageCode)
         assertEquals(true, settings.voiceButtonEnabled)
+        assertEquals(false, settings.autoTranslateAfterVoice)
+        assertEquals(emptyList<String>(), settings.recentLanguageCodes)
+        assertEquals(emptyList<String>(), settings.favoriteLanguageCodes)
     }
 
     @Test
@@ -38,5 +41,19 @@ class AppSettingsTest {
 
         assertEquals("de", clean.sourceLanguageCode)
         assertEquals("en", clean.targetLanguageCode)
+    }
+
+    @Test
+    fun sanitized_cleansRecentAndFavoriteLists() {
+        val settings =
+            AppSettings(
+                recentLanguageCodes = listOf("de", "xx", "de", "fr", "it", "es", "pt"),
+                favoriteLanguageCodes = listOf("xx", "fr", "fr", "en"),
+            )
+
+        val clean = settings.sanitized()
+
+        assertEquals(listOf("de", "fr", "it", "es", "pt"), clean.recentLanguageCodes)
+        assertEquals(listOf("fr", "en"), clean.favoriteLanguageCodes)
     }
 }

@@ -6,8 +6,11 @@ data class AppSettings(
     val sourceLanguageCode: String = LanguageCatalog.DEFAULT_SOURCE_CODE,
     val targetLanguageCode: String = LanguageCatalog.DEFAULT_TARGET_CODE,
     val voiceButtonEnabled: Boolean = true,
+    val autoTranslateAfterVoice: Boolean = false,
+    val recentLanguageCodes: List<String> = emptyList(),
+    val favoriteLanguageCodes: List<String> = emptyList(),
 ) {
-    /** Replaces unknown codes and removes equal source/target languages. */
+    /** Replaces unknown codes, removes equal source/target languages and cleans language lists. */
     fun sanitized(): AppSettings {
         val source = LanguageCatalog.byCode(sourceLanguageCode)?.code ?: LanguageCatalog.DEFAULT_SOURCE_CODE
         var target = LanguageCatalog.byCode(targetLanguageCode)?.code
@@ -26,6 +29,22 @@ data class AppSettings(
                     LanguageCatalog.DEFAULT_TARGET_CODE
                 }
         }
-        return copy(sourceLanguageCode = source, targetLanguageCode = target)
+        val cleanRecent =
+            recentLanguageCodes
+                .mapNotNull { LanguageCatalog.byCode(it)?.code }
+                .distinct()
+                .take(MAX_RECENT_LANGUAGES)
+        val cleanFavorites =
+            favoriteLanguageCodes.mapNotNull { LanguageCatalog.byCode(it)?.code }.distinct()
+        return copy(
+            sourceLanguageCode = source,
+            targetLanguageCode = target,
+            recentLanguageCodes = cleanRecent,
+            favoriteLanguageCodes = cleanFavorites,
+        )
+    }
+
+    companion object {
+        const val MAX_RECENT_LANGUAGES = 5
     }
 }

@@ -15,8 +15,8 @@ android {
         applicationId = "com.leistdev.weartranslator"
         minSdk = 30
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
 
         ndk {
             // Real Wear OS watches are ARM; x86 emulator libraries are not needed.
@@ -89,6 +89,7 @@ dependencies {
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)
 
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.mlkit.translate)
 

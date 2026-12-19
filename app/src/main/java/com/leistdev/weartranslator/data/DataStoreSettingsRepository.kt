@@ -31,6 +31,10 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
                         targetLanguageCode =
                             preferences[Keys.TARGET_LANGUAGE] ?: LanguageCatalog.DEFAULT_TARGET_CODE,
                         voiceButtonEnabled = preferences[Keys.VOICE_BUTTON_ENABLED] ?: true,
+                        autoTranslateAfterVoice =
+                            preferences[Keys.AUTO_TRANSLATE_AFTER_VOICE] ?: false,
+                        recentLanguageCodes = decodeCodes(preferences[Keys.RECENT_LANGUAGES]),
+                        favoriteLanguageCodes = decodeCodes(preferences[Keys.FAVORITE_LANGUAGES]),
                     )
                     .sanitized()
             }
@@ -43,14 +47,36 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
     }
 
     override suspend fun setVoiceButtonEnabled(enabled: Boolean) {
+        dataStore.edit { preferences -> preferences[Keys.VOICE_BUTTON_ENABLED] = enabled }
+    }
+
+    override suspend fun setAutoTranslateAfterVoice(enabled: Boolean) {
         dataStore.edit { preferences ->
-            preferences[Keys.VOICE_BUTTON_ENABLED] = enabled
+            preferences[Keys.AUTO_TRANSLATE_AFTER_VOICE] = enabled
         }
     }
+
+    override suspend fun setRecentLanguageCodes(codes: List<String>) {
+        dataStore.edit { preferences ->
+            preferences[Keys.RECENT_LANGUAGES] = codes.joinToString(",")
+        }
+    }
+
+    override suspend fun setFavoriteLanguageCodes(codes: List<String>) {
+        dataStore.edit { preferences ->
+            preferences[Keys.FAVORITE_LANGUAGES] = codes.joinToString(",")
+        }
+    }
+
+    private fun decodeCodes(raw: String?): List<String> =
+        raw.orEmpty().split(",").map { it.trim() }.filter { it.isNotEmpty() }
 
     private object Keys {
         val SOURCE_LANGUAGE = stringPreferencesKey("source_language")
         val TARGET_LANGUAGE = stringPreferencesKey("target_language")
         val VOICE_BUTTON_ENABLED = booleanPreferencesKey("voice_button_enabled")
+        val AUTO_TRANSLATE_AFTER_VOICE = booleanPreferencesKey("auto_translate_after_voice")
+        val RECENT_LANGUAGES = stringPreferencesKey("recent_languages")
+        val FAVORITE_LANGUAGES = stringPreferencesKey("favorite_languages")
     }
 }

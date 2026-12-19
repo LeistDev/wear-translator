@@ -13,6 +13,12 @@ class FakeSettingsRepository(initial: AppSettings = AppSettings()) : SettingsRep
         private set
     var lastSavedVoiceButtonEnabled: Boolean? = null
         private set
+    var lastSavedAutoTranslateAfterVoice: Boolean? = null
+        private set
+    var lastSavedRecentLanguageCodes: List<String>? = null
+        private set
+    var lastSavedFavoriteLanguageCodes: List<String>? = null
+        private set
 
     override suspend fun setLanguages(sourceLanguageCode: String, targetLanguageCode: String) {
         lastSavedLanguages = sourceLanguageCode to targetLanguageCode
@@ -27,5 +33,20 @@ class FakeSettingsRepository(initial: AppSettings = AppSettings()) : SettingsRep
     override suspend fun setVoiceButtonEnabled(enabled: Boolean) {
         lastSavedVoiceButtonEnabled = enabled
         state.value = state.value.copy(voiceButtonEnabled = enabled)
+    }
+
+    override suspend fun setAutoTranslateAfterVoice(enabled: Boolean) {
+        lastSavedAutoTranslateAfterVoice = enabled
+        state.value = state.value.copy(autoTranslateAfterVoice = enabled)
+    }
+
+    override suspend fun setRecentLanguageCodes(codes: List<String>) {
+        lastSavedRecentLanguageCodes = codes
+        state.value = state.value.copy(recentLanguageCodes = codes).sanitized()
+    }
+
+    override suspend fun setFavoriteLanguageCodes(codes: List<String>) {
+        lastSavedFavoriteLanguageCodes = codes
+        state.value = state.value.copy(favoriteLanguageCodes = codes).sanitized()
     }
 }

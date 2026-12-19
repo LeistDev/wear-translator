@@ -9,4 +9,10 @@ interface SettingsRepository {
     suspend fun setLanguages(sourceLanguageCode: String, targetLanguageCode: String)
 
     suspend fun setVoiceButtonEnabled(enabled: Boolean)
+
+    suspend fun setAutoTranslateAfterVoice(enabled: Boolean)
+
+    suspend fun setRecentLanguageCodes(codes: List<String>)
+
+    suspend fun setFavoriteLanguageCodes(codes: List<String>)
 }
