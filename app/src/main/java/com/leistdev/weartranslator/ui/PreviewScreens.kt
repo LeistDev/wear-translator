@@ -10,6 +10,8 @@ import androidx.wear.compose.ui.tooling.preview.WearPreviewDevices
 import androidx.wear.compose.ui.tooling.preview.WearPreviewFontScales
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
+import com.leistdev.weartranslator.ui.about.AboutScreen
+import com.leistdev.weartranslator.ui.about.LicenseScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
 import com.leistdev.weartranslator.ui.main.MainScreenContent
 import com.leistdev.weartranslator.ui.main.TranslationState
@@ -106,6 +108,28 @@ fun SettingsPreview() {
             onVoiceButtonEnabledChange = {},
             modifier = Modifier.fillMaxSize(),
         )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun AboutPreview() {
+    PreviewScaffold {
+        AboutScreen(
+            onOpenSource = {},
+            onOpenLicense = {},
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun LicensePreview() {
+    PreviewScaffold {
+        LicenseScreen(modifier = Modifier.fillMaxSize())
     }
 }
 

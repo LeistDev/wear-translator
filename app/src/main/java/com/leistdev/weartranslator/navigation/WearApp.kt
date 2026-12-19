@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -12,15 +13,20 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.navigation3.rememberSwipeDismissableSceneStrategy
+import com.leistdev.weartranslator.ui.about.AboutScreen
+import com.leistdev.weartranslator.ui.about.LicenseScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
 import com.leistdev.weartranslator.ui.main.MainScreen
 import com.leistdev.weartranslator.ui.main.TranslatorViewModel
 import com.leistdev.weartranslator.ui.settings.SettingsScreen
 
+private const val GITHUB_URL = "https://github.com/LeistDev/wear-translator"
+
 @Composable
 fun WearApp(viewModel: TranslatorViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val backStack = rememberNavBackStack(MainRoute)
+    val uriHandler = LocalUriHandler.current
 
     AppScaffold(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
@@ -65,8 +71,25 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             voiceButtonEnabled = state.voiceButtonEnabled,
                             onVoiceButtonEnabledChange =
                                 viewModel::onVoiceButtonEnabledChange,
+                            onAboutClick = { backStack.add(AboutRoute) },
                             modifier = Modifier.fillMaxSize(),
                         )
+                    }
+                    entry<AboutRoute> {
+                        AboutScreen(
+                            onOpenSource = {
+                                try {
+                                    uriHandler.openUri(GITHUB_URL)
+                                } catch (_: Exception) {
+                                    // No browser on the watch; the link is only a convenience.
+                                }
+                            },
+                            onOpenLicense = { backStack.add(LicenseRoute) },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    entry<LicenseRoute> {
+                        LicenseScreen(modifier = Modifier.fillMaxSize())
                     }
                 },
         )

@@ -8,3 +8,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class LanguagePickerRoute(val forSource: Boolean) : NavKey
 
 @Serializable data object SettingsRoute : NavKey
+
+@Serializable data object AboutRoute : NavKey
+
+@Serializable data object LicenseRoute : NavKey

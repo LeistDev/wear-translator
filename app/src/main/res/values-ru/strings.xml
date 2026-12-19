@@ -19,6 +19,15 @@
     <string name="voice_button_setting">Кнопка микрофона</string>
     <string name="voice_button_setting_description">Показывать на экране</string>
 
+    <string name="about_title">О приложении</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_description">Бесплатный открытый переводчик для Wear OS. Перевод выполняется на часах через Google ML Kit.</string>
+    <string name="about_privacy">Без аккаунтов, рекламы и аналитики. Интернет нужен только для скачивания языковых моделей.</string>
+    <string name="about_licenses">Лицензия проекта: MIT. Шрифт интерфейса: OpenMono (SIL OFL 1.1). Перевод: Google ML Kit.</string>
+    <string name="about_open_source">Исходный код на GitHub</string>
+    <string name="about_openmono_license">Лицензия OpenMono</string>
+    <string name="license_openmono_title">Лицензия OpenMono</string>
+
     <string name="downloading_language">Скачиваю язык… (~30 МБ)</string>
     <string name="translating">Перевожу…</string>
     <string name="translation_label">Перевод</string>

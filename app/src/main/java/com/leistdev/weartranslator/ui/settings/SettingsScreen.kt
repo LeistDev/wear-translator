@@ -16,10 +16,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
+import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.CardDefaults
+import androidx.wear.compose.material3.FilledTonalButton
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.ListHeaderDefaults
 import androidx.wear.compose.material3.MaterialTheme
@@ -35,6 +38,7 @@ import com.leistdev.weartranslator.ui.components.OpenCodeSwitch
 fun SettingsScreen(
     voiceButtonEnabled: Boolean,
     onVoiceButtonEnabledChange: (Boolean) -> Unit,
+    onAboutClick: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val columnState = rememberTransformingLazyColumnState()
@@ -95,6 +99,25 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     OpenCodeSwitch(checked = voiceButtonEnabled)
                 }
+            }
+            item(key = "about") {
+                FilledTonalButton(
+                    onClick = onAboutClick,
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .transformedHeight(this, transformationSpec)
+                            .minimumVerticalContentPadding(
+                                ButtonDefaults.minimumVerticalListContentPadding,
+                            ),
+                    transformation = SurfaceTransformation(transformationSpec),
+                    label = {
+                        Text(
+                            text = stringResource(R.string.about_title),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                )
             }
         }
     }

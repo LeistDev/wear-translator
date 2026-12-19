@@ -19,6 +19,15 @@
     <string name="voice_button_setting">Mic button</string>
     <string name="voice_button_setting_description">Show on main screen</string>
 
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">Free open-source translator for Wear OS. Translation runs on the watch using Google ML Kit.</string>
+    <string name="about_privacy">No accounts, ads or analytics. Internet is used only to download language models.</string>
+    <string name="about_licenses">Project license: MIT. UI font: OpenMono (SIL OFL 1.1). Translation: Google ML Kit.</string>
+    <string name="about_open_source">Source code on GitHub</string>
+    <string name="about_openmono_license">OpenMono license</string>
+    <string name="license_openmono_title">OpenMono license</string>
+
     <string name="downloading_language">Downloading language… (~30 MB)</string>
     <string name="translating">Translating…</string>
     <string name="translation_label">Translation</string>
