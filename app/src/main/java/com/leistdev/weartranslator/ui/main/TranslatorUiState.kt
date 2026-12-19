@@ -25,6 +25,31 @@ enum class SpeakTarget {
     OUTPUT,
 }
 
+/** Which language button is used in the dialogue screen. */
+enum class DialogueSide {
+    SOURCE,
+    TARGET,
+}
+
+/** State of the two-way dialogue screen. */
+data class DialogueState(
+    val busySide: DialogueSide? = null,
+    val downloadingModel: Boolean = false,
+    val speaking: Boolean = false,
+    val sourceText: String = "",
+    val translatedText: String = "",
+    val translatedLanguageCode: String? = null,
+    val error: AppError? = null,
+    val speechError: AppError? = null,
+    val resultScrollRequest: Int = 0,
+) {
+    val isBusy: Boolean
+        get() = busySide != null
+
+    val hasResult: Boolean
+        get() = translatedText.isNotBlank()
+}
+
 /** State of the downloaded-models management screen. */
 data class DownloadedModelsState(
     val loading: Boolean = false,
@@ -46,6 +71,7 @@ data class TranslatorUiState(
     val sourceLanguage: Language = LanguageCatalog.defaultSource,
     val targetLanguage: Language = LanguageCatalog.defaultTarget,
     val voiceButtonEnabled: Boolean = true,
+    val dialogueButtonEnabled: Boolean = true,
     val autoTranslateAfterVoice: Boolean = false,
     val speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
     val uiLanguage: UiLanguage = UiLanguage.DEFAULT,
@@ -57,6 +83,7 @@ data class TranslatorUiState(
     val speechError: AppError? = null,
     val speakingTarget: SpeakTarget? = null,
     val lastDetectedSourceCode: String? = null,
+    val dialogue: DialogueState = DialogueState(),
     val downloadedModels: DownloadedModelsState = DownloadedModelsState(),
     val resultScrollRequest: Int = 0,
 ) {

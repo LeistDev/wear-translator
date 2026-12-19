@@ -15,6 +15,8 @@ class FakeSettingsRepository(initial: AppSettings = AppSettings()) : SettingsRep
         private set
     var lastSavedVoiceButtonEnabled: Boolean? = null
         private set
+    var lastSavedDialogueButtonEnabled: Boolean? = null
+        private set
     var lastSavedAutoTranslateAfterVoice: Boolean? = null
         private set
     var lastSavedSpeakButtonMode: SpeakButtonMode? = null
@@ -39,6 +41,11 @@ class FakeSettingsRepository(initial: AppSettings = AppSettings()) : SettingsRep
     override suspend fun setVoiceButtonEnabled(enabled: Boolean) {
         lastSavedVoiceButtonEnabled = enabled
         state.value = state.value.copy(voiceButtonEnabled = enabled)
+    }
+
+    override suspend fun setDialogueButtonEnabled(enabled: Boolean) {
+        lastSavedDialogueButtonEnabled = enabled
+        state.value = state.value.copy(dialogueButtonEnabled = enabled)
     }
 
     override suspend fun setAutoTranslateAfterVoice(enabled: Boolean) {

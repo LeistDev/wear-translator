@@ -17,9 +17,11 @@ import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.model.UiLanguage
 import com.leistdev.weartranslator.ui.about.AboutScreen
 import com.leistdev.weartranslator.ui.about.LicenseScreen
+import com.leistdev.weartranslator.ui.dialogue.DialogueScreen
 import com.leistdev.weartranslator.ui.history.FavoritesScreen
 import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
+import com.leistdev.weartranslator.ui.main.DialogueState
 import com.leistdev.weartranslator.ui.main.DownloadedModelsState
 import com.leistdev.weartranslator.ui.main.FullscreenResultScreen
 import com.leistdev.weartranslator.ui.main.MainScreenContent
@@ -49,6 +51,7 @@ fun MainScreenIdlePreview() {
             onSpeakResult = {},
             onToggleResultFavorite = {},
             onExpandResult = {},
+            onDialogueClick = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -77,6 +80,7 @@ fun MainScreenResultPreview() {
             onSpeakResult = {},
             onToggleResultFavorite = {},
             onExpandResult = {},
+            onDialogueClick = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -105,6 +109,7 @@ fun MainScreenErrorPreview() {
             onSpeakResult = {},
             onToggleResultFavorite = {},
             onExpandResult = {},
+            onDialogueClick = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -134,6 +139,7 @@ fun MainScreenSpeechErrorPreview() {
             onSpeakResult = {},
             onToggleResultFavorite = {},
             onExpandResult = {},
+            onDialogueClick = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -199,6 +205,29 @@ fun SettingsUiLanguageDialogPreview() {
             selectedLanguage = UiLanguage.SYSTEM,
             onLanguageSelected = {},
             onDismiss = {},
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun DialoguePreview() {
+    PreviewScaffold {
+        DialogueScreen(
+            state =
+                DialogueState(
+                    sourceText = "Привет, как дела?",
+                    translatedText = "Hi, how are you?",
+                    translatedLanguageCode = "en",
+                ),
+            sourceLanguage = LanguageCatalog.defaultSource,
+            targetLanguage = LanguageCatalog.defaultTarget,
+            onVoiceResult = { _, _ -> },
+            onVoiceUnavailable = {},
+            onSpeakResult = {},
+            onSwapLanguages = {},
+            modifier = Modifier.fillMaxSize(),
         )
     }
 }

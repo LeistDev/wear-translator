@@ -18,6 +18,7 @@ import androidx.wear.compose.navigation3.rememberSwipeDismissableSceneStrategy
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.ui.about.AboutScreen
 import com.leistdev.weartranslator.ui.about.LicenseScreen
+import com.leistdev.weartranslator.ui.dialogue.DialogueScreen
 import com.leistdev.weartranslator.ui.history.FavoritesScreen
 import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
@@ -72,6 +73,10 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             onSpeakResult = viewModel::onSpeakResult,
                             onToggleResultFavorite = viewModel::onToggleResultFavorite,
                             onExpandResult = { backStack.add(FullscreenResultRoute) },
+                            onDialogueClick = {
+                                viewModel.onDialogueOpened()
+                                backStack.add(DialogueRoute)
+                            },
                             onHistoryClick = { backStack.add(HistoryRoute) },
                             onSettingsClick = { backStack.add(SettingsRoute) },
                             modifier = Modifier.fillMaxSize(),
@@ -90,6 +95,18 @@ fun WearApp(viewModel: TranslatorViewModel) {
                                 backStack.removeLastOrNull()
                             },
                             onToggleFavorite = viewModel::onToggleFavorite,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    entry<DialogueRoute> {
+                        DialogueScreen(
+                            state = state.dialogue,
+                            sourceLanguage = state.sourceLanguage,
+                            targetLanguage = state.targetLanguage,
+                            onVoiceResult = viewModel::onDialogueVoiceResult,
+                            onVoiceUnavailable = viewModel::onDialogueVoiceUnavailable,
+                            onSpeakResult = viewModel::onDialogueSpeakResult,
+                            onSwapLanguages = viewModel::onSwapLanguages,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
@@ -135,6 +152,9 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             voiceButtonEnabled = state.voiceButtonEnabled,
                             onVoiceButtonEnabledChange =
                                 viewModel::onVoiceButtonEnabledChange,
+                            dialogueButtonEnabled = state.dialogueButtonEnabled,
+                            onDialogueButtonEnabledChange =
+                                viewModel::onDialogueButtonEnabledChange,
                             autoTranslateAfterVoice = state.autoTranslateAfterVoice,
                             onAutoTranslateAfterVoiceChange =
                                 viewModel::onAutoTranslateAfterVoiceChange,

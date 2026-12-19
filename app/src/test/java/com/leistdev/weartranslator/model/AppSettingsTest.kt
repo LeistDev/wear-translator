@@ -12,6 +12,7 @@ class AppSettingsTest {
         assertEquals("ru", settings.sourceLanguageCode)
         assertEquals("en", settings.targetLanguageCode)
         assertEquals(true, settings.voiceButtonEnabled)
+        assertEquals(true, settings.dialogueButtonEnabled)
         assertEquals(false, settings.autoTranslateAfterVoice)
         assertEquals(SpeakButtonMode.BOTH, settings.speakButtonMode)
         assertEquals(UiLanguage.SYSTEM, settings.uiLanguage)

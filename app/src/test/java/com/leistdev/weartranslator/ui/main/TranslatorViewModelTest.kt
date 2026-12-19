@@ -63,6 +63,7 @@ class TranslatorViewModelTest {
         assertEquals("ru", state.sourceLanguage.code)
         assertEquals("en", state.targetLanguage.code)
         assertTrue(state.voiceButtonEnabled)
+        assertTrue(state.dialogueButtonEnabled)
         assertFalse(state.autoTranslateAfterVoice)
         assertEquals(SpeakButtonMode.BOTH, state.speakButtonMode)
         assertEquals(UiLanguage.SYSTEM, state.uiLanguage)
@@ -87,6 +88,7 @@ class TranslatorViewModelTest {
                     "de",
                     "fr",
                     voiceButtonEnabled = false,
+                    dialogueButtonEnabled = false,
                     autoTranslateAfterVoice = true,
                     speakButtonMode = SpeakButtonMode.INPUT_ONLY,
                     uiLanguage = UiLanguage.GERMAN,
@@ -101,6 +103,7 @@ class TranslatorViewModelTest {
         assertEquals("de", state.sourceLanguage.code)
         assertEquals("fr", state.targetLanguage.code)
         assertFalse(state.voiceButtonEnabled)
+        assertFalse(state.dialogueButtonEnabled)
         assertTrue(state.autoTranslateAfterVoice)
         assertEquals(SpeakButtonMode.INPUT_ONLY, state.speakButtonMode)
         assertEquals(UiLanguage.GERMAN, state.uiLanguage)
@@ -472,6 +475,179 @@ class TranslatorViewModelTest {
 
         assertFalse(viewModel.uiState.value.voiceButtonEnabled)
         assertEquals(false, repository.lastSavedVoiceButtonEnabled)
+    }
+
+    @Test
+    fun dialogueButtonToggle_updatesStateAndPersists() {
+        val viewModel = createViewModel()
+
+        viewModel.onDialogueButtonEnabledChange(false)
+
+        assertFalse(viewModel.uiState.value.dialogueButtonEnabled)
+        assertEquals(false, repository.lastSavedDialogueButtonEnabled)
+
+        viewModel.onDialogueButtonEnabledChange(true)
+
+        assertTrue(viewModel.uiState.value.dialogueButtonEnabled)
+        assertEquals(true, repository.lastSavedDialogueButtonEnabled)
+    }
+
+    @Test
+    fun dialogueSourceVoiceResult_translatesSpeaksAndAddsHistory() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+
+        viewModel.onDialogueVoiceResult(DialogueSide.SOURCE, "  Привет  ")
+
+        assertEquals(
+            FakeTranslationEngine.Call("Привет", "ru", "en"),
+            engine.calls.single(),
+        )
+        assertEquals(FakeTextSpeaker.Call("Hello", "en"), speaker.calls.single())
+        var state = viewModel.uiState.value.dialogue
+        assertEquals(null, state.busySide)
+        assertEquals("Привет", state.sourceText)
+        assertEquals("Hello", state.translatedText)
+        assertEquals("en", state.translatedLanguageCode)
+        assertTrue(state.speaking)
+        assertEquals(null, state.error)
+        val entry = historyRepository.entries.single()
+        assertEquals("ru", entry.sourceLanguageCode)
+        assertEquals("en", entry.targetLanguageCode)
+        assertEquals("Привет", entry.sourceText)
+        assertEquals("Hello", entry.translatedText)
+
+        speaker.finishSpeaking()
+        state = viewModel.uiState.value.dialogue
+        assertFalse(state.speaking)
+    }
+
+    @Test
+    fun dialogueTargetVoiceResult_translatesBackAndSpeaksSourceLanguage() {
+        engine.outcome = TranslationOutcome.Success("Привет")
+        val viewModel = createViewModel()
+
+        viewModel.onDialogueVoiceResult(DialogueSide.TARGET, "Hello")
+
+        assertEquals(
+            FakeTranslationEngine.Call("Hello", "en", "ru"),
+            engine.calls.single(),
+        )
+        assertEquals(FakeTextSpeaker.Call("Привет", "ru"), speaker.calls.single())
+        val state = viewModel.uiState.value.dialogue
+        assertEquals("Hello", state.sourceText)
+        assertEquals("Привет", state.translatedText)
+        assertEquals("ru", state.translatedLanguageCode)
+        assertTrue(state.speaking)
+    }
+
+    @Test
+    fun dialogueVoiceNotRecognized_showsError() {
+        val viewModel = createViewModel()
+
+        viewModel.onDialogueVoiceResult(DialogueSide.SOURCE, "   ")
+
+        assertEquals(AppError.VOICE_NOT_RECOGNIZED, viewModel.uiState.value.dialogue.error)
+        assertTrue(engine.calls.isEmpty())
+        assertTrue(speaker.calls.isEmpty())
+    }
+
+    @Test
+    fun dialogueVoiceUnavailable_showsError() {
+        val viewModel = createViewModel()
+
+        viewModel.onDialogueVoiceUnavailable()
+
+        assertEquals(AppError.VOICE_UNAVAILABLE, viewModel.uiState.value.dialogue.error)
+    }
+
+    @Test
+    fun dialogueTranslationFailure_showsErrorAndDoesNotSpeakOrSaveHistory() {
+        engine.outcome = TranslationOutcome.Failure(AppError.TRANSLATION_FAILED)
+        val viewModel = createViewModel()
+
+        viewModel.onDialogueVoiceResult(DialogueSide.SOURCE, "Привет")
+
+        val state = viewModel.uiState.value.dialogue
+        assertEquals(AppError.TRANSLATION_FAILED, state.error)
+        assertFalse(state.hasResult)
+        assertFalse(state.isBusy)
+        assertTrue(speaker.calls.isEmpty())
+        assertTrue(historyRepository.entries.isEmpty())
+    }
+
+    @Test
+    fun dialogueDownloadingModel_setsDownloadingFlagUntilReady() {
+        val gate = CompletableDeferred<Unit>()
+        engine.gate = gate
+        engine.announcesDownload = true
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+
+        viewModel.onDialogueVoiceResult(DialogueSide.SOURCE, "Привет")
+
+        var state = viewModel.uiState.value.dialogue
+        assertEquals(DialogueSide.SOURCE, state.busySide)
+        assertTrue(state.downloadingModel)
+        assertTrue(state.isBusy)
+
+        gate.complete(Unit)
+
+        state = viewModel.uiState.value.dialogue
+        assertEquals(null, state.busySide)
+        assertFalse(state.downloadingModel)
+        assertEquals("Hello", state.translatedText)
+    }
+
+    @Test
+    fun dialogueSpeechError_preservesTranslation() {
+        speaker.speakError = AppError.SPEECH_UNAVAILABLE
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+
+        viewModel.onDialogueVoiceResult(DialogueSide.SOURCE, "Привет")
+
+        val state = viewModel.uiState.value.dialogue
+        assertEquals("Hello", state.translatedText)
+        assertEquals(AppError.SPEECH_UNAVAILABLE, state.speechError)
+        assertFalse(state.speaking)
+    }
+
+    @Test
+    fun dialogueSpeakResult_togglesReplay() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+        viewModel.onDialogueVoiceResult(DialogueSide.SOURCE, "Привет")
+        assertTrue(viewModel.uiState.value.dialogue.speaking)
+        assertEquals(1, speaker.calls.size)
+
+        viewModel.onDialogueSpeakResult()
+        assertFalse(viewModel.uiState.value.dialogue.speaking)
+
+        viewModel.onDialogueSpeakResult()
+        assertTrue(viewModel.uiState.value.dialogue.speaking)
+        assertEquals(2, speaker.calls.size)
+        assertEquals(FakeTextSpeaker.Call("Hello", "en"), speaker.calls.last())
+    }
+
+    @Test
+    fun dialogueOpened_resolvesAutoDetectSourceToConcreteLanguage() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(sourceLanguageCode = "auto", targetLanguageCode = "en"),
+            )
+        detector.detectedCode = "de"
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Hallo")
+        viewModel.onTranslate()
+
+        viewModel.onDialogueOpened()
+
+        val state = viewModel.uiState.value
+        assertEquals("de", state.sourceLanguage.code)
+        assertEquals("en", state.targetLanguage.code)
+        assertEquals("de" to "en", repository.lastSavedLanguages)
     }
 
     @Test

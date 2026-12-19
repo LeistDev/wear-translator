@@ -42,6 +42,7 @@ class TranslatorViewModel(
     private var translationJob: Job? = null
     private var speechJob: Job? = null
     private var modelsJob: Job? = null
+    private var dialogueJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -60,6 +61,7 @@ class TranslatorViewModel(
                         sourceLanguage = source,
                         targetLanguage = target,
                         voiceButtonEnabled = clean.voiceButtonEnabled,
+                        dialogueButtonEnabled = clean.dialogueButtonEnabled,
                         autoTranslateAfterVoice = clean.autoTranslateAfterVoice,
                         speakButtonMode = clean.speakButtonMode,
                         uiLanguage = clean.uiLanguage,
@@ -78,8 +80,19 @@ class TranslatorViewModel(
             textSpeaker.isSpeaking.collect { speaking ->
                 if (!speaking) {
                     _uiState.update { state ->
-                        if (state.speakingTarget != null) {
-                            state.copy(speakingTarget = null)
+                        val clearMain = state.speakingTarget != null
+                        val clearDialogue = state.dialogue.speaking
+                        if (clearMain || clearDialogue) {
+                            state.copy(
+                                speakingTarget =
+                                    if (clearMain) null else state.speakingTarget,
+                                dialogue =
+                                    if (clearDialogue) {
+                                        state.dialogue.copy(speaking = false)
+                                    } else {
+                                        state.dialogue
+                                    },
+                            )
                         } else {
                             state
                         }
@@ -176,6 +189,7 @@ class TranslatorViewModel(
 
     fun onSwapLanguages() {
         val current = _uiState.value
+        if (current.dialogue.isBusy) return
         val success = current.translationState as? TranslationState.Success
         cancelTranslation()
         clearSpeech()
@@ -476,12 +490,208 @@ class TranslatorViewModel(
         speechJob = null
         textSpeaker.stop()
         _uiState.update { state ->
-            if (state.speakingTarget != null) {
-                state.copy(speakingTarget = null)
+            val clearMain = state.speakingTarget != null
+            val clearDialogue = state.dialogue.speaking
+            if (clearMain || clearDialogue) {
+                state.copy(
+                    speakingTarget = if (clearMain) null else state.speakingTarget,
+                    dialogue =
+                        if (clearDialogue) {
+                            state.dialogue.copy(speaking = false)
+                        } else {
+                            state.dialogue
+                        },
+                )
             } else {
                 state
             }
         }
+    }
+
+    /** Prepares the dialogue screen: cancels main work and resolves auto-detect to a real language. */
+    fun onDialogueOpened() {
+        cancelDialogue()
+        cancelTranslation()
+        stopSpeaking()
+        clearSpeech()
+        val current = _uiState.value
+        var source = current.sourceLanguage
+        var target = current.targetLanguage
+        var pairChanged = false
+        if (source.code == LanguageCatalog.AUTO_DETECT_CODE) {
+            source =
+                current.lastDetectedSourceCode?.let { LanguageCatalog.byCode(it) }
+                    ?: LanguageCatalog.defaultSource
+            if (target.code == source.code) {
+                target = defaultPartnerFor(source.code)
+            }
+            pairChanged = true
+        }
+        _uiState.update { state ->
+            state.copy(
+                sourceLanguage = source,
+                targetLanguage = target,
+                translationState =
+                    if (pairChanged || current.isBusy) TranslationState.Idle
+                    else state.translationState,
+                dialogue =
+                    state.dialogue.copy(
+                        busySide = null,
+                        downloadingModel = false,
+                        speaking = false,
+                        error = null,
+                        speechError = null,
+                    ),
+            )
+        }
+        if (pairChanged) {
+            persistLanguages(source.code, target.code)
+        }
+    }
+
+    fun onDialogueVoiceResult(side: DialogueSide, text: String?) {
+        val current = _uiState.value
+        if (text.isNullOrBlank()) {
+            cancelDialogue()
+            stopSpeaking()
+            _uiState.update { state ->
+                state.copy(
+                    dialogue =
+                        state.dialogue.copy(
+                            busySide = null,
+                            downloadingModel = false,
+                            error = AppError.VOICE_NOT_RECOGNIZED,
+                            speechError = null,
+                            resultScrollRequest = state.dialogue.resultScrollRequest + 1,
+                        ),
+                )
+            }
+            return
+        }
+        val source =
+            if (side == DialogueSide.SOURCE) current.sourceLanguage else current.targetLanguage
+        val target =
+            if (side == DialogueSide.SOURCE) current.targetLanguage else current.sourceLanguage
+        if (
+            source.code == LanguageCatalog.AUTO_DETECT_CODE ||
+                target.code == LanguageCatalog.AUTO_DETECT_CODE
+        ) {
+            return
+        }
+        val trimmedText = text.trim()
+        cancelDialogue()
+        stopSpeaking()
+        _uiState.update { state ->
+            state.copy(
+                dialogue =
+                    state.dialogue.copy(
+                        busySide = side,
+                        downloadingModel = false,
+                        error = null,
+                        speechError = null,
+                        sourceText = trimmedText,
+                        translatedText = "",
+                        translatedLanguageCode = null,
+                        resultScrollRequest = state.dialogue.resultScrollRequest + 1,
+                    ),
+            )
+        }
+        dialogueJob =
+            viewModelScope.launch {
+                val outcome =
+                    translationEngine.translate(
+                        text = trimmedText,
+                        sourceLanguageCode = source.code,
+                        targetLanguageCode = target.code,
+                        onDownloadingModel = {
+                            _uiState.update { state ->
+                                if (state.dialogue.busySide == side) {
+                                    state.copy(
+                                        dialogue = state.dialogue.copy(downloadingModel = true),
+                                    )
+                                } else {
+                                    state
+                                }
+                            }
+                        },
+                    )
+                if (_uiState.value.dialogue.busySide != side) return@launch
+                when (outcome) {
+                    is TranslationOutcome.Success -> {
+                        _uiState.update { state ->
+                            state.copy(
+                                dialogue =
+                                    state.dialogue.copy(
+                                        busySide = null,
+                                        downloadingModel = false,
+                                        translatedText = outcome.translatedText,
+                                        translatedLanguageCode = target.code,
+                                        error = null,
+                                        speechError = null,
+                                        resultScrollRequest = state.dialogue.resultScrollRequest + 1,
+                                    ),
+                            )
+                        }
+                        historyRepository.addEntry(
+                            HistoryEntry(
+                                createdAtMillis = System.currentTimeMillis(),
+                                sourceLanguageCode = source.code,
+                                targetLanguageCode = target.code,
+                                sourceText = trimmedText,
+                                translatedText = outcome.translatedText,
+                            ),
+                        )
+                        speakDialogueTranslation(outcome.translatedText, target.code)
+                    }
+                    is TranslationOutcome.Failure -> {
+                        _uiState.update { state ->
+                            state.copy(
+                                dialogue =
+                                    state.dialogue.copy(
+                                        busySide = null,
+                                        downloadingModel = false,
+                                        error = outcome.error,
+                                        resultScrollRequest = state.dialogue.resultScrollRequest + 1,
+                                    ),
+                            )
+                        }
+                    }
+                }
+            }
+    }
+
+    fun onDialogueVoiceUnavailable() {
+        cancelDialogue()
+        stopSpeaking()
+        _uiState.update { state ->
+            state.copy(
+                dialogue =
+                    state.dialogue.copy(
+                        busySide = null,
+                        downloadingModel = false,
+                        error = AppError.VOICE_UNAVAILABLE,
+                        speechError = null,
+                        resultScrollRequest = state.dialogue.resultScrollRequest + 1,
+                    ),
+            )
+        }
+    }
+
+    fun onDialogueSpeakResult() {
+        val dialogue = _uiState.value.dialogue
+        if (dialogue.speaking) {
+            stopSpeaking()
+            return
+        }
+        val text = dialogue.translatedText.trim()
+        val languageCode = dialogue.translatedLanguageCode ?: return
+        if (text.isEmpty()) return
+        speakDialogueTranslation(text, languageCode)
+    }
+
+    fun onDialogueButtonEnabledChange(enabled: Boolean) {
+        _uiState.update { state -> state.copy(dialogueButtonEnabled = enabled) }
+        viewModelScope.launch { settingsRepository.setDialogueButtonEnabled(enabled) }
     }
 
     fun onSpeakButtonModeChange(mode: SpeakButtonMode) {
@@ -713,14 +923,56 @@ class TranslatorViewModel(
             }
     }
 
+    private fun speakDialogueTranslation(text: String, languageCode: String) {
+        speechJob?.cancel()
+        textSpeaker.stop()
+        _uiState.update { state ->
+            state.copy(
+                speakingTarget = null,
+                dialogue = state.dialogue.copy(speaking = false, speechError = null),
+            )
+        }
+        speechJob =
+            viewModelScope.launch {
+                val error = textSpeaker.speak(text, languageCode)
+                if (error != null) {
+                    _uiState.update { state ->
+                        state.copy(
+                            dialogue =
+                                state.dialogue.copy(
+                                    speaking = false,
+                                    speechError = error,
+                                    resultScrollRequest = state.dialogue.resultScrollRequest + 1,
+                                ),
+                        )
+                    }
+                } else if (textSpeaker.isSpeaking.value) {
+                    _uiState.update { state ->
+                        state.copy(
+                            dialogue = state.dialogue.copy(speaking = true, speechError = null),
+                        )
+                    }
+                }
+            }
+    }
+
+    private fun cancelDialogue() {
+        dialogueJob?.cancel()
+        dialogueJob = null
+    }
+
     private fun clearSpeech() {
         stopSpeaking()
         _uiState.update { state ->
-            if (state.speechError != null) {
-                state.copy(speechError = null)
-            } else {
-                state
+            var updated = state
+            if (updated.speechError != null) {
+                updated = updated.copy(speechError = null)
             }
+            if (updated.dialogue.speechError != null) {
+                updated =
+                    updated.copy(dialogue = updated.dialogue.copy(speechError = null))
+            }
+            updated
         }
     }
 
@@ -739,6 +991,7 @@ class TranslatorViewModel(
 
     override fun onCleared() {
         cancelTranslation()
+        cancelDialogue()
         stopSpeaking()
         modelsJob?.cancel()
         textSpeaker.release()

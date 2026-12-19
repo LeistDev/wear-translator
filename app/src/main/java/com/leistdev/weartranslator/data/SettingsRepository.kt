@@ -12,6 +12,8 @@ interface SettingsRepository {
 
     suspend fun setVoiceButtonEnabled(enabled: Boolean)
 
+    suspend fun setDialogueButtonEnabled(enabled: Boolean)
+
     suspend fun setAutoTranslateAfterVoice(enabled: Boolean)
 
     suspend fun setSpeakButtonMode(mode: SpeakButtonMode)

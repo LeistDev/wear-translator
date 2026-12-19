@@ -46,6 +46,8 @@ import com.leistdev.weartranslator.ui.components.OpenCodeSwitch
 fun SettingsScreen(
     voiceButtonEnabled: Boolean,
     onVoiceButtonEnabledChange: (Boolean) -> Unit,
+    dialogueButtonEnabled: Boolean = true,
+    onDialogueButtonEnabledChange: (Boolean) -> Unit = {},
     autoTranslateAfterVoice: Boolean,
     onAutoTranslateAfterVoiceChange: (Boolean) -> Unit,
     speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
@@ -87,6 +89,19 @@ fun SettingsScreen(
                     description = stringResource(R.string.voice_button_setting_description),
                     checked = voiceButtonEnabled,
                     onCheckedChange = onVoiceButtonEnabledChange,
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .minimumVerticalContentPadding(
+                                CardDefaults.minimumVerticalListContentPadding,
+                            ),
+                )
+            }
+            item(key = "dialogue") {
+                ToggleSettingRow(
+                    label = stringResource(R.string.dialogue_button_setting),
+                    description = stringResource(R.string.voice_button_setting_description),
+                    checked = dialogueButtonEnabled,
+                    onCheckedChange = onDialogueButtonEnabledChange,
                     modifier =
                         Modifier.fillMaxWidth()
                             .minimumVerticalContentPadding(

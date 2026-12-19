@@ -33,6 +33,8 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
                         targetLanguageCode =
                             preferences[Keys.TARGET_LANGUAGE] ?: LanguageCatalog.DEFAULT_TARGET_CODE,
                         voiceButtonEnabled = preferences[Keys.VOICE_BUTTON_ENABLED] ?: true,
+                        dialogueButtonEnabled =
+                            preferences[Keys.DIALOGUE_BUTTON_ENABLED] ?: true,
                         autoTranslateAfterVoice =
                             preferences[Keys.AUTO_TRANSLATE_AFTER_VOICE] ?: false,
                         speakButtonMode =
@@ -53,6 +55,10 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
 
     override suspend fun setVoiceButtonEnabled(enabled: Boolean) {
         dataStore.edit { preferences -> preferences[Keys.VOICE_BUTTON_ENABLED] = enabled }
+    }
+
+    override suspend fun setDialogueButtonEnabled(enabled: Boolean) {
+        dataStore.edit { preferences -> preferences[Keys.DIALOGUE_BUTTON_ENABLED] = enabled }
     }
 
     override suspend fun setAutoTranslateAfterVoice(enabled: Boolean) {
@@ -90,6 +96,7 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
         val SOURCE_LANGUAGE = stringPreferencesKey("source_language")
         val TARGET_LANGUAGE = stringPreferencesKey("target_language")
         val VOICE_BUTTON_ENABLED = booleanPreferencesKey("voice_button_enabled")
+        val DIALOGUE_BUTTON_ENABLED = booleanPreferencesKey("dialogue_button_enabled")
         val AUTO_TRANSLATE_AFTER_VOICE = booleanPreferencesKey("auto_translate_after_voice")
         val SPEAK_BUTTON_MODE = stringPreferencesKey("speak_button_mode")
         val UI_LANGUAGE = stringPreferencesKey("ui_language")

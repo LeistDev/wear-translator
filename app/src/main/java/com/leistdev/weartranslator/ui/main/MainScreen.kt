@@ -78,6 +78,7 @@ fun MainScreen(
     onSpeakResult: () -> Unit,
     onToggleResultFavorite: () -> Unit,
     onExpandResult: () -> Unit,
+    onDialogueClick: () -> Unit,
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -127,6 +128,7 @@ fun MainScreen(
         onSpeakResult = onSpeakResult,
         onToggleResultFavorite = onToggleResultFavorite,
         onExpandResult = onExpandResult,
+        onDialogueClick = onDialogueClick,
         onHistoryClick = onHistoryClick,
         onSettingsClick = onSettingsClick,
         modifier = modifier,
@@ -146,6 +148,7 @@ fun MainScreenContent(
     onSpeakResult: () -> Unit,
     onToggleResultFavorite: () -> Unit,
     onExpandResult: () -> Unit,
+    onDialogueClick: () -> Unit,
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -275,6 +278,33 @@ fun MainScreenContent(
                                     CardDefaults.minimumVerticalListContentPadding,
                                 ),
                         transformation = SurfaceTransformation(transformationSpec),
+                    )
+                }
+            }
+            if (state.dialogueButtonEnabled) {
+                item(key = "dialogue") {
+                    FilledTonalButton(
+                        onClick = onDialogueClick,
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .transformedHeight(this, transformationSpec)
+                                .minimumVerticalContentPadding(
+                                    ButtonDefaults.minimumVerticalListContentPadding,
+                                ),
+                        transformation = SurfaceTransformation(transformationSpec),
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_forum),
+                                contentDescription = null,
+                            )
+                        },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.dialogue_title),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
                     )
                 }
             }
