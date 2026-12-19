@@ -75,6 +75,31 @@ class AppSettingsTest {
     }
 
     @Test
+    fun sanitized_acceptsAutoDetectAsSource() {
+        val settings = AppSettings(sourceLanguageCode = "auto", targetLanguageCode = "en")
+
+        assertEquals(settings, settings.sanitized())
+    }
+
+    @Test
+    fun sanitized_dropsAutoDetectFromRecentAndFavoritesAndTarget() {
+        val settings =
+            AppSettings(
+                sourceLanguageCode = "auto",
+                targetLanguageCode = "auto",
+                recentLanguageCodes = listOf("auto", "de"),
+                favoriteLanguageCodes = listOf("auto", "fr"),
+            )
+
+        val clean = settings.sanitized()
+
+        assertEquals("auto", clean.sourceLanguageCode)
+        assertEquals("en", clean.targetLanguageCode)
+        assertEquals(listOf("de"), clean.recentLanguageCodes)
+        assertEquals(listOf("fr"), clean.favoriteLanguageCodes)
+    }
+
+    @Test
     fun sanitized_cleansRecentAndFavoriteLists() {
         val settings =
             AppSettings(

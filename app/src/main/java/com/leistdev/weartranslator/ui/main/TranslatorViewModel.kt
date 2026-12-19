@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.leistdev.weartranslator.data.HistoryCodec
 import com.leistdev.weartranslator.data.HistoryRepository
 import com.leistdev.weartranslator.data.LanguageCatalog
+import com.leistdev.weartranslator.data.LanguageDetector
 import com.leistdev.weartranslator.data.SettingsRepository
 import com.leistdev.weartranslator.data.TextSpeaker
 import com.leistdev.weartranslator.data.TranslationEngine
@@ -32,6 +33,7 @@ class TranslatorViewModel(
     private val translationEngine: TranslationEngine,
     private val textSpeaker: TextSpeaker,
     private val translationModels: TranslationModels,
+    private val languageDetector: LanguageDetector,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TranslatorUiState())
@@ -45,7 +47,13 @@ class TranslatorViewModel(
         viewModelScope.launch {
             settingsRepository.settings.collect { settings ->
                 val clean = settings.sanitized()
-                val source = LanguageCatalog.byCode(clean.sourceLanguageCode) ?: LanguageCatalog.defaultSource
+                val source =
+                    if (clean.sourceLanguageCode == LanguageCatalog.AUTO_DETECT_CODE) {
+                        LanguageCatalog.autoDetectLanguage
+                    } else {
+                        LanguageCatalog.byCode(clean.sourceLanguageCode)
+                            ?: LanguageCatalog.defaultSource
+                    }
                 val target = LanguageCatalog.byCode(clean.targetLanguageCode) ?: LanguageCatalog.defaultTarget
                 _uiState.update { state ->
                     state.copy(
@@ -100,12 +108,35 @@ class TranslatorViewModel(
 
     fun onLanguageSelected(forSource: Boolean, language: Language) {
         val current = _uiState.value
+        if (forSource && language.code == LanguageCatalog.AUTO_DETECT_CODE) {
+            val pairChanged = current.sourceLanguage.code != LanguageCatalog.AUTO_DETECT_CODE
+            if (pairChanged) {
+                cancelTranslation()
+                clearSpeech()
+            }
+            _uiState.update { state ->
+                state.copy(
+                    sourceLanguage = LanguageCatalog.autoDetectLanguage,
+                    translationState =
+                        if (pairChanged) TranslationState.Idle else state.translationState,
+                )
+            }
+            if (pairChanged) {
+                persistLanguages(LanguageCatalog.AUTO_DETECT_CODE, current.targetLanguage.code)
+            }
+            return
+        }
         val newSource: Language
         val newTarget: Language
         if (forSource) {
             if (language.code == current.targetLanguage.code) {
-                newSource = current.targetLanguage
-                newTarget = current.sourceLanguage
+                if (current.sourceLanguage.code == LanguageCatalog.AUTO_DETECT_CODE) {
+                    newSource = language
+                    newTarget = defaultPartnerFor(language.code)
+                } else {
+                    newSource = current.targetLanguage
+                    newTarget = current.sourceLanguage
+                }
             } else {
                 newSource = language
                 newTarget = current.targetLanguage
@@ -150,7 +181,16 @@ class TranslatorViewModel(
         clearSpeech()
         val newInput = success?.translatedText ?: current.inputText
         val newSource = current.targetLanguage
-        val newTarget = current.sourceLanguage
+        val newTarget =
+            if (current.sourceLanguage.code == LanguageCatalog.AUTO_DETECT_CODE) {
+                val detected =
+                    current.lastDetectedSourceCode?.let { LanguageCatalog.byCode(it) }
+                        ?: LanguageCatalog.defaultSource
+                if (detected.code == newSource.code) defaultPartnerFor(newSource.code)
+                else detected
+            } else {
+                current.sourceLanguage
+            }
         _uiState.update { state ->
             state.copy(
                 sourceLanguage = newSource,
@@ -206,7 +246,7 @@ class TranslatorViewModel(
     fun onToggleResultFavorite() {
         val state = _uiState.value
         val success = state.translationState as? TranslationState.Success ?: return
-        val sourceCode = state.sourceLanguage.code
+        val sourceCode = state.effectiveSourceCode ?: return
         val targetCode = state.targetLanguage.code
         val sourceText = state.inputText.trim()
         val existing =
@@ -407,6 +447,10 @@ class TranslatorViewModel(
         }
         val text = current.inputText.trim()
         if (text.isEmpty()) return
+        if (current.sourceLanguage.code == LanguageCatalog.AUTO_DETECT_CODE) {
+            speakWithAutoDetect(text)
+            return
+        }
         speak(text = text, languageCode = current.sourceLanguage.code, target = SpeakTarget.INPUT)
     }
 
@@ -471,10 +515,38 @@ class TranslatorViewModel(
         }
         translationJob =
             viewModelScope.launch {
+                val effectiveSourceCode =
+                    if (source.code == LanguageCatalog.AUTO_DETECT_CODE) {
+                        val detected = detectSourceLanguage(text)
+                        if (detected == null || detected == target.code) {
+                            _uiState.update { state ->
+                                if (
+                                    state.sourceLanguage.code == source.code &&
+                                        state.targetLanguage.code == target.code
+                                ) {
+                                    state.copy(
+                                        translationState =
+                                            TranslationState.Error(
+                                                AppError.LANGUAGE_DETECT_FAILED,
+                                            ),
+                                    )
+                                } else {
+                                    state
+                                }
+                            }
+                            return@launch
+                        }
+                        _uiState.update { state ->
+                            state.copy(lastDetectedSourceCode = detected)
+                        }
+                        detected
+                    } else {
+                        source.code
+                    }
                 val outcome =
                     translationEngine.translate(
                         text = text,
-                        sourceLanguageCode = source.code,
+                        sourceLanguageCode = effectiveSourceCode,
                         targetLanguageCode = target.code,
                         onDownloadingModel = {
                             _uiState.update { state ->
@@ -507,7 +579,7 @@ class TranslatorViewModel(
                         historyRepository.addEntry(
                             HistoryEntry(
                                 createdAtMillis = System.currentTimeMillis(),
-                                sourceLanguageCode = source.code,
+                                sourceLanguageCode = effectiveSourceCode,
                                 targetLanguageCode = target.code,
                                 sourceText = text,
                                 translatedText = outcome.translatedText,
@@ -569,6 +641,53 @@ class TranslatorViewModel(
     fun onUiLanguageChange(language: UiLanguage) {
         _uiState.update { state -> state.copy(uiLanguage = language) }
         viewModelScope.launch { settingsRepository.setUiLanguage(language) }
+    }
+
+    private suspend fun detectSourceLanguage(text: String): String? {
+        val detected = languageDetector.detectLanguageCode(text) ?: return null
+        return LanguageCatalog.byCode(detected)?.code
+    }
+
+    private fun defaultPartnerFor(languageCode: String): Language =
+        if (languageCode == LanguageCatalog.DEFAULT_TARGET_CODE) {
+            LanguageCatalog.defaultSource
+        } else {
+            LanguageCatalog.defaultTarget
+        }
+
+    private fun speakWithAutoDetect(text: String) {
+        speechJob?.cancel()
+        textSpeaker.stop()
+        _uiState.update { state -> state.copy(speakingTarget = null, speechError = null) }
+        speechJob =
+            viewModelScope.launch {
+                val detected = detectSourceLanguage(text)
+                if (detected == null) {
+                    _uiState.update { state ->
+                        state.copy(
+                            speakingTarget = null,
+                            speechError = AppError.LANGUAGE_DETECT_FAILED,
+                            resultScrollRequest = state.resultScrollRequest + 1,
+                        )
+                    }
+                    return@launch
+                }
+                _uiState.update { state -> state.copy(lastDetectedSourceCode = detected) }
+                val error = textSpeaker.speak(text, detected)
+                if (error != null) {
+                    _uiState.update { state ->
+                        state.copy(
+                            speakingTarget = null,
+                            speechError = error,
+                            resultScrollRequest = state.resultScrollRequest + 1,
+                        )
+                    }
+                } else if (textSpeaker.isSpeaking.value) {
+                    _uiState.update { state ->
+                        state.copy(speakingTarget = SpeakTarget.INPUT, speechError = null)
+                    }
+                }
+            }
     }
 
     private fun speak(text: String, languageCode: String, target: SpeakTarget) {
@@ -634,6 +753,7 @@ class TranslatorViewModel(
             translationEngine: TranslationEngine,
             textSpeaker: TextSpeaker,
             translationModels: TranslationModels,
+            languageDetector: LanguageDetector,
         ): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 TranslatorViewModel(
@@ -642,6 +762,7 @@ class TranslatorViewModel(
                     translationEngine,
                     textSpeaker,
                     translationModels,
+                    languageDetector,
                 )
             }
         }

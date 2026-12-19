@@ -59,6 +59,7 @@ import androidx.wear.compose.material3.lazy.transformedHeight
 import com.leistdev.weartranslator.R
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.Language
+import com.leistdev.weartranslator.ui.components.displayName
 import com.leistdev.weartranslator.ui.components.messageRes
 
 private const val RESULT_ITEM_INDEX = 3
@@ -394,7 +395,7 @@ private fun LanguageSlot(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            text = language.nativeName,
+            text = language.displayName(),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,

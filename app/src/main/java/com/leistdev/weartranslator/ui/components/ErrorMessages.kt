@@ -17,4 +17,5 @@ fun AppError.messageRes(): Int =
         AppError.MODELS_LOAD_FAILED -> R.string.error_models_load_failed
         AppError.MODEL_DELETE_FAILED -> R.string.error_model_delete_failed
         AppError.MODEL_DOWNLOAD_FAILED -> R.string.error_model_download_failed
+        AppError.LANGUAGE_DETECT_FAILED -> R.string.error_language_detect_failed
     }

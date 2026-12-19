@@ -56,6 +56,7 @@ data class TranslatorUiState(
     val translationState: TranslationState = TranslationState.Idle,
     val speechError: AppError? = null,
     val speakingTarget: SpeakTarget? = null,
+    val lastDetectedSourceCode: String? = null,
     val downloadedModels: DownloadedModelsState = DownloadedModelsState(),
     val resultScrollRequest: Int = 0,
 ) {
@@ -75,13 +76,23 @@ data class TranslatorUiState(
             speakButtonMode.showsOutput &&
                 (translationState as? TranslationState.Success)?.translatedText?.isNotBlank() == true
 
+    /** Concrete source language used for the last result, resolving auto-detect when needed. */
+    val effectiveSourceCode: String?
+        get() =
+            if (sourceLanguage.code == LanguageCatalog.AUTO_DETECT_CODE) {
+                lastDetectedSourceCode
+            } else {
+                sourceLanguage.code
+            }
+
     /** History record matching the currently displayed successful translation, if any. */
     val currentResultEntry: HistoryEntry?
         get() {
             val success = translationState as? TranslationState.Success ?: return null
+            val sourceCode = effectiveSourceCode ?: return null
             val sourceText = inputText.trim()
             return history.firstOrNull {
-                it.sourceLanguageCode == sourceLanguage.code &&
+                it.sourceLanguageCode == sourceCode &&
                     it.targetLanguageCode == targetLanguage.code &&
                     it.sourceText == sourceText &&
                     it.translatedText == success.translatedText

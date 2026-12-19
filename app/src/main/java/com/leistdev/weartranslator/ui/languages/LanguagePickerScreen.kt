@@ -78,6 +78,62 @@ fun LanguagePickerScreen(
                     )
                 }
             }
+            if (forSource) {
+                item(key = "auto_detect") {
+                    val autoSelected =
+                        selectedLanguage.code == LanguageCatalog.AUTO_DETECT_CODE
+                    Card(
+                        onClick = {
+                            onLanguageSelected(LanguageCatalog.autoDetectLanguage)
+                        },
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .transformedHeight(this, transformationSpec)
+                                .minimumVerticalContentPadding(
+                                    CardDefaults.minimumVerticalListContentPadding,
+                                ),
+                        transformation = SurfaceTransformation(transformationSpec),
+                        colors =
+                            CardDefaults.cardColors(
+                                containerColor =
+                                    if (autoSelected) {
+                                        MaterialTheme.colorScheme.surfaceContainerHigh
+                                    } else {
+                                        MaterialTheme.colorScheme.surfaceContainer
+                                    },
+                            ),
+                        contentPadding =
+                            PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.detect_language_title),
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color =
+                                    if (autoSelected) {
+                                        MaterialTheme.colorScheme.secondary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (autoSelected) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_check),
+                                    contentDescription = stringResource(R.string.selected_language),
+                                    modifier = Modifier.size(20.dp),
+                                    tint = MaterialTheme.colorScheme.secondary,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
             if (favoriteLanguages.isNotEmpty()) {
                 item(key = "favorites_header") {
                     SectionHeader(

@@ -14,7 +14,13 @@ data class AppSettings(
 ) {
     /** Replaces unknown codes, removes equal source/target languages and cleans language lists. */
     fun sanitized(): AppSettings {
-        val source = LanguageCatalog.byCode(sourceLanguageCode)?.code ?: LanguageCatalog.DEFAULT_SOURCE_CODE
+        val source =
+            if (sourceLanguageCode == LanguageCatalog.AUTO_DETECT_CODE) {
+                LanguageCatalog.AUTO_DETECT_CODE
+            } else {
+                LanguageCatalog.byCode(sourceLanguageCode)?.code
+                    ?: LanguageCatalog.DEFAULT_SOURCE_CODE
+            }
         var target = LanguageCatalog.byCode(targetLanguageCode)?.code
         if (target == null) {
             target =

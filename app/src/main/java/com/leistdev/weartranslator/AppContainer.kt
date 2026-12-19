@@ -5,6 +5,8 @@ import com.leistdev.weartranslator.data.AndroidTextSpeaker
 import com.leistdev.weartranslator.data.DataStoreHistoryRepository
 import com.leistdev.weartranslator.data.DataStoreSettingsRepository
 import com.leistdev.weartranslator.data.HistoryRepository
+import com.leistdev.weartranslator.data.LanguageDetector
+import com.leistdev.weartranslator.data.MlKitLanguageDetector
 import com.leistdev.weartranslator.data.MlKitTranslationEngine
 import com.leistdev.weartranslator.data.NetworkMonitor
 import com.leistdev.weartranslator.data.SettingsRepository
@@ -28,4 +30,6 @@ class AppContainer(context: Context) {
     val translationModels: TranslationModels = mlKitTranslationEngine
 
     val textSpeaker: TextSpeaker = AndroidTextSpeaker(appContext)
+
+    val languageDetector: LanguageDetector = MlKitLanguageDetector()
 }

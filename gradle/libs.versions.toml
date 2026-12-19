@@ -9,6 +9,7 @@ lifecycle = "2.10.0"
 navigation3 = "1.2.2"
 datastore = "1.3.0"
 mlkitTranslate = "17.0.3"
+mlkitLanguageId = "17.0.6"
 serializationJson = "1.13.0"
 coroutines = "1.10.2"
 junit = "4.13.2"
@@ -33,6 +34,7 @@ androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", vers
 
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 mlkit-translate = { module = "com.google.mlkit:translate", version.ref = "mlkitTranslate" }
+mlkit-language-id = { module = "com.google.mlkit:language-id", version.ref = "mlkitLanguageId" }
 
 junit = { module = "junit:junit", version.ref = "junit" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serializationJson" }

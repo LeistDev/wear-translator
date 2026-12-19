@@ -31,6 +31,7 @@ class MainActivity : ComponentActivity() {
                                 container.translationEngine,
                                 container.textSpeaker,
                                 container.translationModels,
+                                container.languageDetector,
                             ),
                     )
                 val state by viewModel.uiState.collectAsStateWithLifecycle()

@@ -1,6 +1,7 @@
 package com.leistdev.weartranslator.ui.main
 
 import com.leistdev.weartranslator.data.FakeHistoryRepository
+import com.leistdev.weartranslator.data.FakeLanguageDetector
 import com.leistdev.weartranslator.data.FakeSettingsRepository
 import com.leistdev.weartranslator.data.FakeTextSpeaker
 import com.leistdev.weartranslator.data.FakeTranslationEngine
@@ -33,6 +34,7 @@ class TranslatorViewModelTest {
     private lateinit var engine: FakeTranslationEngine
     private lateinit var speaker: FakeTextSpeaker
     private lateinit var models: FakeTranslationModels
+    private lateinit var detector: FakeLanguageDetector
 
     @Before
     fun setUp() {
@@ -42,6 +44,7 @@ class TranslatorViewModelTest {
         engine = FakeTranslationEngine()
         speaker = FakeTextSpeaker()
         models = FakeTranslationModels()
+        detector = FakeLanguageDetector()
     }
 
     @After
@@ -50,7 +53,7 @@ class TranslatorViewModelTest {
     }
 
     private fun createViewModel() =
-        TranslatorViewModel(repository, historyRepository, engine, speaker, models)
+        TranslatorViewModel(repository, historyRepository, engine, speaker, models, detector)
 
     @Test
     fun initialState_usesDefaults() {
@@ -716,6 +719,155 @@ class TranslatorViewModelTest {
 
         assertEquals(UiLanguage.SYSTEM, viewModel.uiState.value.uiLanguage)
         assertEquals(UiLanguage.SYSTEM, repository.lastSavedUiLanguage)
+    }
+
+    @Test
+    fun autoDetectSource_detectsLanguageAndTranslates() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(sourceLanguageCode = "auto", targetLanguageCode = "en"),
+            )
+        detector.detectedCode = "de"
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("Hallo")
+        viewModel.onTranslate()
+
+        assertEquals(listOf("Hallo"), detector.calls)
+        assertEquals(FakeTranslationEngine.Call("Hallo", "de", "en"), engine.calls.single())
+        val state = viewModel.uiState.value
+        assertEquals("auto", state.sourceLanguage.code)
+        assertEquals("de", state.lastDetectedSourceCode)
+        assertEquals("de", state.effectiveSourceCode)
+        assertEquals(TranslationState.Success("Hello"), state.translationState)
+        val entry = historyRepository.entries.single()
+        assertEquals("de", entry.sourceLanguageCode)
+        assertEquals("en", entry.targetLanguageCode)
+    }
+
+    @Test
+    fun autoDetectSource_failureShowsDetectError() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(sourceLanguageCode = "auto", targetLanguageCode = "en"),
+            )
+        detector.detectedCode = null
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("???")
+        viewModel.onTranslate()
+
+        assertTrue(engine.calls.isEmpty())
+        assertEquals(
+            TranslationState.Error(AppError.LANGUAGE_DETECT_FAILED),
+            viewModel.uiState.value.translationState,
+        )
+    }
+
+    @Test
+    fun autoDetectSource_sameAsTargetShowsDetectError() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(sourceLanguageCode = "auto", targetLanguageCode = "en"),
+            )
+        detector.detectedCode = "en"
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("Hello")
+        viewModel.onTranslate()
+
+        assertTrue(engine.calls.isEmpty())
+        assertEquals(
+            TranslationState.Error(AppError.LANGUAGE_DETECT_FAILED),
+            viewModel.uiState.value.translationState,
+        )
+    }
+
+    @Test
+    fun autoDetectSpeakInput_usesDetectedLanguage() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(sourceLanguageCode = "auto", targetLanguageCode = "en"),
+            )
+        detector.detectedCode = "fr"
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("Bonjour")
+        viewModel.onSpeakInput()
+
+        assertEquals(listOf("Bonjour"), detector.calls)
+        assertEquals(FakeTextSpeaker.Call("Bonjour", "fr"), speaker.calls.single())
+        assertEquals(SpeakTarget.INPUT, viewModel.uiState.value.speakingTarget)
+        assertEquals("fr", viewModel.uiState.value.lastDetectedSourceCode)
+    }
+
+    @Test
+    fun autoDetectSpeakInput_failureShowsDetectError() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(sourceLanguageCode = "auto", targetLanguageCode = "en"),
+            )
+        detector.detectedCode = null
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("???")
+        viewModel.onSpeakInput()
+
+        assertTrue(speaker.calls.isEmpty())
+        assertEquals(AppError.LANGUAGE_DETECT_FAILED, viewModel.uiState.value.speechError)
+    }
+
+    @Test
+    fun selectingAutoDetectSource_persistsAutoAndSkipsRecent() {
+        val viewModel = createViewModel()
+
+        viewModel.onLanguageSelected(
+            forSource = true,
+            language = LanguageCatalog.autoDetectLanguage,
+        )
+
+        val state = viewModel.uiState.value
+        assertEquals("auto", state.sourceLanguage.code)
+        assertEquals("en", state.targetLanguage.code)
+        assertEquals("auto" to "en", repository.lastSavedLanguages)
+        assertTrue(state.recentLanguageCodes.isEmpty())
+        assertTrue(repository.lastSavedRecentLanguageCodes == null)
+    }
+
+    @Test
+    fun selectingSourceEqualToTargetWhenAutoSource_picksOtherTarget() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(sourceLanguageCode = "auto", targetLanguageCode = "en"),
+            )
+        val viewModel = createViewModel()
+
+        viewModel.onLanguageSelected(forSource = true, language = LanguageCatalog.defaultTarget)
+
+        val state = viewModel.uiState.value
+        assertEquals("en", state.sourceLanguage.code)
+        assertEquals("ru", state.targetLanguage.code)
+        assertEquals("en" to "ru", repository.lastSavedLanguages)
+    }
+
+    @Test
+    fun swapWithAutoSource_usesDetectedLanguageAsTarget() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(sourceLanguageCode = "auto", targetLanguageCode = "en"),
+            )
+        detector.detectedCode = "de"
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Hallo")
+        viewModel.onTranslate()
+
+        viewModel.onSwapLanguages()
+
+        val state = viewModel.uiState.value
+        assertEquals("en", state.sourceLanguage.code)
+        assertEquals("de", state.targetLanguage.code)
+        assertEquals("en" to "de", repository.lastSavedLanguages)
     }
 
     @Test

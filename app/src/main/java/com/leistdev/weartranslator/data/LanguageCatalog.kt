@@ -6,6 +6,7 @@ object LanguageCatalog {
     const val DEFAULT_SOURCE_CODE = "ru"
     const val DEFAULT_TARGET_CODE = "en"
     const val ENGLISH_CODE = "en"
+    const val AUTO_DETECT_CODE = "auto"
 
     val languages: List<Language> =
         listOf(
@@ -74,6 +75,7 @@ object LanguageCatalog {
 
     val defaultSource: Language = requireNotNull(byCode(DEFAULT_SOURCE_CODE))
     val defaultTarget: Language = requireNotNull(byCode(DEFAULT_TARGET_CODE))
+    val autoDetectLanguage = Language(AUTO_DETECT_CODE, "Auto-detect", "")
 
     fun byCode(code: String): Language? = languagesByCode[code]
 }
