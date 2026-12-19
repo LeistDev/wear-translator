@@ -38,6 +38,8 @@ import com.leistdev.weartranslator.ui.components.OpenCodeSwitch
 fun SettingsScreen(
     voiceButtonEnabled: Boolean,
     onVoiceButtonEnabledChange: (Boolean) -> Unit,
+    autoTranslateAfterVoice: Boolean,
+    onAutoTranslateAfterVoiceChange: (Boolean) -> Unit,
     onAboutClick: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -65,40 +67,35 @@ fun SettingsScreen(
                 }
             }
             item(key = "voice") {
-                val shape = MaterialTheme.shapes.large
-                Row(
+                ToggleSettingRow(
+                    label = stringResource(R.string.voice_button_setting),
+                    description = stringResource(R.string.voice_button_setting_description),
+                    checked = voiceButtonEnabled,
+                    onCheckedChange = onVoiceButtonEnabledChange,
                     modifier =
                         Modifier.fillMaxWidth()
                             .transformedHeight(this, transformationSpec)
                             .minimumVerticalContentPadding(
                                 CardDefaults.minimumVerticalListContentPadding,
-                            )
-                            .clip(shape)
-                            .background(MaterialTheme.colorScheme.surfaceContainer)
-                            .toggleable(
-                                value = voiceButtonEnabled,
-                                role = Role.Switch,
-                                onValueChange = onVoiceButtonEnabledChange,
-                            )
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.voice_button_setting),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = stringResource(R.string.voice_button_setting_description),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    OpenCodeSwitch(checked = voiceButtonEnabled)
-                }
+                            ),
+                    transformation = SurfaceTransformation(transformationSpec),
+                )
+            }
+            item(key = "auto_translate") {
+                ToggleSettingRow(
+                    label = stringResource(R.string.auto_translate_after_voice),
+                    description =
+                        stringResource(R.string.auto_translate_after_voice_description),
+                    checked = autoTranslateAfterVoice,
+                    onCheckedChange = onAutoTranslateAfterVoiceChange,
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .transformedHeight(this, transformationSpec)
+                            .minimumVerticalContentPadding(
+                                CardDefaults.minimumVerticalListContentPadding,
+                            ),
+                    transformation = SurfaceTransformation(transformationSpec),
+                )
             }
             item(key = "about") {
                 FilledTonalButton(
@@ -113,12 +110,53 @@ fun SettingsScreen(
                     label = {
                         Text(
                             text = stringResource(R.string.about_title),
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun ToggleSettingRow(
+    label: String,
+    description: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    transformation: SurfaceTransformation? = null,
+) {
+    val shape = MaterialTheme.shapes.large
+    Row(
+        modifier =
+            modifier
+                .clip(shape)
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .toggleable(
+                    value = checked,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange,
+                )
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(modifier = Modifier.width(12.dp))
+        OpenCodeSwitch(checked = checked)
     }
 }

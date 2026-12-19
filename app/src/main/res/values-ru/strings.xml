@@ -18,6 +18,19 @@
     <string name="settings_title">Настройки</string>
     <string name="voice_button_setting">Кнопка микрофона</string>
     <string name="voice_button_setting_description">Показывать на экране</string>
+    <string name="auto_translate_after_voice">Перевод сразу</string>
+    <string name="auto_translate_after_voice_description">После голоса</string>
+
+    <string name="history_title">История</string>
+    <string name="history_empty">Переводов пока нет</string>
+    <string name="history_clear">Очистить историю</string>
+    <string name="history_pair">%1$s → %2$s</string>
+
+    <string name="recent_languages">Недавние</string>
+    <string name="favorite_languages">Избранные</string>
+    <string name="all_languages">Все языки</string>
+    <string name="add_to_favorites">В избранное</string>
+    <string name="remove_from_favorites">Убрать из избранного</string>
 
     <string name="about_title">О приложении</string>
     <string name="about_version">Версия %1$s</string>

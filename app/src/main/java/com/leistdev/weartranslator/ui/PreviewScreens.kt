@@ -10,8 +10,10 @@ import androidx.wear.compose.ui.tooling.preview.WearPreviewDevices
 import androidx.wear.compose.ui.tooling.preview.WearPreviewFontScales
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
+import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.ui.about.AboutScreen
 import com.leistdev.weartranslator.ui.about.LicenseScreen
+import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
 import com.leistdev.weartranslator.ui.main.MainScreenContent
 import com.leistdev.weartranslator.ui.main.TranslationState
@@ -32,6 +34,7 @@ fun MainScreenIdlePreview() {
             onSwapLanguages = {},
             onTranslate = {},
             onVoiceClick = {},
+            onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
         )
@@ -55,6 +58,7 @@ fun MainScreenResultPreview() {
             onSwapLanguages = {},
             onTranslate = {},
             onVoiceClick = {},
+            onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
         )
@@ -78,6 +82,7 @@ fun MainScreenErrorPreview() {
             onSwapLanguages = {},
             onTranslate = {},
             onVoiceClick = {},
+            onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
         )
@@ -92,7 +97,14 @@ fun LanguagePickerPreview() {
         LanguagePickerScreen(
             forSource = true,
             selectedLanguage = LanguageCatalog.defaultSource,
+            recentLanguages =
+                listOfNotNull(
+                    LanguageCatalog.byCode("fr"),
+                    LanguageCatalog.byCode("de"),
+                ),
+            favoriteLanguages = listOfNotNull(LanguageCatalog.byCode("en")),
             onLanguageSelected = {},
+            onToggleFavorite = {},
             modifier = Modifier.fillMaxSize(),
         )
     }
@@ -106,6 +118,52 @@ fun SettingsPreview() {
         SettingsScreen(
             voiceButtonEnabled = true,
             onVoiceButtonEnabledChange = {},
+            autoTranslateAfterVoice = false,
+            onAutoTranslateAfterVoiceChange = {},
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun HistoryEmptyPreview() {
+    PreviewScaffold {
+        HistoryScreen(
+            history = emptyList(),
+            onEntryClick = {},
+            onClearHistory = {},
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun HistoryListPreview() {
+    PreviewScaffold {
+        HistoryScreen(
+            history =
+                listOf(
+                    HistoryEntry(
+                        createdAtMillis = 2L,
+                        sourceLanguageCode = "ru",
+                        targetLanguageCode = "en",
+                        sourceText = "Привет, как дела?",
+                        translatedText = "Hi, how are you?",
+                    ),
+                    HistoryEntry(
+                        createdAtMillis = 1L,
+                        sourceLanguageCode = "en",
+                        targetLanguageCode = "ru",
+                        sourceText = "Thank you",
+                        translatedText = "Спасибо",
+                    ),
+                ),
+            onEntryClick = {},
+            onClearHistory = {},
             modifier = Modifier.fillMaxSize(),
         )
     }

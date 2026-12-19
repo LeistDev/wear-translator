@@ -1,11 +1,10 @@
 package com.leistdev.weartranslator.ui.languages
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,8 +20,10 @@ import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
 import androidx.wear.compose.material3.Card
 import androidx.wear.compose.material3.CardDefaults
 import androidx.wear.compose.material3.Icon
+import androidx.wear.compose.material3.IconButton
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.ListHeaderDefaults
+import androidx.wear.compose.material3.ListSubHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SurfaceTransformation
@@ -37,11 +38,17 @@ import com.leistdev.weartranslator.model.Language
 fun LanguagePickerScreen(
     forSource: Boolean,
     selectedLanguage: Language,
+    recentLanguages: List<Language>,
+    favoriteLanguages: List<Language>,
     onLanguageSelected: (Language) -> Unit,
+    onToggleFavorite: (Language) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val columnState = rememberTransformingLazyColumnState()
     val transformationSpec = rememberTransformationSpec()
+    val favoriteCodes = favoriteLanguages.map { it.code }.toSet()
+    val recentToShow = recentLanguages.filterNot { it.code in favoriteCodes }
+    val hasQuickSections = favoriteLanguages.isNotEmpty() || recentToShow.isNotEmpty()
 
     ScreenScaffold(scrollState = columnState, modifier = modifier) { contentPadding ->
         TransformingLazyColumn(
@@ -71,10 +78,90 @@ fun LanguagePickerScreen(
                     )
                 }
             }
-            items(LanguageCatalog.languages, key = { it.code }) { language ->
-                val selected = language.code == selectedLanguage.code
-                Card(
+            if (favoriteLanguages.isNotEmpty()) {
+                item(key = "favorites_header") {
+                    SectionHeader(
+                        title = stringResource(R.string.favorite_languages),
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .transformedHeight(this, transformationSpec)
+                                .minimumVerticalContentPadding(
+                                    ListHeaderDefaults.minimumTopListContentPadding,
+                                    ListHeaderDefaults.minimumBottomListContentPadding,
+                                ),
+                        transformation = SurfaceTransformation(transformationSpec),
+                    )
+                }
+                items(favoriteLanguages, key = { "favorite_${it.code}" }) { language ->
+                    LanguageCard(
+                        language = language,
+                        selected = language.code == selectedLanguage.code,
+                        favorite = true,
+                        onClick = { onLanguageSelected(language) },
+                        onToggleFavorite = { onToggleFavorite(language) },
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .transformedHeight(this, transformationSpec)
+                                .minimumVerticalContentPadding(
+                                    CardDefaults.minimumVerticalListContentPadding,
+                                ),
+                        transformation = SurfaceTransformation(transformationSpec),
+                    )
+                }
+            }
+            if (recentToShow.isNotEmpty()) {
+                item(key = "recent_header") {
+                    SectionHeader(
+                        title = stringResource(R.string.recent_languages),
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .transformedHeight(this, transformationSpec)
+                                .minimumVerticalContentPadding(
+                                    ListHeaderDefaults.minimumTopListContentPadding,
+                                    ListHeaderDefaults.minimumBottomListContentPadding,
+                                ),
+                        transformation = SurfaceTransformation(transformationSpec),
+                    )
+                }
+                items(recentToShow, key = { "recent_${it.code}" }) { language ->
+                    LanguageCard(
+                        language = language,
+                        selected = language.code == selectedLanguage.code,
+                        favorite = language.code in favoriteCodes,
+                        onClick = { onLanguageSelected(language) },
+                        onToggleFavorite = { onToggleFavorite(language) },
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .transformedHeight(this, transformationSpec)
+                                .minimumVerticalContentPadding(
+                                    CardDefaults.minimumVerticalListContentPadding,
+                                ),
+                        transformation = SurfaceTransformation(transformationSpec),
+                    )
+                }
+            }
+            if (hasQuickSections) {
+                item(key = "all_header") {
+                    SectionHeader(
+                        title = stringResource(R.string.all_languages),
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .transformedHeight(this, transformationSpec)
+                                .minimumVerticalContentPadding(
+                                    ListHeaderDefaults.minimumTopListContentPadding,
+                                    ListHeaderDefaults.minimumBottomListContentPadding,
+                                ),
+                        transformation = SurfaceTransformation(transformationSpec),
+                    )
+                }
+            }
+            items(LanguageCatalog.languages, key = { "all_${it.code}" }) { language ->
+                LanguageCard(
+                    language = language,
+                    selected = language.code == selectedLanguage.code,
+                    favorite = language.code in favoriteCodes,
                     onClick = { onLanguageSelected(language) },
+                    onToggleFavorite = { onToggleFavorite(language) },
                     modifier =
                         Modifier.fillMaxWidth()
                             .transformedHeight(this, transformationSpec)
@@ -82,44 +169,92 @@ fun LanguagePickerScreen(
                                 CardDefaults.minimumVerticalListContentPadding,
                             ),
                     transformation = SurfaceTransformation(transformationSpec),
-                    colors =
-                        CardDefaults.cardColors(
-                            containerColor =
-                                if (selected) {
-                                    MaterialTheme.colorScheme.surfaceContainerHigh
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceContainer
-                                },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    transformation: SurfaceTransformation? = null,
+) {
+    ListSubHeader(
+        modifier = modifier,
+        transformation = transformation,
+        label = {
+            Text(text = title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        },
+    )
+}
+
+@Composable
+private fun LanguageCard(
+    language: Language,
+    selected: Boolean,
+    favorite: Boolean,
+    onClick: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    modifier: Modifier = Modifier,
+    transformation: SurfaceTransformation? = null,
+) {
+    Card(
+        onClick = onClick,
+        modifier = modifier,
+        transformation = transformation,
+        colors =
+            CardDefaults.cardColors(
+                containerColor =
+                    if (selected) {
+                        MaterialTheme.colorScheme.surfaceContainerHigh
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainer
+                    },
+            ),
+        contentPadding = PaddingValues(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+    ) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = language.nativeName,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyLarge,
+                color =
+                    if (selected) {
+                        MaterialTheme.colorScheme.secondary
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (selected) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_check),
+                    contentDescription = stringResource(R.string.selected_language),
+                    modifier = Modifier.size(20.dp),
+                    tint = MaterialTheme.colorScheme.secondary,
+                )
+            }
+            IconButton(onClick = onToggleFavorite) {
+                Icon(
+                    painter =
+                        painterResource(
+                            if (favorite) R.drawable.ic_star_filled else R.drawable.ic_star,
                         ),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = language.nativeName,
-                            modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color =
-                                if (selected) {
-                                    MaterialTheme.colorScheme.secondary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        if (selected) {
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Icon(
-                                painter = painterResource(R.drawable.ic_check),
-                                contentDescription = stringResource(R.string.selected_language),
-                                modifier = Modifier.size(20.dp),
-                                tint = MaterialTheme.colorScheme.secondary,
-                            )
-                        }
-                    }
-                }
+                    contentDescription =
+                        stringResource(
+                            if (favorite) R.string.remove_from_favorites
+                            else R.string.add_to_favorites,
+                        ),
+                    tint =
+                        if (favorite) {
+                            MaterialTheme.colorScheme.secondary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                )
             }
         }
     }

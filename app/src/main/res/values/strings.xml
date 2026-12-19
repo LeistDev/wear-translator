@@ -18,6 +18,19 @@
     <string name="settings_title">Settings</string>
     <string name="voice_button_setting">Mic button</string>
     <string name="voice_button_setting_description">Show on main screen</string>
+    <string name="auto_translate_after_voice">Auto translate</string>
+    <string name="auto_translate_after_voice_description">After voice input</string>
+
+    <string name="history_title">History</string>
+    <string name="history_empty">No translations yet</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_pair">%1$s → %2$s</string>
+
+    <string name="recent_languages">Recent</string>
+    <string name="favorite_languages">Favorites</string>
+    <string name="all_languages">All languages</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
 
     <string name="about_title">About</string>
     <string name="about_version">Version %1$s</string>

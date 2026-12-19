@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
                         factory =
                             TranslatorViewModel.factory(
                                 container.settingsRepository,
+                                container.historyRepository,
                                 container.translationEngine,
                             ),
                     )

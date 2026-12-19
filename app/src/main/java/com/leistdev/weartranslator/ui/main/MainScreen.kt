@@ -72,6 +72,7 @@ fun MainScreen(
     onTranslate: () -> Unit,
     onVoiceResult: (String?) -> Unit,
     onVoiceUnavailable: () -> Unit,
+    onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -116,6 +117,7 @@ fun MainScreen(
                 onVoiceUnavailable()
             }
         },
+        onHistoryClick = onHistoryClick,
         onSettingsClick = onSettingsClick,
         modifier = modifier,
     )
@@ -130,6 +132,7 @@ fun MainScreenContent(
     onSwapLanguages: () -> Unit,
     onTranslate: () -> Unit,
     onVoiceClick: () -> Unit,
+    onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -228,6 +231,31 @@ fun MainScreenContent(
                         transformation = SurfaceTransformation(transformationSpec),
                     )
                 }
+            }
+            item(key = "history") {
+                FilledTonalButton(
+                    onClick = onHistoryClick,
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .transformedHeight(this, transformationSpec)
+                            .minimumVerticalContentPadding(
+                                ButtonDefaults.minimumVerticalListContentPadding,
+                            ),
+                    transformation = SurfaceTransformation(transformationSpec),
+                    icon = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_history),
+                            contentDescription = null,
+                        )
+                    },
+                    label = {
+                        Text(
+                            text = stringResource(R.string.history_title),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                )
             }
             item(key = "settings") {
                 FilledTonalButton(

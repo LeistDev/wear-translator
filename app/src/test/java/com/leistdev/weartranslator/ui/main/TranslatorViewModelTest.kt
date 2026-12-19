@@ -1,11 +1,13 @@
 package com.leistdev.weartranslator.ui.main
 
+import com.leistdev.weartranslator.data.FakeHistoryRepository
 import com.leistdev.weartranslator.data.FakeSettingsRepository
 import com.leistdev.weartranslator.data.FakeTranslationEngine
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.data.TranslationOutcome
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.AppSettings
+import com.leistdev.weartranslator.model.HistoryEntry
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -23,12 +25,14 @@ import org.junit.Test
 class TranslatorViewModelTest {
     private val dispatcher = UnconfinedTestDispatcher()
     private lateinit var repository: FakeSettingsRepository
+    private lateinit var historyRepository: FakeHistoryRepository
     private lateinit var engine: FakeTranslationEngine
 
     @Before
     fun setUp() {
         Dispatchers.setMain(dispatcher)
         repository = FakeSettingsRepository()
+        historyRepository = FakeHistoryRepository()
         engine = FakeTranslationEngine()
     }
 
@@ -37,7 +41,7 @@ class TranslatorViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun createViewModel() = TranslatorViewModel(repository, engine)
+    private fun createViewModel() = TranslatorViewModel(repository, historyRepository, engine)
 
     @Test
     fun initialState_usesDefaults() {
@@ -47,20 +51,39 @@ class TranslatorViewModelTest {
         assertEquals("ru", state.sourceLanguage.code)
         assertEquals("en", state.targetLanguage.code)
         assertTrue(state.voiceButtonEnabled)
+        assertFalse(state.autoTranslateAfterVoice)
+        assertEquals(emptyList<String>(), state.recentLanguageCodes)
+        assertEquals(emptyList<String>(), state.favoriteLanguageCodes)
+        assertEquals(emptyList<HistoryEntry>(), state.history)
         assertEquals("", state.inputText)
         assertEquals(TranslationState.Idle, state.translationState)
         assertFalse(state.canTranslate)
     }
 
     @Test
-    fun persistedSettings_areLoaded() {
-        repository = FakeSettingsRepository(AppSettings("de", "fr", voiceButtonEnabled = false))
+    fun persistedSettingsAndHistory_areLoaded() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(
+                    "de",
+                    "fr",
+                    voiceButtonEnabled = false,
+                    autoTranslateAfterVoice = true,
+                    recentLanguageCodes = listOf("de", "fr"),
+                    favoriteLanguageCodes = listOf("fr"),
+                ),
+            )
+        historyRepository = FakeHistoryRepository(listOf(HistoryEntry(1L, "de", "fr", "Hallo", "Bonjour")))
 
         val state = createViewModel().uiState.value
 
         assertEquals("de", state.sourceLanguage.code)
         assertEquals("fr", state.targetLanguage.code)
         assertFalse(state.voiceButtonEnabled)
+        assertTrue(state.autoTranslateAfterVoice)
+        assertEquals(listOf("de", "fr"), state.recentLanguageCodes)
+        assertEquals(listOf("fr"), state.favoriteLanguageCodes)
+        assertEquals(1, state.history.size)
     }
 
     @Test
@@ -86,17 +109,67 @@ class TranslatorViewModelTest {
         viewModel.onTranslate()
 
         assertEquals(TranslationState.Translating, viewModel.uiState.value.translationState)
-        assertEquals(
-            FakeTranslationEngine.Call("Hello", "ru", "en"),
-            engine.calls.single(),
-        )
+        assertEquals(FakeTranslationEngine.Call("Hello", "ru", "en"), engine.calls.single())
 
         gate.complete(Unit)
 
-        assertEquals(
-            TranslationState.Success("translated"),
-            viewModel.uiState.value.translationState,
-        )
+        assertEquals(TranslationState.Success("translated"), viewModel.uiState.value.translationState)
+    }
+
+    @Test
+    fun successfulTranslation_isAddedToHistory() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+
+        val entry = historyRepository.entries.single()
+        assertEquals("ru", entry.sourceLanguageCode)
+        assertEquals("en", entry.targetLanguageCode)
+        assertEquals("Привет", entry.sourceText)
+        assertEquals("Hello", entry.translatedText)
+        assertEquals(1, viewModel.uiState.value.history.size)
+    }
+
+    @Test
+    fun failedTranslation_isNotAddedToHistory() {
+        engine.outcome = TranslationOutcome.Failure(AppError.TRANSLATION_FAILED)
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+
+        assertTrue(historyRepository.entries.isEmpty())
+    }
+
+    @Test
+    fun historyEntrySelected_restoresPairInputAndResult() {
+        val viewModel = createViewModel()
+        val entry = HistoryEntry(10L, "de", "fr", "Hallo", "Bonjour")
+
+        viewModel.onHistoryEntrySelected(entry)
+
+        val state = viewModel.uiState.value
+        assertEquals("de", state.sourceLanguage.code)
+        assertEquals("fr", state.targetLanguage.code)
+        assertEquals("Hallo", state.inputText)
+        assertEquals(TranslationState.Success("Bonjour"), state.translationState)
+        assertEquals("de" to "fr", repository.lastSavedLanguages)
+    }
+
+    @Test
+    fun clearHistory_removesAllEntries() {
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+        assertEquals(1, viewModel.uiState.value.history.size)
+
+        viewModel.onClearHistory()
+
+        assertTrue(viewModel.uiState.value.history.isEmpty())
+        assertTrue(historyRepository.entries.isEmpty())
     }
 
     @Test
@@ -109,18 +182,12 @@ class TranslatorViewModelTest {
         viewModel.onInputTextChange("Hi")
         viewModel.onTranslate()
 
-        assertEquals(
-            TranslationState.DownloadingModel,
-            viewModel.uiState.value.translationState,
-        )
+        assertEquals(TranslationState.DownloadingModel, viewModel.uiState.value.translationState)
         assertFalse(viewModel.uiState.value.canTranslate)
 
         gate.complete(Unit)
 
-        assertEquals(
-            TranslationState.Success("translated"),
-            viewModel.uiState.value.translationState,
-        )
+        assertEquals(TranslationState.Success("translated"), viewModel.uiState.value.translationState)
     }
 
     @Test
@@ -189,6 +256,8 @@ class TranslatorViewModelTest {
         assertEquals("en", state.sourceLanguage.code)
         assertEquals("ru", state.targetLanguage.code)
         assertEquals("en" to "ru", repository.lastSavedLanguages)
+        assertEquals(listOf("ru"), state.recentLanguageCodes)
+        assertEquals(listOf("ru"), repository.lastSavedRecentLanguageCodes)
     }
 
     @Test
@@ -205,6 +274,35 @@ class TranslatorViewModelTest {
         assertEquals("fr", state.targetLanguage.code)
         assertEquals(TranslationState.Idle, state.translationState)
         assertEquals("ru" to "fr", repository.lastSavedLanguages)
+    }
+
+    @Test
+    fun selectingLanguages_updatesRecentOrderWithoutDuplicates() {
+        val viewModel = createViewModel()
+        val fr = LanguageCatalog.byCode("fr")!!
+        val de = LanguageCatalog.byCode("de")!!
+
+        viewModel.onLanguageSelected(forSource = false, language = fr)
+        viewModel.onLanguageSelected(forSource = true, language = de)
+        viewModel.onLanguageSelected(forSource = false, language = fr)
+
+        val state = viewModel.uiState.value
+        assertEquals(listOf("fr", "de"), state.recentLanguageCodes)
+        assertEquals(listOf("fr", "de"), repository.lastSavedRecentLanguageCodes)
+    }
+
+    @Test
+    fun favoriteLanguage_togglesAndPersists() {
+        val viewModel = createViewModel()
+        val de = LanguageCatalog.byCode("de")!!
+
+        viewModel.onToggleFavorite(de)
+        assertEquals(listOf("de"), viewModel.uiState.value.favoriteLanguageCodes)
+        assertEquals(listOf("de"), repository.lastSavedFavoriteLanguageCodes)
+
+        viewModel.onToggleFavorite(de)
+        assertTrue(viewModel.uiState.value.favoriteLanguageCodes.isEmpty())
+        assertTrue(repository.lastSavedFavoriteLanguageCodes!!.isEmpty())
     }
 
     @Test
@@ -239,7 +337,7 @@ class TranslatorViewModelTest {
     }
 
     @Test
-    fun voiceResult_putsTextIntoInputAndClearsResult() {
+    fun voiceResult_withoutAutoTranslate_putsTextIntoInputAndClearsResult() {
         val viewModel = createViewModel()
         viewModel.onInputTextChange("Hello")
         viewModel.onTranslate()
@@ -250,6 +348,21 @@ class TranslatorViewModelTest {
         val state = viewModel.uiState.value
         assertEquals("How are you", state.inputText)
         assertEquals(TranslationState.Idle, state.translationState)
+    }
+
+    @Test
+    fun voiceResult_withAutoTranslate_translatesRecognizedText() {
+        repository = FakeSettingsRepository(AppSettings(autoTranslateAfterVoice = true))
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+
+        viewModel.onVoiceResult("Привет")
+
+        val state = viewModel.uiState.value
+        assertEquals("Привет", state.inputText)
+        assertEquals(TranslationState.Success("Hello"), state.translationState)
+        assertEquals(FakeTranslationEngine.Call("Привет", "ru", "en"), engine.calls.single())
+        assertEquals(1, historyRepository.entries.size)
     }
 
     @Test
@@ -284,5 +397,15 @@ class TranslatorViewModelTest {
 
         assertFalse(viewModel.uiState.value.voiceButtonEnabled)
         assertEquals(false, repository.lastSavedVoiceButtonEnabled)
+    }
+
+    @Test
+    fun autoTranslateToggle_updatesStateAndPersists() {
+        val viewModel = createViewModel()
+
+        viewModel.onAutoTranslateAfterVoiceChange(true)
+
+        assertTrue(viewModel.uiState.value.autoTranslateAfterVoice)
+        assertEquals(true, repository.lastSavedAutoTranslateAfterVoice)
     }
 }

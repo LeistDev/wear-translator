@@ -13,8 +13,10 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.navigation3.rememberSwipeDismissableSceneStrategy
+import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.ui.about.AboutScreen
 import com.leistdev.weartranslator.ui.about.LicenseScreen
+import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
 import com.leistdev.weartranslator.ui.main.MainScreen
 import com.leistdev.weartranslator.ui.main.TranslatorViewModel
@@ -27,6 +29,8 @@ fun WearApp(viewModel: TranslatorViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val backStack = rememberNavBackStack(MainRoute)
     val uriHandler = LocalUriHandler.current
+    val recentLanguages = state.recentLanguageCodes.mapNotNull { LanguageCatalog.byCode(it) }
+    val favoriteLanguages = state.favoriteLanguageCodes.mapNotNull { LanguageCatalog.byCode(it) }
 
     AppScaffold(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
@@ -49,6 +53,7 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             onTranslate = viewModel::onTranslate,
                             onVoiceResult = viewModel::onVoiceResult,
                             onVoiceUnavailable = viewModel::onVoiceUnavailable,
+                            onHistoryClick = { backStack.add(HistoryRoute) },
                             onSettingsClick = { backStack.add(SettingsRoute) },
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -59,10 +64,24 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             selectedLanguage =
                                 if (route.forSource) state.sourceLanguage
                                 else state.targetLanguage,
+                            recentLanguages = recentLanguages,
+                            favoriteLanguages = favoriteLanguages,
                             onLanguageSelected = { language ->
                                 viewModel.onLanguageSelected(route.forSource, language)
                                 backStack.removeLastOrNull()
                             },
+                            onToggleFavorite = viewModel::onToggleFavorite,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    entry<HistoryRoute> {
+                        HistoryScreen(
+                            history = state.history,
+                            onEntryClick = { entry ->
+                                viewModel.onHistoryEntrySelected(entry)
+                                backStack.removeLastOrNull()
+                            },
+                            onClearHistory = viewModel::onClearHistory,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
@@ -71,6 +90,9 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             voiceButtonEnabled = state.voiceButtonEnabled,
                             onVoiceButtonEnabledChange =
                                 viewModel::onVoiceButtonEnabledChange,
+                            autoTranslateAfterVoice = state.autoTranslateAfterVoice,
+                            onAutoTranslateAfterVoiceChange =
+                                viewModel::onAutoTranslateAfterVoiceChange,
                             onAboutClick = { backStack.add(AboutRoute) },
                             modifier = Modifier.fillMaxSize(),
                         )

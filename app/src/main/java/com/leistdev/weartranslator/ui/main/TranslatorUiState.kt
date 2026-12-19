@@ -2,6 +2,7 @@ package com.leistdev.weartranslator.ui.main
 
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
+import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.Language
 
 sealed interface TranslationState {
@@ -20,6 +21,10 @@ data class TranslatorUiState(
     val sourceLanguage: Language = LanguageCatalog.defaultSource,
     val targetLanguage: Language = LanguageCatalog.defaultTarget,
     val voiceButtonEnabled: Boolean = true,
+    val autoTranslateAfterVoice: Boolean = false,
+    val recentLanguageCodes: List<String> = emptyList(),
+    val favoriteLanguageCodes: List<String> = emptyList(),
+    val history: List<HistoryEntry> = emptyList(),
     val inputText: String = "",
     val translationState: TranslationState = TranslationState.Idle,
     val resultScrollRequest: Int = 0,
