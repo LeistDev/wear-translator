@@ -72,6 +72,8 @@ fun MainScreen(
     onTranslate: () -> Unit,
     onVoiceResult: (String?) -> Unit,
     onVoiceUnavailable: () -> Unit,
+    onSpeakInput: () -> Unit,
+    onSpeakResult: () -> Unit,
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -117,6 +119,8 @@ fun MainScreen(
                 onVoiceUnavailable()
             }
         },
+        onSpeakInput = onSpeakInput,
+        onSpeakResult = onSpeakResult,
         onHistoryClick = onHistoryClick,
         onSettingsClick = onSettingsClick,
         modifier = modifier,
@@ -132,6 +136,8 @@ fun MainScreenContent(
     onSwapLanguages: () -> Unit,
     onTranslate: () -> Unit,
     onVoiceClick: () -> Unit,
+    onSpeakInput: () -> Unit,
+    onSpeakResult: () -> Unit,
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -139,10 +145,19 @@ fun MainScreenContent(
     val columnState = rememberTransformingLazyColumnState()
     val transformationSpec = rememberTransformationSpec()
     val resultVisible = state.translationState !is TranslationState.Idle
+    val speechError = state.speechError
 
     LaunchedEffect(state.resultScrollRequest) {
-        if (state.resultScrollRequest > 0 && resultVisible) {
-            columnState.animateScrollToItem(RESULT_ITEM_INDEX)
+        if (state.resultScrollRequest > 0) {
+            val targetIndex =
+                when {
+                    resultVisible && speechError != null -> RESULT_ITEM_INDEX + 1
+                    resultVisible || speechError != null -> RESULT_ITEM_INDEX
+                    else -> null
+                }
+            if (targetIndex != null) {
+                columnState.animateScrollToItem(targetIndex)
+            }
         }
     }
 
@@ -173,6 +188,9 @@ fun MainScreenContent(
                     text = state.inputText,
                     onTextChange = onInputTextChange,
                     onClear = onClearInput,
+                    showSpeakButton = state.showInputSpeakButton,
+                    isSpeaking = state.speakingTarget == SpeakTarget.INPUT,
+                    onSpeak = onSpeakInput,
                     modifier =
                         Modifier.fillMaxWidth()
                             .transformedHeight(this, transformationSpec)
@@ -222,6 +240,23 @@ fun MainScreenContent(
                 item(key = "result") {
                     ResultCard(
                         state = state.translationState,
+                        showSpeakButton = state.showResultSpeakButton,
+                        isSpeaking = state.speakingTarget == SpeakTarget.OUTPUT,
+                        onSpeak = onSpeakResult,
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .transformedHeight(this, transformationSpec)
+                                .minimumVerticalContentPadding(
+                                    CardDefaults.minimumVerticalListContentPadding,
+                                ),
+                        transformation = SurfaceTransformation(transformationSpec),
+                    )
+                }
+            }
+            if (speechError != null) {
+                item(key = "speech_error") {
+                    SpeechErrorCard(
+                        error = speechError,
                         modifier =
                             Modifier.fillMaxWidth()
                                 .transformedHeight(this, transformationSpec)
@@ -367,6 +402,9 @@ private fun InputCard(
     text: String,
     onTextChange: (String) -> Unit,
     onClear: () -> Unit,
+    showSpeakButton: Boolean,
+    isSpeaking: Boolean,
+    onSpeak: () -> Unit,
     modifier: Modifier = Modifier,
     transformation: SurfaceTransformation? = null,
 ) {
@@ -380,45 +418,74 @@ private fun InputCard(
             ),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            BasicTextField(
-                value = text,
-                onValueChange = onTextChange,
-                modifier =
-                    Modifier.weight(1f)
-                        .defaultMinSize(minHeight = 48.dp)
-                        .padding(vertical = 10.dp),
-                textStyle =
-                    MaterialTheme.typography.bodyLarge.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                    ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.secondary),
-                maxLines = 3,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
-                decorationBox = { innerTextField ->
-                    Box(
-                        modifier = Modifier.fillMaxWidth(),
-                        contentAlignment = Alignment.CenterStart,
-                    ) {
-                        if (text.isEmpty()) {
-                            Text(
-                                text = stringResource(R.string.input_placeholder),
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                BasicTextField(
+                    value = text,
+                    onValueChange = onTextChange,
+                    modifier =
+                        Modifier.weight(1f)
+                            .defaultMinSize(minHeight = 48.dp)
+                            .padding(vertical = 10.dp),
+                    textStyle =
+                        MaterialTheme.typography.bodyLarge.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                        ),
+                    cursorBrush = SolidColor(MaterialTheme.colorScheme.secondary),
+                    maxLines = 3,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
+                    decorationBox = { innerTextField ->
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            if (text.isEmpty()) {
+                                Text(
+                                    text = stringResource(R.string.input_placeholder),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            innerTextField()
                         }
-                        innerTextField()
+                    },
+                )
+                if (text.isNotEmpty()) {
+                    IconButton(onClick = onClear) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_close),
+                            contentDescription = stringResource(R.string.clear_input),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
-                },
-            )
-            if (text.isNotEmpty()) {
-                IconButton(onClick = onClear) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_close),
-                        contentDescription = stringResource(R.string.clear_input),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                }
+            }
+            if (showSpeakButton) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                ) {
+                    IconButton(onClick = onSpeak) {
+                        Icon(
+                            painter =
+                                painterResource(
+                                    if (isSpeaking) R.drawable.ic_stop
+                                    else R.drawable.ic_volume_up,
+                                ),
+                            contentDescription =
+                                stringResource(
+                                    if (isSpeaking) R.string.stop_speaking
+                                    else R.string.speak_input,
+                                ),
+                            tint =
+                                if (isSpeaking) {
+                                    MaterialTheme.colorScheme.secondary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                        )
+                    }
                 }
             }
         }
@@ -428,6 +495,9 @@ private fun InputCard(
 @Composable
 private fun ResultCard(
     state: TranslationState,
+    showSpeakButton: Boolean,
+    isSpeaking: Boolean,
+    onSpeak: () -> Unit,
     modifier: Modifier = Modifier,
     transformation: SurfaceTransformation? = null,
 ) {
@@ -443,11 +513,39 @@ private fun ResultCard(
                     ProgressRow(textRes = R.string.downloading_language)
                 TranslationState.Translating -> ProgressRow(textRes = R.string.translating)
                 is TranslationState.Success -> {
-                    Text(
-                        text = stringResource(R.string.translation_label).uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.translation_label).uppercase(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (showSpeakButton) {
+                            IconButton(onClick = onSpeak) {
+                                Icon(
+                                    painter =
+                                        painterResource(
+                                            if (isSpeaking) R.drawable.ic_stop
+                                            else R.drawable.ic_volume_up,
+                                        ),
+                                    contentDescription =
+                                        stringResource(
+                                            if (isSpeaking) R.string.stop_speaking
+                                            else R.string.speak_result,
+                                        ),
+                                    tint =
+                                        if (isSpeaking) {
+                                            MaterialTheme.colorScheme.secondary
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        },
+                                )
+                            }
+                        }
+                    }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = state.translatedText,
@@ -455,22 +553,40 @@ private fun ResultCard(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
-                is TranslationState.Error -> {
-                    Text(
-                        text = stringResource(R.string.error_label).uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(errorMessageRes(state.error)),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
+                is TranslationState.Error -> ErrorMessage(error = state.error)
             }
         }
     }
+}
+
+@Composable
+private fun SpeechErrorCard(
+    error: AppError,
+    modifier: Modifier = Modifier,
+    transformation: SurfaceTransformation? = null,
+) {
+    Card(
+        modifier = modifier,
+        transformation = transformation,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) { ErrorMessage(error = error) }
+    }
+}
+
+@Composable
+private fun ErrorMessage(error: AppError) {
+    Text(
+        text = stringResource(R.string.error_label).uppercase(),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.error,
+    )
+    Spacer(modifier = Modifier.height(4.dp))
+    Text(
+        text = stringResource(errorMessageRes(error)),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurface,
+    )
 }
 
 @Composable

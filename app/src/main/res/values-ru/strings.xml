@@ -6,6 +6,9 @@
     <string name="translate_button">Перевести</string>
     <string name="voice_input">Голосовой ввод</string>
     <string name="voice_prompt">Скажите фразу</string>
+    <string name="speak_input">Озвучить текст</string>
+    <string name="speak_result">Озвучить перевод</string>
+    <string name="stop_speaking">Остановить озвучку</string>
     <string name="clear_input">Очистить текст</string>
     <string name="swap_languages">Поменять языки</string>
     <string name="source_language_label">С языка</string>
@@ -20,6 +23,12 @@
     <string name="voice_button_setting_description">Показывать на экране</string>
     <string name="auto_translate_after_voice">Перевод сразу</string>
     <string name="auto_translate_after_voice_description">После голоса</string>
+    <string name="speak_button_setting">Кнопка озвучки</string>
+    <string name="speak_button_dialog_text">Где показывать кнопку озвучки</string>
+    <string name="speak_mode_both">Ввод и перевод</string>
+    <string name="speak_mode_input">Только ввод</string>
+    <string name="speak_mode_output">Только перевод</string>
+    <string name="speak_mode_off">Скрыть</string>
 
     <string name="history_title">История</string>
     <string name="history_empty">Переводов пока нет</string>

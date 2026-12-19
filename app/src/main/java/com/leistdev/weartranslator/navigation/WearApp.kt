@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -32,6 +34,8 @@ fun WearApp(viewModel: TranslatorViewModel) {
     val recentLanguages = state.recentLanguageCodes.mapNotNull { LanguageCatalog.byCode(it) }
     val favoriteLanguages = state.favoriteLanguageCodes.mapNotNull { LanguageCatalog.byCode(it) }
 
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.stopSpeaking() }
+
     AppScaffold(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
     ) {
@@ -53,6 +57,8 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             onTranslate = viewModel::onTranslate,
                             onVoiceResult = viewModel::onVoiceResult,
                             onVoiceUnavailable = viewModel::onVoiceUnavailable,
+                            onSpeakInput = viewModel::onSpeakInput,
+                            onSpeakResult = viewModel::onSpeakResult,
                             onHistoryClick = { backStack.add(HistoryRoute) },
                             onSettingsClick = { backStack.add(SettingsRoute) },
                             modifier = Modifier.fillMaxSize(),
@@ -93,6 +99,8 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             autoTranslateAfterVoice = state.autoTranslateAfterVoice,
                             onAutoTranslateAfterVoiceChange =
                                 viewModel::onAutoTranslateAfterVoiceChange,
+                            speakButtonMode = state.speakButtonMode,
+                            onSpeakButtonModeChange = viewModel::onSpeakButtonModeChange,
                             onAboutClick = { backStack.add(AboutRoute) },
                             modifier = Modifier.fillMaxSize(),
                         )

@@ -11,6 +11,7 @@ import androidx.wear.compose.ui.tooling.preview.WearPreviewFontScales
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.HistoryEntry
+import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.ui.about.AboutScreen
 import com.leistdev.weartranslator.ui.about.LicenseScreen
 import com.leistdev.weartranslator.ui.history.HistoryScreen
@@ -19,6 +20,7 @@ import com.leistdev.weartranslator.ui.main.MainScreenContent
 import com.leistdev.weartranslator.ui.main.TranslationState
 import com.leistdev.weartranslator.ui.main.TranslatorUiState
 import com.leistdev.weartranslator.ui.settings.SettingsScreen
+import com.leistdev.weartranslator.ui.settings.SpeakButtonModeDialog
 import com.leistdev.weartranslator.ui.theme.TranslatorTheme
 
 @WearPreviewDevices
@@ -34,6 +36,8 @@ fun MainScreenIdlePreview() {
             onSwapLanguages = {},
             onTranslate = {},
             onVoiceClick = {},
+            onSpeakInput = {},
+            onSpeakResult = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -58,6 +62,8 @@ fun MainScreenResultPreview() {
             onSwapLanguages = {},
             onTranslate = {},
             onVoiceClick = {},
+            onSpeakInput = {},
+            onSpeakResult = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -82,6 +88,35 @@ fun MainScreenErrorPreview() {
             onSwapLanguages = {},
             onTranslate = {},
             onVoiceClick = {},
+            onSpeakInput = {},
+            onSpeakResult = {},
+            onHistoryClick = {},
+            onSettingsClick = {},
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun MainScreenSpeechErrorPreview() {
+    PreviewScaffold {
+        MainScreenContent(
+            state =
+                TranslatorUiState(
+                    inputText = "Привет, как дела?",
+                    translationState = TranslationState.Success("Hi, how are you?"),
+                    speechError = AppError.SPEECH_UNAVAILABLE,
+                ),
+            onInputTextChange = {},
+            onClearInput = {},
+            onPickLanguage = {},
+            onSwapLanguages = {},
+            onTranslate = {},
+            onVoiceClick = {},
+            onSpeakInput = {},
+            onSpeakResult = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -121,6 +156,19 @@ fun SettingsPreview() {
             autoTranslateAfterVoice = false,
             onAutoTranslateAfterVoiceChange = {},
             modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun SettingsSpeakModeDialogPreview() {
+    PreviewScaffold {
+        SpeakButtonModeDialog(
+            selectedMode = SpeakButtonMode.BOTH,
+            onModeSelected = {},
+            onDismiss = {},
         )
     }
 }

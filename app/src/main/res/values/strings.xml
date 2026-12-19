@@ -6,6 +6,9 @@
     <string name="translate_button">Translate</string>
     <string name="voice_input">Voice input</string>
     <string name="voice_prompt">Say a phrase</string>
+    <string name="speak_input">Speak text</string>
+    <string name="speak_result">Speak translation</string>
+    <string name="stop_speaking">Stop speaking</string>
     <string name="clear_input">Clear text</string>
     <string name="swap_languages">Swap languages</string>
     <string name="source_language_label">From</string>
@@ -20,6 +23,12 @@
     <string name="voice_button_setting_description">Show on main screen</string>
     <string name="auto_translate_after_voice">Auto translate</string>
     <string name="auto_translate_after_voice_description">After voice input</string>
+    <string name="speak_button_setting">Speak button</string>
+    <string name="speak_button_dialog_text">Where to show the speak button</string>
+    <string name="speak_mode_both">Input and translation</string>
+    <string name="speak_mode_input">Input only</string>
+    <string name="speak_mode_output">Translation only</string>
+    <string name="speak_mode_off">Hidden</string>
 
     <string name="history_title">History</string>
     <string name="history_empty">No translations yet</string>
