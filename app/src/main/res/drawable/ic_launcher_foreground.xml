@@ -2,22 +2,51 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- OpenCode-style monochrome frame with grey lower inner half -->
-    <path
-        android:fillColor="#FAFAFA"
-        android:fillType="evenOdd"
-        android:pathData="M33,28 H75 V80 H33 Z M41,36 H67 V72 H41 Z" />
-    <path
-        android:fillColor="#4B4B4B"
-        android:pathData="M41,54 H67 V72 H41 Z" />
-    <!-- Top arrow, pointing right -->
-    <path
-        android:fillColor="#FAFAFA"
-        android:pathData="M43,43 H55 V40 L66,45 L55,50 V47 H43 Z" />
-    <!-- Bottom arrow, pointing left -->
-    <path
-        android:fillColor="#FAFAFA"
-        android:pathData="M65,61 H53 V58 L42,63 L53,68 V65 H65 Z" />
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <!--
+        User-provided icon design (docs/icon.svg).
+        Artwork is centered and scaled to fit the 66dp adaptive-icon safe zone.
+        The #151515 background is provided by the adaptive icon background layer.
+    -->
+    <group
+        android:pivotX="64"
+        android:pivotY="64"
+        android:scaleX="0.63"
+        android:scaleY="0.63">
+        <!-- Primary speech bubble -->
+        <path
+            android:fillColor="#F2F2F2"
+            android:pathData="M20,24 H74 V72 H46 V76 H42 V80 H38 V84 H30 V72 H20 Z" />
+
+        <!-- Pixel letter A -->
+        <path
+            android:fillColor="#151515"
+            android:fillType="evenOdd"
+            android:pathData="M29,62 V37 H34 V32 H49 V37 H54 V62 H49 V52 H34 V62 Z M34,47 H49 V37 H34 Z" />
+
+        <!-- Separation between bubbles -->
+        <path
+            android:fillColor="#151515"
+            android:pathData="M54,50 H112 V100 H102 V112 H90 V108 H86 V104 H82 V100 H54 Z" />
+
+        <!-- Secondary speech bubble -->
+        <path
+            android:fillColor="#A6A6A6"
+            android:pathData="M58,54 H108 V96 H98 V108 H94 V104 H90 V100 H86 V96 H58 Z" />
+
+        <!-- Pixel character 文 -->
+        <path
+            android:fillColor="#151515"
+            android:pathData="M80,59 H86 V65 H80 Z" />
+        <path
+            android:fillColor="#151515"
+            android:pathData="M65,65 H101 V70 H65 Z" />
+        <path
+            android:fillColor="#151515"
+            android:pathData="M71,70 H77 V75 H82 V80 H88 V85 H95 V89 H100 V93 H91 V89 H85 V85 H79 V80 H74 V75 H71 Z" />
+        <path
+            android:fillColor="#151515"
+            android:pathData="M89,70 H95 V75 H92 V80 H87 V85 H81 V89 H75 V93 H66 V89 H71 V85 H78 V80 H84 V75 H89 Z" />
+    </group>
 </vector>
