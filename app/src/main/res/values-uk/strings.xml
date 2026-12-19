@@ -83,4 +83,19 @@
     <string name="error_speech_failed">Не вдалося озвучити текст. Спробуйте ще раз.</string>
     <string name="error_models_load_failed">Не вдалося отримати список завантажених моделей. Спробуйте ще раз.</string>
     <string name="error_model_delete_failed">Не вдалося видалити модель. Спробуйте ще раз.</string>
+    <string name="expand_translation">Відкрити на весь екран</string>
+
+    <string name="dialogue_title">Діалог</string>
+    <string name="dialogue_button_setting">Кнопка діалогу</string>
+    <string name="dialogue_hint">Торкніться мови й говоріть. Переклад одразу озвучується.</string>
+
+    <string name="detect_language_title">Визначити мову</string>
+    <string name="error_language_detect_failed">Не вдалося визначити мову. Перевірте пару мов або виберіть мову вручну.</string>
+
+    <string name="favorite_translations_title">Вибрані переклади</string>
+    <string name="favorites_empty">Вибраних перекладів ще немає</string>
+
+    <string name="download_model">Завантажити модель</string>
+    <string name="models_available_title">Доступні для завантаження</string>
+    <string name="error_model_download_failed">Не вдалося завантажити модель. Перевірте підключення й спробуйте ще раз.</string>
 </resources>

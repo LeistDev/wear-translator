@@ -83,4 +83,19 @@
     <string name="error_speech_failed">Metin seslendirilemedi. Tekrar deneyin.</string>
     <string name="error_models_load_failed">İndirilen model listesi yüklenemedi. Tekrar deneyin.</string>
     <string name="error_model_delete_failed">Model silinemedi. Tekrar deneyin.</string>
+    <string name="expand_translation">Tam ekranda aç</string>
+
+    <string name="dialogue_title">Diyalog</string>
+    <string name="dialogue_button_setting">Diyalog düğmesi</string>
+    <string name="dialogue_hint">Bir dile dokunun ve konuşun. Çeviri otomatik olarak seslendirilir.</string>
+
+    <string name="detect_language_title">Dili algıla</string>
+    <string name="error_language_detect_failed">Dil algılanamadı. Dil çiftini kontrol edin veya dili elle seçin.</string>
+
+    <string name="favorite_translations_title">Favori çeviriler</string>
+    <string name="favorites_empty">Henüz favori çeviri yok</string>
+
+    <string name="download_model">Modeli indir</string>
+    <string name="models_available_title">İndirilebilir</string>
+    <string name="error_model_download_failed">Model indirilemedi. Bağlantıyı kontrol edip tekrar deneyin.</string>
 </resources>

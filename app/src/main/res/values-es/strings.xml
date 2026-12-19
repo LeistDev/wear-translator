@@ -83,4 +83,19 @@
     <string name="error_speech_failed">No se pudo leer el texto. Inténtalo de nuevo.</string>
     <string name="error_models_load_failed">No se pudo cargar la lista de modelos descargados. Inténtalo de nuevo.</string>
     <string name="error_model_delete_failed">No se pudo eliminar el modelo. Inténtalo de nuevo.</string>
+    <string name="expand_translation">Ver a pantalla completa</string>
+
+    <string name="dialogue_title">Diálogo</string>
+    <string name="dialogue_button_setting">Botón de diálogo</string>
+    <string name="dialogue_hint">Toca un idioma y habla. La traducción se lee en voz alta automáticamente.</string>
+
+    <string name="detect_language_title">Detectar idioma</string>
+    <string name="error_language_detect_failed">No se pudo detectar el idioma. Comprueba la pareja de idiomas o elige el idioma manualmente.</string>
+
+    <string name="favorite_translations_title">Traducciones favoritas</string>
+    <string name="favorites_empty">Aún no hay traducciones favoritas</string>
+
+    <string name="download_model">Descargar modelo</string>
+    <string name="models_available_title">Disponibles para descargar</string>
+    <string name="error_model_download_failed">No se pudo descargar el modelo. Comprueba la conexión e inténtalo de nuevo.</string>
 </resources>

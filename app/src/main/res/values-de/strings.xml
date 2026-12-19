@@ -83,4 +83,19 @@
     <string name="error_speech_failed">Der Text konnte nicht vorgelesen werden. Versuche es erneut.</string>
     <string name="error_models_load_failed">Die Liste der heruntergeladenen Modelle konnte nicht geladen werden. Versuche es erneut.</string>
     <string name="error_model_delete_failed">Das Modell konnte nicht gelöscht werden. Versuche es erneut.</string>
+    <string name="expand_translation">Vollbild öffnen</string>
+
+    <string name="dialogue_title">Dialog</string>
+    <string name="dialogue_button_setting">Dialog-Taste</string>
+    <string name="dialogue_hint">Tippe eine Sprache an und sprich. Die Übersetzung wird automatisch vorgelesen.</string>
+
+    <string name="detect_language_title">Sprache erkennen</string>
+    <string name="error_language_detect_failed">Sprache konnte nicht erkannt werden. Prüfe das Sprachpaar oder wähle die Sprache manuell.</string>
+
+    <string name="favorite_translations_title">Lieblingsübersetzungen</string>
+    <string name="favorites_empty">Noch keine Lieblingsübersetzungen</string>
+
+    <string name="download_model">Modell herunterladen</string>
+    <string name="models_available_title">Zum Herunterladen verfügbar</string>
+    <string name="error_model_download_failed">Das Modell konnte nicht heruntergeladen werden. Prüfe die Verbindung und versuche es erneut.</string>
 </resources>

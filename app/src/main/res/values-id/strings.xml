@@ -83,4 +83,19 @@
     <string name="error_speech_failed">Tidak dapat membacakan teks. Coba lagi.</string>
     <string name="error_models_load_failed">Tidak dapat memuat daftar model yang diunduh. Coba lagi.</string>
     <string name="error_model_delete_failed">Tidak dapat menghapus model. Coba lagi.</string>
+    <string name="expand_translation">Buka layar penuh</string>
+
+    <string name="dialogue_title">Dialog</string>
+    <string name="dialogue_button_setting">Tombol dialog</string>
+    <string name="dialogue_hint">Ketuk bahasa lalu bicara. Terjemahan langsung dibacakan.</string>
+
+    <string name="detect_language_title">Deteksi bahasa</string>
+    <string name="error_language_detect_failed">Tidak dapat mendeteksi bahasa. Periksa pasangan bahasa atau pilih bahasa secara manual.</string>
+
+    <string name="favorite_translations_title">Terjemahan favorit</string>
+    <string name="favorites_empty">Belum ada terjemahan favorit</string>
+
+    <string name="download_model">Unduh model</string>
+    <string name="models_available_title">Tersedia untuk diunduh</string>
+    <string name="error_model_download_failed">Tidak dapat mengunduh model. Periksa koneksi lalu coba lagi.</string>
 </resources>

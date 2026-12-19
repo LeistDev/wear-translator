@@ -83,4 +83,19 @@
     <string name="error_speech_failed">Couldn\'t speak the text. Try again.</string>
     <string name="error_models_load_failed">Couldn\'t load the list of downloaded models. Try again.</string>
     <string name="error_model_delete_failed">Couldn\'t delete the model. Try again.</string>
+    <string name="expand_translation">Open full screen</string>
+
+    <string name="dialogue_title">Dialogue</string>
+    <string name="dialogue_button_setting">Dialogue button</string>
+    <string name="dialogue_hint">Tap a language and speak. The translation is spoken automatically.</string>
+
+    <string name="detect_language_title">Detect language</string>
+    <string name="error_language_detect_failed">Couldn\'t detect the language. Check the language pair or choose the language manually.</string>
+
+    <string name="favorite_translations_title">Favorite translations</string>
+    <string name="favorites_empty">No favorite translations yet</string>
+
+    <string name="download_model">Download model</string>
+    <string name="models_available_title">Available to download</string>
+    <string name="error_model_download_failed">Couldn\'t download the model. Check your connection and try again.</string>
 </resources>

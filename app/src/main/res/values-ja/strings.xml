@@ -83,4 +83,19 @@
     <string name="error_speech_failed">テキストを読み上げできませんでした。再試行してください。</string>
     <string name="error_models_load_failed">ダウンロード済みモデルの一覧を取得できませんでした。再試行してください。</string>
     <string name="error_model_delete_failed">モデルを削除できませんでした。再試行してください。</string>
+    <string name="expand_translation">全画面で表示</string>
+
+    <string name="dialogue_title">会話</string>
+    <string name="dialogue_button_setting">会話ボタン</string>
+    <string name="dialogue_hint">言語をタップして話してください。翻訳は自動で読み上げられます。</string>
+
+    <string name="detect_language_title">言語を検出</string>
+    <string name="error_language_detect_failed">言語を検出できませんでした。言語ペアを確認するか、手動で言語を選択してください。</string>
+
+    <string name="favorite_translations_title">お気に入りの翻訳</string>
+    <string name="favorites_empty">お気に入りの翻訳はまだありません</string>
+
+    <string name="download_model">モデルをダウンロード</string>
+    <string name="models_available_title">ダウンロード可能</string>
+    <string name="error_model_download_failed">モデルをダウンロードできませんでした。接続を確認して再試行してください。</string>
 </resources>
