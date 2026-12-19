@@ -24,6 +24,19 @@ enum class SpeakTarget {
     OUTPUT,
 }
 
+/** State of the downloaded-models management screen. */
+data class DownloadedModelsState(
+    val loading: Boolean = false,
+    val loaded: Boolean = false,
+    val languages: List<Language> = emptyList(),
+    val deletingCodes: Set<String> = emptySet(),
+    val deletingAll: Boolean = false,
+    val error: AppError? = null,
+) {
+    val isDeleting: Boolean
+        get() = deletingAll || deletingCodes.isNotEmpty()
+}
+
 data class TranslatorUiState(
     val sourceLanguage: Language = LanguageCatalog.defaultSource,
     val targetLanguage: Language = LanguageCatalog.defaultTarget,
@@ -37,6 +50,7 @@ data class TranslatorUiState(
     val translationState: TranslationState = TranslationState.Idle,
     val speechError: AppError? = null,
     val speakingTarget: SpeakTarget? = null,
+    val downloadedModels: DownloadedModelsState = DownloadedModelsState(),
     val resultScrollRequest: Int = 0,
 ) {
     val isBusy: Boolean

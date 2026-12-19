@@ -4,6 +4,7 @@ import com.leistdev.weartranslator.data.FakeHistoryRepository
 import com.leistdev.weartranslator.data.FakeSettingsRepository
 import com.leistdev.weartranslator.data.FakeTextSpeaker
 import com.leistdev.weartranslator.data.FakeTranslationEngine
+import com.leistdev.weartranslator.data.FakeTranslationModels
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.data.TranslationOutcome
 import com.leistdev.weartranslator.model.AppError
@@ -30,6 +31,7 @@ class TranslatorViewModelTest {
     private lateinit var historyRepository: FakeHistoryRepository
     private lateinit var engine: FakeTranslationEngine
     private lateinit var speaker: FakeTextSpeaker
+    private lateinit var models: FakeTranslationModels
 
     @Before
     fun setUp() {
@@ -38,6 +40,7 @@ class TranslatorViewModelTest {
         historyRepository = FakeHistoryRepository()
         engine = FakeTranslationEngine()
         speaker = FakeTextSpeaker()
+        models = FakeTranslationModels()
     }
 
     @After
@@ -46,7 +49,7 @@ class TranslatorViewModelTest {
     }
 
     private fun createViewModel() =
-        TranslatorViewModel(repository, historyRepository, engine, speaker)
+        TranslatorViewModel(repository, historyRepository, engine, speaker, models)
 
     @Test
     fun initialState_usesDefaults() {
@@ -68,6 +71,7 @@ class TranslatorViewModelTest {
         assertFalse(state.showInputSpeakButton)
         assertFalse(state.showResultSpeakButton)
         assertFalse(state.canTranslate)
+        assertEquals(DownloadedModelsState(), state.downloadedModels)
     }
 
     @Test
@@ -641,5 +645,126 @@ class TranslatorViewModelTest {
         viewModel.onSpeakButtonModeChange(SpeakButtonMode.OFF)
         assertFalse(viewModel.uiState.value.showInputSpeakButton)
         assertFalse(viewModel.uiState.value.showResultSpeakButton)
+    }
+
+    @Test
+    fun refreshDownloadedModels_loadsKnownLanguagesInCatalogOrder() {
+        models.downloaded += listOf("ru", "fr", "xx")
+        val viewModel = createViewModel()
+
+        viewModel.refreshDownloadedModels()
+
+        val state = viewModel.uiState.value.downloadedModels
+        assertFalse(state.loading)
+        assertTrue(state.loaded)
+        assertEquals(null, state.error)
+        assertEquals(listOf("fr", "ru"), state.languages.map { it.code })
+    }
+
+    @Test
+    fun refreshDownloadedModels_failureShowsErrorAndKeepsRetryPossible() {
+        models.failListing = true
+        val viewModel = createViewModel()
+
+        viewModel.refreshDownloadedModels()
+
+        var state = viewModel.uiState.value.downloadedModels
+        assertFalse(state.loading)
+        assertFalse(state.loaded)
+        assertEquals(AppError.MODELS_LOAD_FAILED, state.error)
+
+        models.failListing = false
+        models.downloaded += "de"
+        viewModel.refreshDownloadedModels()
+
+        state = viewModel.uiState.value.downloadedModels
+        assertTrue(state.loaded)
+        assertEquals(null, state.error)
+        assertEquals(listOf("de"), state.languages.map { it.code })
+    }
+
+    @Test
+    fun deleteDownloadedModel_removesLanguageOnSuccess() {
+        models.downloaded += listOf("ru", "de")
+        val viewModel = createViewModel()
+        viewModel.refreshDownloadedModels()
+        val german = viewModel.uiState.value.downloadedModels.languages.first { it.code == "de" }
+
+        viewModel.onDeleteDownloadedModel(german)
+
+        val state = viewModel.uiState.value.downloadedModels
+        assertEquals(listOf("de"), models.deletedCodes)
+        assertEquals(listOf("ru"), state.languages.map { it.code })
+        assertTrue(state.deletingCodes.isEmpty())
+        assertEquals(null, state.error)
+    }
+
+    @Test
+    fun deleteDownloadedModel_failureShowsErrorAndKeepsLanguage() {
+        models.downloaded += "ru"
+        models.failDeleteCodes += "ru"
+        val viewModel = createViewModel()
+        viewModel.refreshDownloadedModels()
+        val russian = viewModel.uiState.value.downloadedModels.languages.single()
+
+        viewModel.onDeleteDownloadedModel(russian)
+
+        val state = viewModel.uiState.value.downloadedModels
+        assertEquals(listOf("ru"), state.languages.map { it.code })
+        assertTrue(state.deletingCodes.isEmpty())
+        assertEquals(AppError.MODEL_DELETE_FAILED, state.error)
+    }
+
+    @Test
+    fun deleteDownloadedModel_marksLanguageWhileDeleting() {
+        models.downloaded += "ru"
+        val gate = CompletableDeferred<Unit>()
+        models.deleteGate = gate
+        val viewModel = createViewModel()
+        viewModel.refreshDownloadedModels()
+        val russian = viewModel.uiState.value.downloadedModels.languages.single()
+
+        viewModel.onDeleteDownloadedModel(russian)
+
+        var state = viewModel.uiState.value.downloadedModels
+        assertEquals(setOf("ru"), state.deletingCodes)
+        assertTrue(state.isDeleting)
+        assertEquals(listOf("ru"), state.languages.map { it.code })
+
+        gate.complete(Unit)
+
+        state = viewModel.uiState.value.downloadedModels
+        assertTrue(state.deletingCodes.isEmpty())
+        assertTrue(state.languages.isEmpty())
+    }
+
+    @Test
+    fun deleteAllDownloadedModels_removesAllAndKeepsFailedOnes() {
+        models.downloaded += listOf("ru", "de", "fr")
+        models.failDeleteCodes += "de"
+        val viewModel = createViewModel()
+        viewModel.refreshDownloadedModels()
+
+        viewModel.onDeleteAllDownloadedModels()
+
+        val state = viewModel.uiState.value.downloadedModels
+        assertFalse(state.deletingAll)
+        assertEquals(setOf("ru", "de", "fr"), models.deletedCodes.toSet())
+        assertEquals(listOf("de"), state.languages.map { it.code })
+        assertEquals(AppError.MODEL_DELETE_FAILED, state.error)
+    }
+
+    @Test
+    fun deleteAllDownloadedModels_successClearsList() {
+        models.downloaded += listOf("ru", "de")
+        val viewModel = createViewModel()
+        viewModel.refreshDownloadedModels()
+
+        viewModel.onDeleteAllDownloadedModels()
+
+        val state = viewModel.uiState.value.downloadedModels
+        assertTrue(state.languages.isEmpty())
+        assertFalse(state.deletingAll)
+        assertEquals(null, state.error)
     }
 }

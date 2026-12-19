@@ -10,6 +10,7 @@ import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.data.SettingsRepository
 import com.leistdev.weartranslator.data.TextSpeaker
 import com.leistdev.weartranslator.data.TranslationEngine
+import com.leistdev.weartranslator.data.TranslationModels
 import com.leistdev.weartranslator.data.TranslationOutcome
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.AppSettings
@@ -28,6 +29,7 @@ class TranslatorViewModel(
     private val historyRepository: HistoryRepository,
     private val translationEngine: TranslationEngine,
     private val textSpeaker: TextSpeaker,
+    private val translationModels: TranslationModels,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TranslatorUiState())
@@ -35,6 +37,7 @@ class TranslatorViewModel(
 
     private var translationJob: Job? = null
     private var speechJob: Job? = null
+    private var modelsJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -187,6 +190,123 @@ class TranslatorViewModel(
 
     fun onClearHistory() {
         viewModelScope.launch { historyRepository.clear() }
+    }
+
+    fun refreshDownloadedModels() {
+        if (_uiState.value.downloadedModels.deletingAll) return
+        modelsJob?.cancel()
+        _uiState.update { state ->
+            state.copy(
+                downloadedModels = state.downloadedModels.copy(loading = true, error = null),
+            )
+        }
+        modelsJob =
+            viewModelScope.launch {
+                translationModels.downloadedLanguageCodes().fold(
+                    onSuccess = { codes ->
+                        val downloaded = LanguageCatalog.languages.filter { it.code in codes }
+                        _uiState.update { state ->
+                            state.copy(
+                                downloadedModels =
+                                    state.downloadedModels.copy(
+                                        loading = false,
+                                        loaded = true,
+                                        languages = downloaded,
+                                        error = null,
+                                    ),
+                            )
+                        }
+                    },
+                    onFailure = {
+                        _uiState.update { state ->
+                            state.copy(
+                                downloadedModels =
+                                    state.downloadedModels.copy(
+                                        loading = false,
+                                        error = AppError.MODELS_LOAD_FAILED,
+                                    ),
+                            )
+                        }
+                    },
+                )
+            }
+    }
+
+    fun onDeleteDownloadedModel(language: Language) {
+        val models = _uiState.value.downloadedModels
+        if (
+            models.loading ||
+                models.deletingAll ||
+                language.code in models.deletingCodes ||
+                models.languages.none { it.code == language.code }
+        ) {
+            return
+        }
+        _uiState.update { state ->
+            state.copy(
+                downloadedModels =
+                    state.downloadedModels.copy(
+                        deletingCodes = state.downloadedModels.deletingCodes + language.code,
+                        error = null,
+                    ),
+            )
+        }
+        viewModelScope.launch {
+            val deleted = translationModels.deleteLanguageModel(language.code)
+            _uiState.update { state ->
+                val current = state.downloadedModels
+                state.copy(
+                    downloadedModels =
+                        current.copy(
+                            languages =
+                                if (deleted) {
+                                    current.languages.filterNot { it.code == language.code }
+                                } else {
+                                    current.languages
+                                },
+                            deletingCodes = current.deletingCodes - language.code,
+                            error = if (deleted) null else AppError.MODEL_DELETE_FAILED,
+                        ),
+                )
+            }
+        }
+    }
+
+    fun onDeleteAllDownloadedModels() {
+        val models = _uiState.value.downloadedModels
+        if (models.loading || models.deletingAll || models.languages.isEmpty()) return
+        val languagesToDelete = models.languages
+        _uiState.update { state ->
+            state.copy(
+                downloadedModels =
+                    state.downloadedModels.copy(
+                        deletingAll = true,
+                        deletingCodes = emptySet(),
+                        error = null,
+                    ),
+            )
+        }
+        viewModelScope.launch {
+            val remaining = mutableListOf<Language>()
+            var failed = false
+            for (language in languagesToDelete) {
+                val deleted = translationModels.deleteLanguageModel(language.code)
+                if (!deleted) {
+                    failed = true
+                    remaining += language
+                }
+            }
+            _uiState.update { state ->
+                state.copy(
+                    downloadedModels =
+                        state.downloadedModels.copy(
+                            deletingAll = false,
+                            languages = remaining,
+                            error = if (failed) AppError.MODEL_DELETE_FAILED else null,
+                        ),
+                )
+            }
+        }
     }
 
     fun onSpeakInput() {
@@ -406,6 +526,7 @@ class TranslatorViewModel(
     override fun onCleared() {
         cancelTranslation()
         stopSpeaking()
+        modelsJob?.cancel()
         textSpeaker.release()
         translationEngine.close()
         super.onCleared()
@@ -417,6 +538,7 @@ class TranslatorViewModel(
             historyRepository: HistoryRepository,
             translationEngine: TranslationEngine,
             textSpeaker: TextSpeaker,
+            translationModels: TranslationModels,
         ): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 TranslatorViewModel(
@@ -424,6 +546,7 @@ class TranslatorViewModel(
                     historyRepository,
                     translationEngine,
                     textSpeaker,
+                    translationModels,
                 )
             }
         }
