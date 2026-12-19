@@ -3,6 +3,7 @@ package com.leistdev.weartranslator.navigation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -33,7 +34,7 @@ import com.leistdev.weartranslator.ui.settings.SettingsScreen
 private const val GITHUB_URL = "https://github.com/LeistDev/wear-translator"
 
 @Composable
-fun WearApp(viewModel: TranslatorViewModel) {
+fun WearApp(viewModel: TranslatorViewModel, openDialogueRequest: Int = 0) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val backStack = rememberNavBackStack(MainRoute)
     val uriHandler = LocalUriHandler.current
@@ -47,6 +48,13 @@ fun WearApp(viewModel: TranslatorViewModel) {
     }
 
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.stopSpeaking() }
+
+    LaunchedEffect(openDialogueRequest) {
+        if (openDialogueRequest > 0 && backStack.lastOrNull() != DialogueRoute) {
+            viewModel.onDialogueOpened()
+            backStack.add(DialogueRoute)
+        }
+    }
 
     AppScaffold(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
