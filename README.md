@@ -18,7 +18,7 @@ Translation runs entirely on the watch using Google ML Kit — no accounts, no a
 - **Automatic model download** on first use of a language pair (~30 MB per language, any network, with a clear loading state and friendly errors).
 - **Downloaded models**: manage on-device ML Kit translation models in Settings — delete unused language models one by one or all at once, with confirmation. English is built into ML Kit. Speech output uses the watch's system text-to-speech engine and stores no models in the app.
 - **Settings**: show or hide the voice input button, toggle auto-translate after voice input, choose how the speak buttons are shown (input and translation by default, input only, translation only, or hidden), manage downloaded models, plus an About screen with privacy and licenses. Everything is saved locally.
-- **Bilingual UI**: English and Russian, following the watch system language.
+- **Multilingual UI**: English, Russian, Spanish, German, French, Italian, Portuguese, Simplified Chinese, Japanese, Korean, Turkish, Ukrainian, Polish and Indonesian, following the watch system language (English is the fallback).
 - **Offline after models are downloaded.**
 
 ## Screenshots
