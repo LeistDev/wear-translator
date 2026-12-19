@@ -1,6 +1,7 @@
 package com.leistdev.weartranslator.data
 
 import com.leistdev.weartranslator.model.AppSettings
+import com.leistdev.weartranslator.model.SpeakButtonMode
 import kotlinx.coroutines.flow.Flow
 
 interface SettingsRepository {
@@ -11,6 +12,8 @@ interface SettingsRepository {
     suspend fun setVoiceButtonEnabled(enabled: Boolean)
 
     suspend fun setAutoTranslateAfterVoice(enabled: Boolean)
+
+    suspend fun setSpeakButtonMode(mode: SpeakButtonMode)
 
     suspend fun setRecentLanguageCodes(codes: List<String>)
 

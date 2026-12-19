@@ -7,6 +7,7 @@ data class AppSettings(
     val targetLanguageCode: String = LanguageCatalog.DEFAULT_TARGET_CODE,
     val voiceButtonEnabled: Boolean = true,
     val autoTranslateAfterVoice: Boolean = false,
+    val speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
     val recentLanguageCodes: List<String> = emptyList(),
     val favoriteLanguageCodes: List<String> = emptyList(),
 ) {

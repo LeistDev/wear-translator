@@ -1,6 +1,7 @@
 package com.leistdev.weartranslator.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppSettingsTest {
@@ -12,8 +13,27 @@ class AppSettingsTest {
         assertEquals("en", settings.targetLanguageCode)
         assertEquals(true, settings.voiceButtonEnabled)
         assertEquals(false, settings.autoTranslateAfterVoice)
+        assertEquals(SpeakButtonMode.BOTH, settings.speakButtonMode)
         assertEquals(emptyList<String>(), settings.recentLanguageCodes)
         assertEquals(emptyList<String>(), settings.favoriteLanguageCodes)
+    }
+
+    @Test
+    fun speakButtonMode_mapsStorageKeysAndFallsBackToDefault() {
+        assertEquals(SpeakButtonMode.BOTH, SpeakButtonMode.fromStorageKey("both"))
+        assertEquals(SpeakButtonMode.INPUT_ONLY, SpeakButtonMode.fromStorageKey("input"))
+        assertEquals(SpeakButtonMode.OUTPUT_ONLY, SpeakButtonMode.fromStorageKey("output"))
+        assertEquals(SpeakButtonMode.OFF, SpeakButtonMode.fromStorageKey("off"))
+        assertEquals(SpeakButtonMode.BOTH, SpeakButtonMode.fromStorageKey(null))
+        assertEquals(SpeakButtonMode.BOTH, SpeakButtonMode.fromStorageKey("unknown"))
+    }
+
+    @Test
+    fun speakButtonMode_flagsShowCorrectButtons() {
+        assertTrue(SpeakButtonMode.BOTH.showsInput && SpeakButtonMode.BOTH.showsOutput)
+        assertTrue(SpeakButtonMode.INPUT_ONLY.showsInput && !SpeakButtonMode.INPUT_ONLY.showsOutput)
+        assertTrue(!SpeakButtonMode.OUTPUT_ONLY.showsInput && SpeakButtonMode.OUTPUT_ONLY.showsOutput)
+        assertTrue(!SpeakButtonMode.OFF.showsInput && !SpeakButtonMode.OFF.showsOutput)
     }
 
     @Test

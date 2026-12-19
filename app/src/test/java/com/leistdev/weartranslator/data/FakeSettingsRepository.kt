@@ -1,6 +1,7 @@
 package com.leistdev.weartranslator.data
 
 import com.leistdev.weartranslator.model.AppSettings
+import com.leistdev.weartranslator.model.SpeakButtonMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -14,6 +15,8 @@ class FakeSettingsRepository(initial: AppSettings = AppSettings()) : SettingsRep
     var lastSavedVoiceButtonEnabled: Boolean? = null
         private set
     var lastSavedAutoTranslateAfterVoice: Boolean? = null
+        private set
+    var lastSavedSpeakButtonMode: SpeakButtonMode? = null
         private set
     var lastSavedRecentLanguageCodes: List<String>? = null
         private set
@@ -38,6 +41,11 @@ class FakeSettingsRepository(initial: AppSettings = AppSettings()) : SettingsRep
     override suspend fun setAutoTranslateAfterVoice(enabled: Boolean) {
         lastSavedAutoTranslateAfterVoice = enabled
         state.value = state.value.copy(autoTranslateAfterVoice = enabled)
+    }
+
+    override suspend fun setSpeakButtonMode(mode: SpeakButtonMode) {
+        lastSavedSpeakButtonMode = mode
+        state.value = state.value.copy(speakButtonMode = mode)
     }
 
     override suspend fun setRecentLanguageCodes(codes: List<String>) {
