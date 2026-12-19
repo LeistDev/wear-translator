@@ -36,10 +36,12 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.IconButton
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.ListHeaderDefaults
+import androidx.wear.compose.material3.ListSubHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import com.leistdev.weartranslator.R
+import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.Language
 import com.leistdev.weartranslator.ui.components.messageRes
@@ -49,6 +51,7 @@ import com.leistdev.weartranslator.ui.main.DownloadedModelsState
 fun ModelsScreen(
     state: DownloadedModelsState,
     onRefresh: () -> Unit,
+    onDownloadLanguage: (Language) -> Unit,
     onDeleteLanguage: (Language) -> Unit,
     onDeleteAll: () -> Unit,
     modifier: Modifier = Modifier,
@@ -56,6 +59,11 @@ fun ModelsScreen(
     val columnState = rememberTransformingLazyColumnState()
     var pendingLanguage by remember { mutableStateOf<Language?>(null) }
     var confirmDeleteAll by remember { mutableStateOf(false) }
+    val availableLanguages =
+        LanguageCatalog.languages.filter { language ->
+            language.code != LanguageCatalog.ENGLISH_CODE &&
+                state.languages.none { it.code == language.code }
+        }
 
     // Static rows (no transformedHeight/SurfaceTransformation) keep model cards from overlapping
     // while scrolling, matching the settings screen.
@@ -79,30 +87,14 @@ fun ModelsScreen(
             }
             if (state.loading && state.languages.isEmpty()) {
                 item(key = "loading") {
-                    Card(
+                    ProgressCard(
+                        text = stringResource(R.string.models_loading),
                         modifier =
                             Modifier.fillMaxWidth()
                                 .minimumVerticalContentPadding(
                                     CardDefaults.minimumVerticalListContentPadding,
                                 ),
-                        colors =
-                            CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            ),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(20.dp),
-                                strokeWidth = 2.dp,
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text(
-                                text = stringResource(R.string.models_loading),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
+                    )
                 }
             }
             val error = state.error
@@ -138,6 +130,18 @@ fun ModelsScreen(
                     }
                 }
             }
+            if (state.downloadingCode != null) {
+                item(key = "downloading") {
+                    ProgressCard(
+                        text = stringResource(R.string.downloading_language),
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .minimumVerticalContentPadding(
+                                    CardDefaults.minimumVerticalListContentPadding,
+                                ),
+                    )
+                }
+            }
             if (state.loaded && state.languages.isEmpty() && !state.loading) {
                 item(key = "empty") {
                     InfoCard(
@@ -150,11 +154,11 @@ fun ModelsScreen(
                     )
                 }
             }
-            items(state.languages, key = { it.code }) { language ->
+            items(state.languages, key = { "downloaded_${it.code}" }) { language ->
                 ModelRow(
                     language = language,
                     deleting = state.deletingAll || language.code in state.deletingCodes,
-                    deleteEnabled = !state.isDeleting && !state.loading,
+                    deleteEnabled = !state.isBusy && !state.loading,
                     onDeleteClick = { pendingLanguage = language },
                     modifier =
                         Modifier.fillMaxWidth()
@@ -167,7 +171,7 @@ fun ModelsScreen(
                 item(key = "delete_all") {
                     FilledTonalButton(
                         onClick = { confirmDeleteAll = true },
-                        enabled = !state.isDeleting && !state.loading,
+                        enabled = !state.isBusy && !state.loading,
                         modifier =
                             Modifier.fillMaxWidth()
                                 .minimumVerticalContentPadding(
@@ -184,6 +188,38 @@ fun ModelsScreen(
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
+                    )
+                }
+            }
+            if (availableLanguages.isNotEmpty()) {
+                item(key = "available_header") {
+                    ListSubHeader(
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .minimumVerticalContentPadding(
+                                    ListHeaderDefaults.minimumTopListContentPadding,
+                                    ListHeaderDefaults.minimumBottomListContentPadding,
+                                ),
+                        label = {
+                            Text(
+                                text = stringResource(R.string.models_available_title),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                    )
+                }
+                items(availableLanguages, key = { "available_${it.code}" }) { language ->
+                    AvailableModelRow(
+                        language = language,
+                        downloading = state.downloadingCode == language.code,
+                        downloadEnabled = !state.isBusy && !state.loading,
+                        onDownloadClick = { onDownloadLanguage(language) },
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .minimumVerticalContentPadding(
+                                    CardDefaults.minimumVerticalListContentPadding,
+                                ),
                     )
                 }
             }
@@ -265,23 +301,7 @@ private fun ModelRow(
         contentPadding = PaddingValues(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f).padding(vertical = 6.dp)) {
-                Text(
-                    text = language.nativeName,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = stringResource(R.string.models_translation_component),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            ModelLabel(language = language, modifier = Modifier.weight(1f))
             if (deleting) {
                 Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(
@@ -298,6 +318,80 @@ private fun ModelRow(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun AvailableModelRow(
+    language: Language,
+    downloading: Boolean,
+    downloadEnabled: Boolean,
+    onDownloadClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        contentPadding = PaddingValues(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+    ) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            ModelLabel(language = language, modifier = Modifier.weight(1f))
+            if (downloading) {
+                Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        strokeWidth = 2.dp,
+                    )
+                }
+            } else {
+                IconButton(onClick = onDownloadClick, enabled = downloadEnabled) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_download),
+                        contentDescription = stringResource(R.string.download_model),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModelLabel(language: Language, modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(vertical = 6.dp)) {
+        Text(
+            text = language.nativeName,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = stringResource(R.string.models_translation_component),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun ProgressCard(text: String, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

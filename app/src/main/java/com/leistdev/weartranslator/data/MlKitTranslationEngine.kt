@@ -124,6 +124,25 @@ class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) :
         }
     }
 
+    override suspend fun downloadLanguageModel(languageCode: String): Boolean {
+        val languageTag = mlKitLanguageTags[languageCode] ?: return false
+        if (languageTag == TranslateLanguage.ENGLISH) return false
+        return try {
+            RemoteModelManager.getInstance()
+                .download(
+                    TranslateRemoteModel.Builder(languageTag).build(),
+                    DownloadConditions.Builder().build(),
+                )
+                .awaitCompletion()
+            true
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            Log.w(TAG, "Failed to download ML Kit model for $languageCode", error)
+            false
+        }
+    }
+
     override suspend fun deleteLanguageModel(languageCode: String): Boolean {
         val languageTag = mlKitLanguageTags[languageCode] ?: return false
         if (languageTag == TranslateLanguage.ENGLISH) return false

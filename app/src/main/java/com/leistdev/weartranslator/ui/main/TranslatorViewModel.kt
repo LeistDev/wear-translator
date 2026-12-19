@@ -236,7 +236,8 @@ class TranslatorViewModel(
     }
 
     fun refreshDownloadedModels() {
-        if (_uiState.value.downloadedModels.deletingAll) return
+        val models = _uiState.value.downloadedModels
+        if (models.deletingAll || models.downloadingCode != null) return
         modelsJob?.cancel()
         _uiState.update { state ->
             state.copy(
@@ -275,11 +276,57 @@ class TranslatorViewModel(
             }
     }
 
+    fun onDownloadModel(language: Language) {
+        val models = _uiState.value.downloadedModels
+        if (
+            models.loading ||
+                models.isBusy ||
+                language.code == LanguageCatalog.ENGLISH_CODE ||
+                models.languages.any { it.code == language.code }
+        ) {
+            return
+        }
+        _uiState.update { state ->
+            state.copy(
+                downloadedModels =
+                    state.downloadedModels.copy(
+                        downloadingCode = language.code,
+                        error = null,
+                    ),
+            )
+        }
+        viewModelScope.launch {
+            val downloaded = translationModels.downloadLanguageModel(language.code)
+            _uiState.update { state ->
+                val current = state.downloadedModels
+                val updatedLanguages =
+                    if (downloaded && current.languages.none { it.code == language.code }) {
+                        LanguageCatalog.languages.filter { item ->
+                            item.code == language.code ||
+                                current.languages.any { it.code == item.code }
+                        }
+                    } else {
+                        current.languages
+                    }
+                state.copy(
+                    downloadedModels =
+                        current.copy(
+                            downloadingCode =
+                                if (current.downloadingCode == language.code) null
+                                else current.downloadingCode,
+                            languages = updatedLanguages,
+                            error = if (downloaded) null else AppError.MODEL_DOWNLOAD_FAILED,
+                        ),
+                )
+            }
+        }
+    }
+
     fun onDeleteDownloadedModel(language: Language) {
         val models = _uiState.value.downloadedModels
         if (
             models.loading ||
-                models.deletingAll ||
+                models.isBusy ||
                 language.code in models.deletingCodes ||
                 models.languages.none { it.code == language.code }
         ) {
@@ -317,7 +364,7 @@ class TranslatorViewModel(
 
     fun onDeleteAllDownloadedModels() {
         val models = _uiState.value.downloadedModels
-        if (models.loading || models.deletingAll || models.languages.isEmpty()) return
+        if (models.loading || models.isBusy || models.languages.isEmpty()) return
         val languagesToDelete = models.languages
         _uiState.update { state ->
             state.copy(

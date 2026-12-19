@@ -32,10 +32,14 @@ data class DownloadedModelsState(
     val languages: List<Language> = emptyList(),
     val deletingCodes: Set<String> = emptySet(),
     val deletingAll: Boolean = false,
+    val downloadingCode: String? = null,
     val error: AppError? = null,
 ) {
     val isDeleting: Boolean
         get() = deletingAll || deletingCodes.isNotEmpty()
+
+    val isBusy: Boolean
+        get() = isDeleting || downloadingCode != null
 }
 
 data class TranslatorUiState(

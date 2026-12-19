@@ -16,4 +16,5 @@ fun AppError.messageRes(): Int =
         AppError.SPEECH_FAILED -> R.string.error_speech_failed
         AppError.MODELS_LOAD_FAILED -> R.string.error_models_load_failed
         AppError.MODEL_DELETE_FAILED -> R.string.error_model_delete_failed
+        AppError.MODEL_DOWNLOAD_FAILED -> R.string.error_model_download_failed
     }

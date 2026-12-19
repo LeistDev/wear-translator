@@ -826,6 +826,76 @@ class TranslatorViewModelTest {
     }
 
     @Test
+    fun downloadModel_addsLanguageOnSuccess() {
+        models.downloaded += "ru"
+        val viewModel = createViewModel()
+        viewModel.refreshDownloadedModels()
+        val german = LanguageCatalog.byCode("de")!!
+
+        viewModel.onDownloadModel(german)
+
+        val state = viewModel.uiState.value.downloadedModels
+        assertEquals(listOf("de"), models.downloadRequests)
+        assertEquals(listOf("de", "ru"), state.languages.map { it.code })
+        assertEquals(null, state.downloadingCode)
+        assertEquals(null, state.error)
+    }
+
+    @Test
+    fun downloadModel_failureSetsErrorAndKeepsList() {
+        models.failDownloadCodes += "fr"
+        val viewModel = createViewModel()
+        viewModel.refreshDownloadedModels()
+        val french = LanguageCatalog.byCode("fr")!!
+
+        viewModel.onDownloadModel(french)
+
+        val state = viewModel.uiState.value.downloadedModels
+        assertTrue(state.languages.isEmpty())
+        assertEquals(null, state.downloadingCode)
+        assertEquals(AppError.MODEL_DOWNLOAD_FAILED, state.error)
+    }
+
+    @Test
+    fun downloadModel_marksLanguageWhileDownloadingAndBlocksOtherActions() {
+        models.downloaded += "ru"
+        val gate = CompletableDeferred<Unit>()
+        models.downloadGate = gate
+        val viewModel = createViewModel()
+        viewModel.refreshDownloadedModels()
+        val french = LanguageCatalog.byCode("fr")!!
+        val russian = LanguageCatalog.byCode("ru")!!
+
+        viewModel.onDownloadModel(french)
+
+        var state = viewModel.uiState.value.downloadedModels
+        assertEquals("fr", state.downloadingCode)
+        assertTrue(state.isBusy)
+        assertTrue(state.languages.none { it.code == "fr" })
+
+        viewModel.onDeleteDownloadedModel(russian)
+        assertTrue(viewModel.uiState.value.downloadedModels.deletingCodes.isEmpty())
+
+        gate.complete(Unit)
+
+        state = viewModel.uiState.value.downloadedModels
+        assertEquals(null, state.downloadingCode)
+        assertFalse(state.isBusy)
+        assertEquals(listOf("fr", "ru"), state.languages.map { it.code })
+    }
+
+    @Test
+    fun downloadModel_ignoresEnglishBuiltInLanguage() {
+        val viewModel = createViewModel()
+        viewModel.refreshDownloadedModels()
+
+        viewModel.onDownloadModel(LanguageCatalog.defaultTarget)
+
+        assertTrue(models.downloadRequests.isEmpty())
+        assertEquals(null, viewModel.uiState.value.downloadedModels.downloadingCode)
+    }
+
+    @Test
     fun deleteAllDownloadedModels_successClearsList() {
         models.downloaded += listOf("ru", "de")
         val viewModel = createViewModel()

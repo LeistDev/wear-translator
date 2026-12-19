@@ -5,6 +5,7 @@ import com.leistdev.weartranslator.model.Language
 object LanguageCatalog {
     const val DEFAULT_SOURCE_CODE = "ru"
     const val DEFAULT_TARGET_CODE = "en"
+    const val ENGLISH_CODE = "en"
 
     val languages: List<Language> =
         listOf(

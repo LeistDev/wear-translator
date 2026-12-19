@@ -137,6 +137,7 @@ fun WearApp(viewModel: TranslatorViewModel) {
                         ModelsScreen(
                             state = state.downloadedModels,
                             onRefresh = viewModel::refreshDownloadedModels,
+                            onDownloadLanguage = viewModel::onDownloadModel,
                             onDeleteLanguage = viewModel::onDeleteDownloadedModel,
                             onDeleteAll = viewModel::onDeleteAllDownloadedModels,
                             modifier = Modifier.fillMaxSize(),

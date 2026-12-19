@@ -206,6 +206,7 @@ fun ModelsEmptyPreview() {
         ModelsScreen(
             state = DownloadedModelsState(loaded = true),
             onRefresh = {},
+            onDownloadLanguage = {},
             onDeleteLanguage = {},
             onDeleteAll = {},
             modifier = Modifier.fillMaxSize(),
@@ -229,6 +230,7 @@ fun ModelsListPreview() {
                         ),
                 ),
             onRefresh = {},
+            onDownloadLanguage = {},
             onDeleteLanguage = {},
             onDeleteAll = {},
             modifier = Modifier.fillMaxSize(),
