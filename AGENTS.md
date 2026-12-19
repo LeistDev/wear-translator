@@ -550,7 +550,7 @@ adb logcat                            # смотреть логи при отл�
 - Ключ подписи нельзя терять: без него новые версии не установятся поверх старых. Ответственность за хранение копии keystore и паролей — на владельце; агент должен напомнить ему сохранить копию в надёжном месте.
 
 ### 11.3. Версионирование
-- Старт: `versionName = "0.1.0"`, `versionCode = 1`.
+- Старт: `versionName = "0.1.0"`, `versionCode = 1`. Текущая версия: `versionName = "0.3.0"`, `versionCode = 3`.
 - Релиз: поднять версии в `app/build.gradle.kts`, коммит `chore: release vX.Y.Z`, тег `vX.Y.Z`, push коммита и тега (`git push`, `git push origin vX.Y.Z`) — workflow сам прикрепит APK к GitHub Release.
 
 ---
