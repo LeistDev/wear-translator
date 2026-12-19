@@ -390,7 +390,7 @@ adb logcat                            # смотреть логи при отл�
 ## 11. CI/CD, релизы и подпись
 
 ### 11.1. GitHub Actions
-- `.github/workflows/ci.yml`: на `push` в `main` и `pull_request` — JDK 21 (Temurin), `android-actions/setup-android`, установка `platforms;android-37.1` и `build-tools;37.0.0` через `sdkmanager`, затем `./gradlew assembleDebug testDebugUnitTest`. Кэшировать Gradle через `gradle/actions/setup-gradle`.
+- `.github/workflows/ci.yml`: на `push` в `main` и `pull_request` — JDK 21 (Temurin), установка `platforms;android-37.1` и `build-tools;37.0.0` через `sdkmanager` из уже установленного на раннере Android SDK (без `android-actions/setup-android` — он падает на пакете `tools`), затем `./gradlew assembleDebug testDebugUnitTest`. Кэшировать Gradle через `gradle/actions/setup-gradle`.
 - `.github/workflows/release.yml`: на push тега `v*` — те же шаги SDK, сборка и тесты, сборка подписанного релизного APK с ключом из секретов и прикрепление APK к GitHub Release (например, `gh release create "$TAG" ...` или `softprops/action-gh-release`). Имя файла: `wear-translator-vX.Y.Z.apk`. Если репозиторий приватный, владелец должен убедиться, что Actions включены (Settings → Actions → General).
 - Ветка `main` — основная; работаем напрямую в ней (Pull Request не обязателен).
 
