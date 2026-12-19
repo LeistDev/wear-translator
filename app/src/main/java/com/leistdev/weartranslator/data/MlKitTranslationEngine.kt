@@ -1,5 +1,7 @@
 package com.leistdev.weartranslator.data
 
+import android.util.Log
+import com.google.android.gms.tasks.Task
 import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.common.model.RemoteModelManager
 import com.google.mlkit.nl.translate.TranslateLanguage
@@ -12,7 +14,6 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
-import com.google.android.gms.tasks.Task
 
 /**
  * On-device ML Kit translation engine.
@@ -48,7 +49,8 @@ class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) : Tr
                         .awaitCompletion()
                 } catch (cancellation: CancellationException) {
                     throw cancellation
-                } catch (_: Exception) {
+                } catch (error: Exception) {
+                    Log.w(TAG, "Model download failed", error)
                     return TranslationOutcome.Failure(
                         if (!isNetworkAvailable()) {
                             AppError.NO_INTERNET
@@ -64,13 +66,15 @@ class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) : Tr
                     translator.translate(text).awaitResult()
                 } catch (cancellation: CancellationException) {
                     throw cancellation
-                } catch (_: Exception) {
+                } catch (error: Exception) {
+                    Log.w(TAG, "Translation failed", error)
                     return TranslationOutcome.Failure(AppError.TRANSLATION_FAILED)
                 }
             TranslationOutcome.Success(translated)
         } catch (cancellation: CancellationException) {
             throw cancellation
-        } catch (_: Exception) {
+        } catch (error: Exception) {
+            Log.w(TAG, "Translation engine failure", error)
             TranslationOutcome.Failure(AppError.TRANSLATION_FAILED)
         }
     }
@@ -87,7 +91,8 @@ class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) : Tr
                     .toSet()
             } catch (cancellation: CancellationException) {
                 throw cancellation
-            } catch (_: Exception) {
+            } catch (error: Exception) {
+                Log.w(TAG, "Failed to list downloaded ML Kit models", error)
                 return false
             }
         return downloaded.containsAll(needed)
@@ -154,6 +159,7 @@ class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) : Tr
     }
 
     private companion object {
+        const val TAG = "WearTranslator"
         const val ENGLISH_CODE = "en"
 
         // BCP-47 code -> ML Kit TranslateLanguage constant.
