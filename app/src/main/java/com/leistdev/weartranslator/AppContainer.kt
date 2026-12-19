@@ -10,6 +10,7 @@ import com.leistdev.weartranslator.data.NetworkMonitor
 import com.leistdev.weartranslator.data.SettingsRepository
 import com.leistdev.weartranslator.data.TextSpeaker
 import com.leistdev.weartranslator.data.TranslationEngine
+import com.leistdev.weartranslator.data.TranslationModels
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
@@ -19,8 +20,12 @@ class AppContainer(context: Context) {
 
     val historyRepository: HistoryRepository = DataStoreHistoryRepository(appContext)
 
-    val translationEngine: TranslationEngine =
+    private val mlKitTranslationEngine =
         MlKitTranslationEngine(isNetworkAvailable = networkMonitor::isNetworkAvailable)
+
+    val translationEngine: TranslationEngine = mlKitTranslationEngine
+
+    val translationModels: TranslationModels = mlKitTranslationEngine
 
     val textSpeaker: TextSpeaker = AndroidTextSpeaker(appContext)
 }

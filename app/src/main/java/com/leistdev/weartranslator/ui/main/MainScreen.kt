@@ -59,6 +59,7 @@ import androidx.wear.compose.material3.lazy.transformedHeight
 import com.leistdev.weartranslator.R
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.Language
+import com.leistdev.weartranslator.ui.components.messageRes
 
 private const val RESULT_ITEM_INDEX = 3
 
@@ -583,7 +584,7 @@ private fun ErrorMessage(error: AppError) {
     )
     Spacer(modifier = Modifier.height(4.dp))
     Text(
-        text = stringResource(errorMessageRes(error)),
+        text = stringResource(error.messageRes()),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurface,
     )
@@ -601,15 +602,3 @@ private fun ProgressRow(@StringRes textRes: Int) {
         )
     }
 }
-
-@StringRes
-private fun errorMessageRes(error: AppError): Int =
-    when (error) {
-        AppError.NO_INTERNET -> R.string.error_no_internet
-        AppError.DOWNLOAD_FAILED -> R.string.error_download_failed
-        AppError.TRANSLATION_FAILED -> R.string.error_translation_failed
-        AppError.VOICE_UNAVAILABLE -> R.string.error_voice_unavailable
-        AppError.VOICE_NOT_RECOGNIZED -> R.string.error_voice_not_recognized
-        AppError.SPEECH_UNAVAILABLE -> R.string.error_speech_unavailable
-        AppError.SPEECH_FAILED -> R.string.error_speech_failed
-    }

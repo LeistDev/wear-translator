@@ -62,4 +62,6 @@
     <string name="error_voice_not_recognized">Couldn\'t recognize speech. Try again.</string>
     <string name="error_speech_unavailable">Speech output isn\'t available on this watch. Check that text-to-speech is installed and supports this language.</string>
     <string name="error_speech_failed">Couldn\'t speak the text. Try again.</string>
+    <string name="error_models_load_failed">Couldn\'t load the list of downloaded models. Try again.</string>
+    <string name="error_model_delete_failed">Couldn\'t delete the model. Try again.</string>
 </resources>

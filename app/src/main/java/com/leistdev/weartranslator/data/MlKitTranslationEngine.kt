@@ -20,7 +20,8 @@ import kotlinx.coroutines.suspendCancellableCoroutine
  *
  * English is built into ML Kit, so only non-English languages need a downloaded model.
  */
-class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) : TranslationEngine {
+class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) :
+    TranslationEngine, TranslationModels {
     private var currentPair: Pair<String, String>? = null
     private var currentTranslator: Translator? = null
 
@@ -80,7 +81,11 @@ class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) : Tr
     }
 
     private suspend fun modelsAreDownloaded(sourceCode: String, targetCode: String): Boolean {
-        val needed = listOf(sourceCode, targetCode).filter { it != ENGLISH_CODE }.toSet()
+        val needed =
+            listOf(sourceCode, targetCode)
+                .filter { it != ENGLISH_CODE }
+                .mapNotNull { mlKitLanguageTags[it] }
+                .toSet()
         if (needed.isEmpty()) return true
         val downloaded =
             try {
@@ -96,6 +101,47 @@ class MlKitTranslationEngine(private val isNetworkAvailable: () -> Boolean) : Tr
                 return false
             }
         return downloaded.containsAll(needed)
+    }
+
+    override suspend fun downloadedLanguageCodes(): Result<List<String>> {
+        return try {
+            val downloadedTags =
+                RemoteModelManager.getInstance()
+                    .getDownloadedModels(TranslateRemoteModel::class.java)
+                    .awaitResult()
+                    .map { it.language }
+                    .toSet()
+            val codes =
+                LanguageCatalog.languages
+                    .map { it.code }
+                    .filter { it != ENGLISH_CODE && mlKitLanguageTags[it] in downloadedTags }
+            Result.success(codes)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            Log.w(TAG, "Failed to list downloaded ML Kit models", error)
+            Result.failure(error)
+        }
+    }
+
+    override suspend fun deleteLanguageModel(languageCode: String): Boolean {
+        val languageTag = mlKitLanguageTags[languageCode] ?: return false
+        if (languageTag == TranslateLanguage.ENGLISH) return false
+        // Close a translator that uses this model so ML Kit releases the file before deletion.
+        if (currentPair?.let { it.first == languageCode || it.second == languageCode } == true) {
+            close()
+        }
+        return try {
+            RemoteModelManager.getInstance()
+                .deleteDownloadedModel(TranslateRemoteModel.Builder(languageTag).build())
+                .awaitResult()
+            true
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            Log.w(TAG, "Failed to delete ML Kit model for $languageCode", error)
+            false
+        }
     }
 
     private fun translatorFor(
