@@ -14,6 +14,7 @@ import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.SpeakButtonMode
+import com.leistdev.weartranslator.model.UiLanguage
 import com.leistdev.weartranslator.ui.about.AboutScreen
 import com.leistdev.weartranslator.ui.about.LicenseScreen
 import com.leistdev.weartranslator.ui.history.HistoryScreen
@@ -26,6 +27,7 @@ import com.leistdev.weartranslator.ui.models.ConfirmModelDeletionDialog
 import com.leistdev.weartranslator.ui.models.ModelsScreen
 import com.leistdev.weartranslator.ui.settings.SettingsScreen
 import com.leistdev.weartranslator.ui.settings.SpeakButtonModeDialog
+import com.leistdev.weartranslator.ui.settings.UiLanguageDialog
 import com.leistdev.weartranslator.ui.theme.TranslatorTheme
 
 @WearPreviewDevices
@@ -173,6 +175,19 @@ fun SettingsSpeakModeDialogPreview() {
         SpeakButtonModeDialog(
             selectedMode = SpeakButtonMode.BOTH,
             onModeSelected = {},
+            onDismiss = {},
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun SettingsUiLanguageDialogPreview() {
+    PreviewScaffold {
+        UiLanguageDialog(
+            selectedLanguage = UiLanguage.SYSTEM,
+            onLanguageSelected = {},
             onDismiss = {},
         )
     }

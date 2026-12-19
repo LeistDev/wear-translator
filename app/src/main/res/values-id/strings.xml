@@ -29,6 +29,9 @@
     <string name="speak_mode_input">Hanya input</string>
     <string name="speak_mode_output">Hanya terjemahan</string>
     <string name="speak_mode_off">Sembunyikan</string>
+    <string name="ui_language_setting">Bahasa antarmuka</string>
+    <string name="ui_language_dialog_text">Pilih bahasa antarmuka aplikasi</string>
+    <string name="ui_language_system">Seperti sistem</string>
 
     <string name="downloaded_models_title">Model yang diunduh</string>
     <string name="downloaded_models_description">Hapus model yang tidak dipakai</string>

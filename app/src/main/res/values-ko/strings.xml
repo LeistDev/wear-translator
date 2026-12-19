@@ -29,6 +29,9 @@
     <string name="speak_mode_input">입력만</string>
     <string name="speak_mode_output">번역만</string>
     <string name="speak_mode_off">숨기기</string>
+    <string name="ui_language_setting">인터페이스 언어</string>
+    <string name="ui_language_dialog_text">앱 인터페이스 언어 선택</string>
+    <string name="ui_language_system">시스템 설정 따르기</string>
 
     <string name="downloaded_models_title">다운로드한 모델</string>
     <string name="downloaded_models_description">사용하지 않는 모델 삭제</string>

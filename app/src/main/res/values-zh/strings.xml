@@ -29,6 +29,9 @@
     <string name="speak_mode_input">仅输入</string>
     <string name="speak_mode_output">仅译文</string>
     <string name="speak_mode_off">隐藏</string>
+    <string name="ui_language_setting">界面语言</string>
+    <string name="ui_language_dialog_text">选择应用界面语言</string>
+    <string name="ui_language_system">跟随系统</string>
 
     <string name="downloaded_models_title">已下载的模型</string>
     <string name="downloaded_models_description">删除不用的模型</string>

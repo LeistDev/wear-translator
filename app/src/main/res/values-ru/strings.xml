@@ -29,6 +29,9 @@
     <string name="speak_mode_input">Только ввод</string>
     <string name="speak_mode_output">Только перевод</string>
     <string name="speak_mode_off">Скрыть</string>
+    <string name="ui_language_setting">Язык интерфейса</string>
+    <string name="ui_language_dialog_text">Выберите язык интерфейса приложения</string>
+    <string name="ui_language_system">Как в системе</string>
 
     <string name="downloaded_models_title">Скачанные модели</string>
     <string name="downloaded_models_description">Удалить ненужные модели</string>

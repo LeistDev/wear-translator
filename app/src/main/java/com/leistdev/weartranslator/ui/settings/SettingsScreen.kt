@@ -39,6 +39,7 @@ import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import com.leistdev.weartranslator.R
 import com.leistdev.weartranslator.model.SpeakButtonMode
+import com.leistdev.weartranslator.model.UiLanguage
 import com.leistdev.weartranslator.ui.components.OpenCodeSwitch
 
 @Composable
@@ -49,12 +50,15 @@ fun SettingsScreen(
     onAutoTranslateAfterVoiceChange: (Boolean) -> Unit,
     speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
     onSpeakButtonModeChange: (SpeakButtonMode) -> Unit = {},
+    uiLanguage: UiLanguage = UiLanguage.DEFAULT,
+    onUiLanguageChange: (UiLanguage) -> Unit = {},
     onModelsClick: () -> Unit = {},
     onAboutClick: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val columnState = rememberTransformingLazyColumnState()
     var showSpeakModeDialog by rememberSaveable { mutableStateOf(false) }
+    var showUiLanguageDialog by rememberSaveable { mutableStateOf(false) }
 
     // Settings rows keep a fixed height while scrolling: they are custom Rows, so applying
     // TransformingLazyColumn's height transformation without a matching surface transform
@@ -116,6 +120,23 @@ fun SettingsScreen(
                             ),
                 )
             }
+            item(key = "ui_language") {
+                ChoiceSettingRow(
+                    label = stringResource(R.string.ui_language_setting),
+                    value =
+                        if (uiLanguage == UiLanguage.SYSTEM) {
+                            stringResource(R.string.ui_language_system)
+                        } else {
+                            uiLanguage.nativeName
+                        },
+                    onClick = { showUiLanguageDialog = true },
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .minimumVerticalContentPadding(
+                                CardDefaults.minimumVerticalListContentPadding,
+                            ),
+                )
+            }
             item(key = "downloaded_models") {
                 ChoiceSettingRow(
                     label = stringResource(R.string.downloaded_models_title),
@@ -156,6 +177,53 @@ fun SettingsScreen(
             },
             onDismiss = { showSpeakModeDialog = false },
         )
+    }
+    if (showUiLanguageDialog) {
+        UiLanguageDialog(
+            selectedLanguage = uiLanguage,
+            onLanguageSelected = { language ->
+                onUiLanguageChange(language)
+                showUiLanguageDialog = false
+            },
+            onDismiss = { showUiLanguageDialog = false },
+        )
+    }
+}
+
+@Composable
+internal fun UiLanguageDialog(
+    selectedLanguage: UiLanguage,
+    onLanguageSelected: (UiLanguage) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        visible = true,
+        onDismissRequest = onDismiss,
+        title = { Text(text = stringResource(R.string.ui_language_setting)) },
+        text = { Text(text = stringResource(R.string.ui_language_dialog_text)) },
+        confirmButton = { AlertDialogDefaults.ConfirmButton(onClick = onDismiss) },
+    ) {
+        UiLanguage.entries.forEach { language ->
+            item(key = language.name) {
+                RadioButton(
+                    label = {
+                        Text(
+                            text =
+                                if (language == UiLanguage.SYSTEM) {
+                                    stringResource(R.string.ui_language_system)
+                                } else {
+                                    language.nativeName
+                                },
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    selected = language == selectedLanguage,
+                    onSelect = { onLanguageSelected(language) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
     }
 }
 

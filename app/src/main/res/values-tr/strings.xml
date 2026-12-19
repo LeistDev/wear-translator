@@ -29,6 +29,9 @@
     <string name="speak_mode_input">Yalnızca giriş</string>
     <string name="speak_mode_output">Yalnızca çeviri</string>
     <string name="speak_mode_off">Gizle</string>
+    <string name="ui_language_setting">Arayüz dili</string>
+    <string name="ui_language_dialog_text">Uygulama arayüzü dilini seçin</string>
+    <string name="ui_language_system">Sistem varsayılanı</string>
 
     <string name="downloaded_models_title">İndirilen modeller</string>
     <string name="downloaded_models_description">Kullanılmayan modelleri kaldır</string>

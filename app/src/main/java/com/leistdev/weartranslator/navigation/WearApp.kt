@@ -102,6 +102,8 @@ fun WearApp(viewModel: TranslatorViewModel) {
                                 viewModel::onAutoTranslateAfterVoiceChange,
                             speakButtonMode = state.speakButtonMode,
                             onSpeakButtonModeChange = viewModel::onSpeakButtonModeChange,
+                            uiLanguage = state.uiLanguage,
+                            onUiLanguageChange = viewModel::onUiLanguageChange,
                             onModelsClick = {
                                 viewModel.refreshDownloadedModels()
                                 backStack.add(ModelsRoute)

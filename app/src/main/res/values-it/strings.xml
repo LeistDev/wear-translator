@@ -29,6 +29,9 @@
     <string name="speak_mode_input">Solo input</string>
     <string name="speak_mode_output">Solo traduzione</string>
     <string name="speak_mode_off">Nascondi</string>
+    <string name="ui_language_setting">Lingua dell\'interfaccia</string>
+    <string name="ui_language_dialog_text">Scegli la lingua dell\'interfaccia dell\'app</string>
+    <string name="ui_language_system">Come nel sistema</string>
 
     <string name="downloaded_models_title">Modelli scaricati</string>
     <string name="downloaded_models_description">Rimuovi i modelli non usati</string>

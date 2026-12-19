@@ -5,10 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.wear.compose.foundation.LocalAmbientModeManager
 import androidx.wear.compose.foundation.rememberAmbientModeManager
 import com.leistdev.weartranslator.navigation.WearApp
+import com.leistdev.weartranslator.ui.ProvideUiLanguage
 import com.leistdev.weartranslator.ui.main.TranslatorViewModel
 import com.leistdev.weartranslator.ui.theme.TranslatorTheme
 
@@ -30,10 +33,11 @@ class MainActivity : ComponentActivity() {
                                 container.translationModels,
                             ),
                     )
+                val state by viewModel.uiState.collectAsStateWithLifecycle()
                 CompositionLocalProvider(
                     LocalAmbientModeManager provides rememberAmbientModeManager(),
                 ) {
-                    WearApp(viewModel)
+                    ProvideUiLanguage(state.uiLanguage) { WearApp(viewModel) }
                 }
             }
         }

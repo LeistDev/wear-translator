@@ -1,5 +1,6 @@
 package com.leistdev.weartranslator
 
+import com.leistdev.weartranslator.model.UiLanguage
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
@@ -40,6 +41,14 @@ class LocalizationTest {
         assertTrue(
             "Expected locales $expectedLocales, found $actualLocales",
             actualLocales.containsAll(expectedLocales),
+        )
+        assertEquals(
+            "UiLanguage entries must match locale resource directories (English uses the base values/)",
+            expectedLocales,
+            UiLanguage.entries
+                .filterNot { it == UiLanguage.SYSTEM || it == UiLanguage.ENGLISH }
+                .map { it.storageKey }
+                .toSet(),
         )
         for (locale in actualLocales) {
             val localized = stringsFor("values-$locale")

@@ -29,6 +29,9 @@
     <string name="speak_mode_input">入力のみ</string>
     <string name="speak_mode_output">翻訳のみ</string>
     <string name="speak_mode_off">非表示</string>
+    <string name="ui_language_setting">表示言語</string>
+    <string name="ui_language_dialog_text">アプリの表示言語を選択</string>
+    <string name="ui_language_system">システム設定に従う</string>
 
     <string name="downloaded_models_title">ダウンロード済みモデル</string>
     <string name="downloaded_models_description">不要なモデルを削除</string>
