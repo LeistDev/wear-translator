@@ -3,7 +3,8 @@
 English | [Русский](README.ru.md)
 
 A free, open-source, standalone translator for Wear OS smartwatches. Pick a language pair,
-type text on the watch keyboard or dictate it with voice input, then tap **Translate**.
+type text on the watch keyboard or dictate it with voice input, tap **Translate**, and listen
+to the input or the translation with the watch's built-in speech output.
 Translation runs entirely on the watch using Google ML Kit — no accounts, no ads, no analytics.
 
 ## Features
@@ -12,9 +13,10 @@ Translation runs entirely on the watch using Google ML Kit — no accounts, no a
 - **Any language pair**: choose source and target languages manually (with **Favorites** and **Recent** sections at the top of the list), swap them with one tap.
 - **Text input** with the watch keyboard and a quick clear button.
 - **Voice input** through the watch's system speech recognizer. The optional **Auto translate** setting (off by default) sends recognized speech straight to translation.
+- **Speech output (TTS)**: hear the entered text (in the source language) or the translation (in the target language) spoken by the watch's built-in text-to-speech engine. Tap the speaker button to play, tap it again to stop; switching buttons replaces playback, and playback stops when the text or language pair changes or the app goes to the background.
 - **History**: the last 30 successful translations are stored on the watch; tap an entry to restore the language pair, text and result, or clear the history at once.
 - **Automatic model download** on first use of a language pair (~30 MB per language, any network, with a clear loading state and friendly errors).
-- **Settings**: show or hide the voice input button, toggle auto-translate after voice input, plus an About screen with privacy and licenses. Everything is saved locally.
+- **Settings**: show or hide the voice input button, toggle auto-translate after voice input, choose how the speak buttons are shown (input and translation by default, input only, translation only, or hidden), plus an About screen with privacy and licenses. Everything is saved locally.
 - **Bilingual UI**: English and Russian, following the watch system language.
 - **Offline after models are downloaded.**
 
@@ -78,15 +80,17 @@ or a temporary local keystore).
 - Kotlin + Jetpack Compose for Wear OS Material 3
 - Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`)
 - Google ML Kit Translate (on-device models)
-- DataStore Preferences for the selected languages and the single voice-button setting
+- DataStore Preferences for the selected languages, settings, recent/favorite languages and translation history
 - System `RecognizerIntent` for speech-to-text
+- System Android `TextToSpeech` for speech output (no cloud service, no extra permissions)
 
 ## Privacy
 
 - Translation happens on the watch. Your text is not sent to any server.
 - No accounts, no ads, no analytics, no crash reporters.
 - Internet access is used only to download ML Kit language models.
-- Voice input is handled by the watch's system speech recognizer; its online/offline behavior depends on the watch and its system apps.
+- Speech output is performed by the watch's system text-to-speech engine; the app does not send the text anywhere for it.
+- Voice input and speech output rely on the watch's system speech services; their online/offline behavior depends on the watch and its system apps.
 
 ## Design
 
