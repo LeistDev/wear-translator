@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Çeviri</string>
+
+    <string name="input_placeholder">Metin girin</string>
+    <string name="translate_button">Çevir</string>
+    <string name="voice_input">Sesli giriş</string>
+    <string name="voice_prompt">Bir cümle söyleyin</string>
+    <string name="speak_input">Metni seslendir</string>
+    <string name="speak_result">Çeviriyi seslendir</string>
+    <string name="stop_speaking">Seslendirmeyi durdur</string>
+    <string name="clear_input">Metni temizle</string>
+    <string name="swap_languages">Dilleri değiştir</string>
+    <string name="source_language_label">Kaynak</string>
+    <string name="target_language_label">Hedef</string>
+
+    <string name="pick_source_title">Kaynak dil</string>
+    <string name="pick_target_title">Hedef dil</string>
+    <string name="selected_language">Seçili</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="voice_button_setting">Mikrofon düğmesi</string>
+    <string name="voice_button_setting_description">Ana ekranda göster</string>
+    <string name="auto_translate_after_voice">Otomatik çevir</string>
+    <string name="auto_translate_after_voice_description">Sesli girişten sonra</string>
+    <string name="speak_button_setting">Seslendirme düğmesi</string>
+    <string name="speak_button_dialog_text">Seslendirme düğmesinin nerede gösterileceği</string>
+    <string name="speak_mode_both">Giriş ve çeviri</string>
+    <string name="speak_mode_input">Yalnızca giriş</string>
+    <string name="speak_mode_output">Yalnızca çeviri</string>
+    <string name="speak_mode_off">Gizle</string>
+
+    <string name="downloaded_models_title">İndirilen modeller</string>
+    <string name="downloaded_models_description">Kullanılmayan modelleri kaldır</string>
+    <string name="models_loading">Modeller yükleniyor…</string>
+    <string name="models_empty">İndirilmiş çeviri modeli yok</string>
+    <string name="models_translation_component">Çeviri modeli</string>
+    <string name="models_delete">Modeli sil</string>
+    <string name="models_delete_all">Tüm modelleri sil</string>
+    <string name="models_deleting">Siliniyor…</string>
+    <string name="models_retry">Tekrar dene</string>
+    <string name="models_builtin_info">İngilizce, ML Kit içinde yerleşiktir ve indirilen model olarak saklanmaz.</string>
+    <string name="models_tts_info">Seslendirme, saatin sistem metin okuma motorunu kullanır ve uygulamada model saklamaz; bu nedenle silinecek bir şey yoktur.</string>
+    <string name="delete_model_title">%1$s modeli silinsin mi?</string>
+    <string name="delete_model_text">Bu dille bir sonraki çeviride yeniden indirilecek (~30 MB).</string>
+    <string name="delete_all_models_title">Tüm çeviri modelleri silinsin mi?</string>
+    <string name="delete_all_models_text">İndirilen tüm diller kaldırılacak. Bir sonraki çeviride yeniden indirilecek (dil başına ~30 MB).</string>
+
+    <string name="history_title">Geçmiş</string>
+    <string name="history_empty">Henüz çeviri yok</string>
+    <string name="history_clear">Geçmişi temizle</string>
+    <string name="history_pair">%1$s → %2$s</string>
+
+    <string name="recent_languages">Son kullanılanlar</string>
+    <string name="favorite_languages">Favoriler</string>
+    <string name="all_languages">Tüm diller</string>
+    <string name="add_to_favorites">Favorilere ekle</string>
+    <string name="remove_from_favorites">Favorilerden kaldır</string>
+
+    <string name="about_title">Hakkında</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_description">Wear OS için ücretsiz açık kaynaklı çeviri uygulaması. Çeviri, Google ML Kit kullanılarak saatte yapılır.</string>
+    <string name="about_privacy">Hesap, reklam veya analiz yok. İnternet yalnızca dil modellerini indirmek için kullanılır.</string>
+    <string name="about_licenses">Proje lisansı: MIT. Arayüz yazı tipi: OpenMono (SIL OFL 1.1). Çeviri: Google ML Kit.</string>
+    <string name="about_open_source">GitHub kaynak kodu</string>
+    <string name="about_openmono_license">OpenMono lisansı</string>
+    <string name="license_openmono_title">OpenMono lisansı</string>
+
+    <string name="downloading_language">Dil indiriliyor… (~30 MB)</string>
+    <string name="translating">Çevriliyor…</string>
+    <string name="translation_label">Çeviri</string>
+    <string name="error_label">Hata</string>
+
+    <string name="error_no_internet">İnternet bağlantısı yok. Bağlanıp tekrar deneyin.</string>
+    <string name="error_download_failed">Dil indirilemedi. Bağlantıyı kontrol edip tekrar deneyin.</string>
+    <string name="error_translation_failed">Çeviri başarısız. Tekrar deneyin.</string>
+    <string name="error_voice_unavailable">Bu saatte sesli giriş kullanılamıyor. Ayarlardan gizleyebilirsiniz.</string>
+    <string name="error_voice_not_recognized">Konuşma tanınamadı. Tekrar deneyin.</string>
+    <string name="error_speech_unavailable">Bu saatte seslendirme kullanılamıyor. Metin okuma özelliğinin yüklü ve bu dili desteklediğinden emin olun.</string>
+    <string name="error_speech_failed">Metin seslendirilemedi. Tekrar deneyin.</string>
+    <string name="error_models_load_failed">İndirilen model listesi yüklenemedi. Tekrar deneyin.</string>
+    <string name="error_model_delete_failed">Model silinemedi. Tekrar deneyin.</string>
+</resources>

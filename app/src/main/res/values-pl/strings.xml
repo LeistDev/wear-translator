@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tłumacz</string>
+
+    <string name="input_placeholder">Wpisz tekst</string>
+    <string name="translate_button">Przetłumacz</string>
+    <string name="voice_input">Wprowadzanie głosowe</string>
+    <string name="voice_prompt">Powiedz zdanie</string>
+    <string name="speak_input">Przeczytaj tekst</string>
+    <string name="speak_result">Przeczytaj tłumaczenie</string>
+    <string name="stop_speaking">Zatrzymaj czytanie</string>
+    <string name="clear_input">Wyczyść tekst</string>
+    <string name="swap_languages">Zamień języki</string>
+    <string name="source_language_label">Z</string>
+    <string name="target_language_label">Na</string>
+
+    <string name="pick_source_title">Język źródłowy</string>
+    <string name="pick_target_title">Język docelowy</string>
+    <string name="selected_language">Wybrany</string>
+
+    <string name="settings_title">Ustawienia</string>
+    <string name="voice_button_setting">Przycisk mikrofonu</string>
+    <string name="voice_button_setting_description">Pokazuj na ekranie głównym</string>
+    <string name="auto_translate_after_voice">Tłumacz od razu</string>
+    <string name="auto_translate_after_voice_description">Po wprowadzeniu głosowym</string>
+    <string name="speak_button_setting">Przycisk czytania</string>
+    <string name="speak_button_dialog_text">Gdzie pokazywać przycisk czytania</string>
+    <string name="speak_mode_both">Wprowadzanie i tłumaczenie</string>
+    <string name="speak_mode_input">Tylko wprowadzanie</string>
+    <string name="speak_mode_output">Tylko tłumaczenie</string>
+    <string name="speak_mode_off">Ukryj</string>
+
+    <string name="downloaded_models_title">Pobrane modele</string>
+    <string name="downloaded_models_description">Usuń nieużywane modele</string>
+    <string name="models_loading">Ładowanie modeli…</string>
+    <string name="models_empty">Brak pobranych modeli tłumaczenia</string>
+    <string name="models_translation_component">Model tłumaczenia</string>
+    <string name="models_delete">Usuń model</string>
+    <string name="models_delete_all">Usuń wszystkie modele</string>
+    <string name="models_deleting">Usuwanie…</string>
+    <string name="models_retry">Spróbuj ponownie</string>
+    <string name="models_builtin_info">Angielski jest wbudowany w ML Kit i nie jest zapisywany jako pobrany model.</string>
+    <string name="models_tts_info">Czytanie korzysta z systemowego syntezatora mowy zegarka i nie zapisuje modeli w aplikacji, więc nie ma nic do usunięcia.</string>
+    <string name="delete_model_title">Usunąć model %1$s?</string>
+    <string name="delete_model_text">Zostanie pobrany ponownie przy następnym tłumaczeniu na ten język (~30 MB).</string>
+    <string name="delete_all_models_title">Usunąć wszystkie modele tłumaczenia?</string>
+    <string name="delete_all_models_text">Wszystkie pobrane języki zostaną usunięte. Zostaną pobrane ponownie przy następnym tłumaczeniu (~30 MB na język).</string>
+
+    <string name="history_title">Historia</string>
+    <string name="history_empty">Brak tłumaczeń</string>
+    <string name="history_clear">Wyczyść historię</string>
+    <string name="history_pair">%1$s → %2$s</string>
+
+    <string name="recent_languages">Ostatnie</string>
+    <string name="favorite_languages">Ulubione</string>
+    <string name="all_languages">Wszystkie języki</string>
+    <string name="add_to_favorites">Dodaj do ulubionych</string>
+    <string name="remove_from_favorites">Usuń z ulubionych</string>
+
+    <string name="about_title">O aplikacji</string>
+    <string name="about_version">Wersja %1$s</string>
+    <string name="about_description">Darmowy tłumacz open source dla Wear OS. Tłumaczenie odbywa się na zegarku za pomocą Google ML Kit.</string>
+    <string name="about_privacy">Bez kont, reklam i analityki. Internet służy tylko do pobierania modeli językowych.</string>
+    <string name="about_licenses">Licencja projektu: MIT. Czcionka interfejsu: OpenMono (SIL OFL 1.1). Tłumaczenie: Google ML Kit.</string>
+    <string name="about_open_source">Kod źródłowy na GitHub</string>
+    <string name="about_openmono_license">Licencja OpenMono</string>
+    <string name="license_openmono_title">Licencja OpenMono</string>
+
+    <string name="downloading_language">Pobieranie języka… (~30 MB)</string>
+    <string name="translating">Tłumaczenie…</string>
+    <string name="translation_label">Tłumaczenie</string>
+    <string name="error_label">Błąd</string>
+
+    <string name="error_no_internet">Brak połączenia z internetem. Połącz się i spróbuj ponownie.</string>
+    <string name="error_download_failed">Nie udało się pobrać języka. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="error_translation_failed">Nie udało się przetłumaczyć. Spróbuj ponownie.</string>
+    <string name="error_voice_unavailable">Wprowadzanie głosowe nie jest dostępne na tym zegarku. Możesz je ukryć w ustawieniach.</string>
+    <string name="error_voice_not_recognized">Nie udało się rozpoznać mowy. Spróbuj ponownie.</string>
+    <string name="error_speech_unavailable">Czytanie nie jest dostępne na tym zegarku. Sprawdź, czy syntezator mowy jest zainstalowany i obsługuje ten język.</string>
+    <string name="error_speech_failed">Nie udało się przeczytać tekstu. Spróbuj ponownie.</string>
+    <string name="error_models_load_failed">Nie udało się pobrać listy pobranych modeli. Spróbuj ponownie.</string>
+    <string name="error_model_delete_failed">Nie udało się usunąć modelu. Spróbuj ponownie.</string>
+</resources>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">翻訳</string>
+
+    <string name="input_placeholder">テキストを入力</string>
+    <string name="translate_button">翻訳</string>
+    <string name="voice_input">音声入力</string>
+    <string name="voice_prompt">フレーズを話してください</string>
+    <string name="speak_input">テキストを読み上げ</string>
+    <string name="speak_result">翻訳を読み上げ</string>
+    <string name="stop_speaking">読み上げを停止</string>
+    <string name="clear_input">テキストを消去</string>
+    <string name="swap_languages">言語を入れ替え</string>
+    <string name="source_language_label">入力</string>
+    <string name="target_language_label">出力</string>
+
+    <string name="pick_source_title">元の言語</string>
+    <string name="pick_target_title">翻訳先の言語</string>
+    <string name="selected_language">選択中</string>
+
+    <string name="settings_title">設定</string>
+    <string name="voice_button_setting">マイクボタン</string>
+    <string name="voice_button_setting_description">メイン画面に表示</string>
+    <string name="auto_translate_after_voice">自動翻訳</string>
+    <string name="auto_translate_after_voice_description">音声入力の後</string>
+    <string name="speak_button_setting">読み上げボタン</string>
+    <string name="speak_button_dialog_text">読み上げボタンを表示する場所</string>
+    <string name="speak_mode_both">入力と翻訳</string>
+    <string name="speak_mode_input">入力のみ</string>
+    <string name="speak_mode_output">翻訳のみ</string>
+    <string name="speak_mode_off">非表示</string>
+
+    <string name="downloaded_models_title">ダウンロード済みモデル</string>
+    <string name="downloaded_models_description">不要なモデルを削除</string>
+    <string name="models_loading">モデルを読み込み中…</string>
+    <string name="models_empty">翻訳モデルはダウンロードされていません</string>
+    <string name="models_translation_component">翻訳モデル</string>
+    <string name="models_delete">モデルを削除</string>
+    <string name="models_delete_all">すべてのモデルを削除</string>
+    <string name="models_deleting">削除中…</string>
+    <string name="models_retry">再試行</string>
+    <string name="models_builtin_info">英語は ML Kit に組み込まれているため、ダウンロード済みモデルとして保存されません。</string>
+    <string name="models_tts_info">読み上げは時計のシステム音声合成エンジンを使用し、アプリにモデルを保存しないため、削除するものはありません。</string>
+    <string name="delete_model_title">%1$s のモデルを削除しますか？</string>
+    <string name="delete_model_text">次回この言語で翻訳するときに再ダウンロードされます（約 30 MB）。</string>
+    <string name="delete_all_models_title">すべての翻訳モデルを削除しますか？</string>
+    <string name="delete_all_models_text">ダウンロード済みのすべての言語が削除されます。次回の翻訳時に再ダウンロードされます（1 言語あたり約 30 MB）。</string>
+
+    <string name="history_title">履歴</string>
+    <string name="history_empty">翻訳はまだありません</string>
+    <string name="history_clear">履歴を消去</string>
+    <string name="history_pair">%1$s → %2$s</string>
+
+    <string name="recent_languages">最近使った言語</string>
+    <string name="favorite_languages">お気に入り</string>
+    <string name="all_languages">すべての言語</string>
+    <string name="add_to_favorites">お気に入りに追加</string>
+    <string name="remove_from_favorites">お気に入りから削除</string>
+
+    <string name="about_title">このアプリについて</string>
+    <string name="about_version">バージョン %1$s</string>
+    <string name="about_description">Wear OS 向けの無料オープンソース翻訳アプリです。翻訳は Google ML Kit を使って時計上で実行されます。</string>
+    <string name="about_privacy">アカウント、広告、分析はありません。インターネットは言語モデルのダウンロードにのみ使用します。</string>
+    <string name="about_licenses">プロジェクトのライセンス：MIT。UI フォント：OpenMono（SIL OFL 1.1）。翻訳：Google ML Kit。</string>
+    <string name="about_open_source">GitHub のソースコード</string>
+    <string name="about_openmono_license">OpenMono ライセンス</string>
+    <string name="license_openmono_title">OpenMono ライセンス</string>
+
+    <string name="downloading_language">言語をダウンロード中…（約 30 MB）</string>
+    <string name="translating">翻訳中…</string>
+    <string name="translation_label">翻訳</string>
+    <string name="error_label">エラー</string>
+
+    <string name="error_no_internet">インターネットに接続されていません。接続して再試行してください。</string>
+    <string name="error_download_failed">言語をダウンロードできませんでした。接続を確認して再試行してください。</string>
+    <string name="error_translation_failed">翻訳に失敗しました。再試行してください。</string>
+    <string name="error_voice_unavailable">この時計では音声入力を利用できません。設定で非表示にできます。</string>
+    <string name="error_voice_not_recognized">音声を認識できませんでした。再試行してください。</string>
+    <string name="error_speech_unavailable">この時計では読み上げを利用できません。テキスト読み上げがインストールされ、この言語に対応しているか確認してください。</string>
+    <string name="error_speech_failed">テキストを読み上げできませんでした。再試行してください。</string>
+    <string name="error_models_load_failed">ダウンロード済みモデルの一覧を取得できませんでした。再試行してください。</string>
+    <string name="error_model_delete_failed">モデルを削除できませんでした。再試行してください。</string>
+</resources>

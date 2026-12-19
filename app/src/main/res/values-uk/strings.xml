@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Перекладач</string>
+
+    <string name="input_placeholder">Введіть текст</string>
+    <string name="translate_button">Перекласти</string>
+    <string name="voice_input">Голосове введення</string>
+    <string name="voice_prompt">Скажіть фразу</string>
+    <string name="speak_input">Озвучити текст</string>
+    <string name="speak_result">Озвучити переклад</string>
+    <string name="stop_speaking">Зупинити озвучення</string>
+    <string name="clear_input">Очистити текст</string>
+    <string name="swap_languages">Поміняти мови</string>
+    <string name="source_language_label">З мови</string>
+    <string name="target_language_label">На мову</string>
+
+    <string name="pick_source_title">Вихідна мова</string>
+    <string name="pick_target_title">Мова перекладу</string>
+    <string name="selected_language">Вибрано</string>
+
+    <string name="settings_title">Налаштування</string>
+    <string name="voice_button_setting">Кнопка мікрофона</string>
+    <string name="voice_button_setting_description">Показувати на головному екрані</string>
+    <string name="auto_translate_after_voice">Перекладати одразу</string>
+    <string name="auto_translate_after_voice_description">Після голосу</string>
+    <string name="speak_button_setting">Кнопка озвучення</string>
+    <string name="speak_button_dialog_text">Де показувати кнопку озвучення</string>
+    <string name="speak_mode_both">Введення й переклад</string>
+    <string name="speak_mode_input">Тільки введення</string>
+    <string name="speak_mode_output">Тільки переклад</string>
+    <string name="speak_mode_off">Сховати</string>
+
+    <string name="downloaded_models_title">Завантажені моделі</string>
+    <string name="downloaded_models_description">Видалити непотрібні моделі</string>
+    <string name="models_loading">Завантажую список…</string>
+    <string name="models_empty">Моделі перекладу не завантажені</string>
+    <string name="models_translation_component">Модель перекладу</string>
+    <string name="models_delete">Видалити модель</string>
+    <string name="models_delete_all">Видалити всі моделі</string>
+    <string name="models_deleting">Видаляю…</string>
+    <string name="models_retry">Повторити</string>
+    <string name="models_builtin_info">Англійська вбудована в ML Kit і не зберігається як завантажена модель.</string>
+    <string name="models_tts_info">Озвучення працює через системний синтезатор мовлення годинника й не зберігає моделі в застосунку, тому видаляти його не потрібно.</string>
+    <string name="delete_model_title">Видалити модель «%1$s»?</string>
+    <string name="delete_model_text">Під час наступного перекладу цією мовою модель завантажиться знову (~30 МБ).</string>
+    <string name="delete_all_models_title">Видалити всі моделі перекладу?</string>
+    <string name="delete_all_models_text">Усі завантажені мови буде видалено. Під час наступного перекладу моделі завантажаться знову (~30 МБ на мову).</string>
+
+    <string name="history_title">Історія</string>
+    <string name="history_empty">Перекладів ще немає</string>
+    <string name="history_clear">Очистити історію</string>
+    <string name="history_pair">%1$s → %2$s</string>
+
+    <string name="recent_languages">Нещодавні</string>
+    <string name="favorite_languages">Вибрані</string>
+    <string name="all_languages">Усі мови</string>
+    <string name="add_to_favorites">Додати до вибраних</string>
+    <string name="remove_from_favorites">Прибрати з вибраних</string>
+
+    <string name="about_title">Про застосунок</string>
+    <string name="about_version">Версія %1$s</string>
+    <string name="about_description">Безкоштовний перекладач з відкритим кодом для Wear OS. Переклад виконується на годиннику за допомогою Google ML Kit.</string>
+    <string name="about_privacy">Без акаунтів, реклами й аналітики. Інтернет потрібен лише для завантаження мовних моделей.</string>
+    <string name="about_licenses">Ліцензія проєкту: MIT. Шрифт інтерфейсу: OpenMono (SIL OFL 1.1). Переклад: Google ML Kit.</string>
+    <string name="about_open_source">Вихідний код на GitHub</string>
+    <string name="about_openmono_license">Ліцензія OpenMono</string>
+    <string name="license_openmono_title">Ліцензія OpenMono</string>
+
+    <string name="downloading_language">Завантажую мову… (~30 МБ)</string>
+    <string name="translating">Перекладаю…</string>
+    <string name="translation_label">Переклад</string>
+    <string name="error_label">Помилка</string>
+
+    <string name="error_no_internet">Немає підключення до інтернету. Підключіть мережу й спробуйте ще раз.</string>
+    <string name="error_download_failed">Не вдалося завантажити мову. Перевірте підключення й спробуйте ще раз.</string>
+    <string name="error_translation_failed">Не вдалося перекласти. Спробуйте ще раз.</string>
+    <string name="error_voice_unavailable">Голосове введення недоступне на цьому годиннику. Його можна сховати в налаштуваннях.</string>
+    <string name="error_voice_not_recognized">Не вдалося розпізнати мовлення. Спробуйте ще раз.</string>
+    <string name="error_speech_unavailable">Озвучення недоступне на цьому годиннику. Перевірте, що синтез мовлення встановлено й він підтримує цю мову.</string>
+    <string name="error_speech_failed">Не вдалося озвучити текст. Спробуйте ще раз.</string>
+    <string name="error_models_load_failed">Не вдалося отримати список завантажених моделей. Спробуйте ще раз.</string>
+    <string name="error_model_delete_failed">Не вдалося видалити модель. Спробуйте ще раз.</string>
+</resources>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Penerjemah</string>
+
+    <string name="input_placeholder">Masukkan teks</string>
+    <string name="translate_button">Terjemahkan</string>
+    <string name="voice_input">Input suara</string>
+    <string name="voice_prompt">Ucapkan frasa</string>
+    <string name="speak_input">Bacakan teks</string>
+    <string name="speak_result">Bacakan terjemahan</string>
+    <string name="stop_speaking">Hentikan pembacaan</string>
+    <string name="clear_input">Hapus teks</string>
+    <string name="swap_languages">Tukar bahasa</string>
+    <string name="source_language_label">Dari</string>
+    <string name="target_language_label">Ke</string>
+
+    <string name="pick_source_title">Bahasa sumber</string>
+    <string name="pick_target_title">Bahasa tujuan</string>
+    <string name="selected_language">Dipilih</string>
+
+    <string name="settings_title">Pengaturan</string>
+    <string name="voice_button_setting">Tombol mikrofon</string>
+    <string name="voice_button_setting_description">Tampilkan di layar utama</string>
+    <string name="auto_translate_after_voice">Terjemahkan otomatis</string>
+    <string name="auto_translate_after_voice_description">Setelah input suara</string>
+    <string name="speak_button_setting">Tombol baca</string>
+    <string name="speak_button_dialog_text">Tempat menampilkan tombol baca</string>
+    <string name="speak_mode_both">Input dan terjemahan</string>
+    <string name="speak_mode_input">Hanya input</string>
+    <string name="speak_mode_output">Hanya terjemahan</string>
+    <string name="speak_mode_off">Sembunyikan</string>
+
+    <string name="downloaded_models_title">Model yang diunduh</string>
+    <string name="downloaded_models_description">Hapus model yang tidak dipakai</string>
+    <string name="models_loading">Memuat model…</string>
+    <string name="models_empty">Belum ada model terjemahan yang diunduh</string>
+    <string name="models_translation_component">Model terjemahan</string>
+    <string name="models_delete">Hapus model</string>
+    <string name="models_delete_all">Hapus semua model</string>
+    <string name="models_deleting">Menghapus…</string>
+    <string name="models_retry">Coba lagi</string>
+    <string name="models_builtin_info">Bahasa Inggris sudah tertanam di ML Kit dan tidak disimpan sebagai model yang diunduh.</string>
+    <string name="models_tts_info">Pembacaan memakai mesin text-to-speech sistem jam dan tidak menyimpan model di aplikasi, jadi tidak ada yang perlu dihapus.</string>
+    <string name="delete_model_title">Hapus model %1$s?</string>
+    <string name="delete_model_text">Model akan diunduh lagi pada terjemahan berikutnya dengan bahasa ini (~30 MB).</string>
+    <string name="delete_all_models_title">Hapus semua model terjemahan?</string>
+    <string name="delete_all_models_text">Semua bahasa yang diunduh akan dihapus. Model akan diunduh lagi pada terjemahan berikutnya (~30 MB per bahasa).</string>
+
+    <string name="history_title">Riwayat</string>
+    <string name="history_empty">Belum ada terjemahan</string>
+    <string name="history_clear">Hapus riwayat</string>
+    <string name="history_pair">%1$s → %2$s</string>
+
+    <string name="recent_languages">Terbaru</string>
+    <string name="favorite_languages">Favorit</string>
+    <string name="all_languages">Semua bahasa</string>
+    <string name="add_to_favorites">Tambahkan ke favorit</string>
+    <string name="remove_from_favorites">Hapus dari favorit</string>
+
+    <string name="about_title">Tentang</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_description">Penerjemah gratis dan open source untuk Wear OS. Terjemahan berjalan di jam menggunakan Google ML Kit.</string>
+    <string name="about_privacy">Tanpa akun, iklan, atau analitik. Internet hanya digunakan untuk mengunduh model bahasa.</string>
+    <string name="about_licenses">Lisensi proyek: MIT. Font antarmuka: OpenMono (SIL OFL 1.1). Terjemahan: Google ML Kit.</string>
+    <string name="about_open_source">Kode sumber di GitHub</string>
+    <string name="about_openmono_license">Lisensi OpenMono</string>
+    <string name="license_openmono_title">Lisensi OpenMono</string>
+
+    <string name="downloading_language">Mengunduh bahasa… (~30 MB)</string>
+    <string name="translating">Menerjemahkan…</string>
+    <string name="translation_label">Terjemahan</string>
+    <string name="error_label">Kesalahan</string>
+
+    <string name="error_no_internet">Tidak ada koneksi internet. Sambungkan lalu coba lagi.</string>
+    <string name="error_download_failed">Tidak dapat mengunduh bahasa. Periksa koneksi lalu coba lagi.</string>
+    <string name="error_translation_failed">Terjemahan gagal. Coba lagi.</string>
+    <string name="error_voice_unavailable">Input suara tidak tersedia di jam ini. Anda dapat menyembunyikannya di pengaturan.</string>
+    <string name="error_voice_not_recognized">Tidak dapat mengenali ucapan. Coba lagi.</string>
+    <string name="error_speech_unavailable">Pembacaan tidak tersedia di jam ini. Periksa apakah text-to-speech terpasang dan mendukung bahasa ini.</string>
+    <string name="error_speech_failed">Tidak dapat membacakan teks. Coba lagi.</string>
+    <string name="error_models_load_failed">Tidak dapat memuat daftar model yang diunduh. Coba lagi.</string>
+    <string name="error_model_delete_failed">Tidak dapat menghapus model. Coba lagi.</string>
+</resources>

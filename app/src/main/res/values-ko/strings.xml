@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">번역기</string>
+
+    <string name="input_placeholder">텍스트 입력</string>
+    <string name="translate_button">번역</string>
+    <string name="voice_input">음성 입력</string>
+    <string name="voice_prompt">문장을 말하세요</string>
+    <string name="speak_input">텍스트 듣기</string>
+    <string name="speak_result">번역 듣기</string>
+    <string name="stop_speaking">듣기 중지</string>
+    <string name="clear_input">텍스트 지우기</string>
+    <string name="swap_languages">언어 바꾸기</string>
+    <string name="source_language_label">원문</string>
+    <string name="target_language_label">번역</string>
+
+    <string name="pick_source_title">원문 언어</string>
+    <string name="pick_target_title">번역 언어</string>
+    <string name="selected_language">선택됨</string>
+
+    <string name="settings_title">설정</string>
+    <string name="voice_button_setting">마이크 버튼</string>
+    <string name="voice_button_setting_description">메인 화면에 표시</string>
+    <string name="auto_translate_after_voice">자동 번역</string>
+    <string name="auto_translate_after_voice_description">음성 입력 후</string>
+    <string name="speak_button_setting">듣기 버튼</string>
+    <string name="speak_button_dialog_text">듣기 버튼을 표시할 위치</string>
+    <string name="speak_mode_both">입력 및 번역</string>
+    <string name="speak_mode_input">입력만</string>
+    <string name="speak_mode_output">번역만</string>
+    <string name="speak_mode_off">숨기기</string>
+
+    <string name="downloaded_models_title">다운로드한 모델</string>
+    <string name="downloaded_models_description">사용하지 않는 모델 삭제</string>
+    <string name="models_loading">모델 불러오는 중…</string>
+    <string name="models_empty">다운로드한 번역 모델이 없습니다</string>
+    <string name="models_translation_component">번역 모델</string>
+    <string name="models_delete">모델 삭제</string>
+    <string name="models_delete_all">모든 모델 삭제</string>
+    <string name="models_deleting">삭제 중…</string>
+    <string name="models_retry">다시 시도</string>
+    <string name="models_builtin_info">영어는 ML Kit에 내장되어 있어 다운로드 모델로 저장되지 않습니다.</string>
+    <string name="models_tts_info">듣기는 시계의 시스템 TTS 엔진을 사용하며 앱에 모델을 저장하지 않으므로 삭제할 항목이 없습니다.</string>
+    <string name="delete_model_title">%1$s 모델을 삭제할까요?</string>
+    <string name="delete_model_text">다음에 이 언어로 번역할 때 다시 다운로드됩니다(~30MB).</string>
+    <string name="delete_all_models_title">모든 번역 모델을 삭제할까요?</string>
+    <string name="delete_all_models_text">다운로드한 모든 언어가 삭제됩니다. 다음 번역 시 다시 다운로드됩니다(언어당 ~30MB).</string>
+
+    <string name="history_title">기록</string>
+    <string name="history_empty">아직 번역 기록이 없습니다</string>
+    <string name="history_clear">기록 지우기</string>
+    <string name="history_pair">%1$s → %2$s</string>
+
+    <string name="recent_languages">최근 사용</string>
+    <string name="favorite_languages">즐겨찾기</string>
+    <string name="all_languages">모든 언어</string>
+    <string name="add_to_favorites">즐겨찾기에 추가</string>
+    <string name="remove_from_favorites">즐겨찾기에서 제거</string>
+
+    <string name="about_title">앱 정보</string>
+    <string name="about_version">버전 %1$s</string>
+    <string name="about_description">Wear OS용 무료 오픈 소스 번역기입니다. 번역은 Google ML Kit를 사용해 시계에서 실행됩니다.</string>
+    <string name="about_privacy">계정, 광고, 분석이 없습니다. 인터넷은 언어 모델을 다운로드할 때만 사용됩니다.</string>
+    <string name="about_licenses">프로젝트 라이선스: MIT. UI 글꼴: OpenMono(SIL OFL 1.1). 번역: Google ML Kit.</string>
+    <string name="about_open_source">GitHub 소스 코드</string>
+    <string name="about_openmono_license">OpenMono 라이선스</string>
+    <string name="license_openmono_title">OpenMono 라이선스</string>
+
+    <string name="downloading_language">언어 다운로드 중…(~30MB)</string>
+    <string name="translating">번역 중…</string>
+    <string name="translation_label">번역</string>
+    <string name="error_label">오류</string>
+
+    <string name="error_no_internet">인터넷에 연결되어 있지 않습니다. 연결 후 다시 시도하세요.</string>
+    <string name="error_download_failed">언어를 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="error_translation_failed">번역하지 못했습니다. 다시 시도하세요.</string>
+    <string name="error_voice_unavailable">이 시계에서는 음성 입력을 사용할 수 없습니다. 설정에서 숨길 수 있습니다.</string>
+    <string name="error_voice_not_recognized">음성을 인식하지 못했습니다. 다시 시도하세요.</string>
+    <string name="error_speech_unavailable">이 시계에서는 듣기를 사용할 수 없습니다. TTS가 설치되어 있고 이 언어를 지원하는지 확인하세요.</string>
+    <string name="error_speech_failed">텍스트를 읽지 못했습니다. 다시 시도하세요.</string>
+    <string name="error_models_load_failed">다운로드한 모델 목록을 불러오지 못했습니다. 다시 시도하세요.</string>
+    <string name="error_model_delete_failed">모델을 삭제하지 못했습니다. 다시 시도하세요.</string>
+</resources>
