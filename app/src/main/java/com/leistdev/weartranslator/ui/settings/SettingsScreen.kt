@@ -36,10 +36,7 @@ import androidx.wear.compose.material3.ListHeaderDefaults
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.RadioButton
 import androidx.wear.compose.material3.ScreenScaffold
-import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
-import androidx.wear.compose.material3.lazy.rememberTransformationSpec
-import androidx.wear.compose.material3.lazy.transformedHeight
 import com.leistdev.weartranslator.R
 import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.ui.components.OpenCodeSwitch
@@ -56,9 +53,11 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val columnState = rememberTransformingLazyColumnState()
-    val transformationSpec = rememberTransformationSpec()
     var showSpeakModeDialog by rememberSaveable { mutableStateOf(false) }
 
+    // Settings rows keep a fixed height while scrolling: they are custom Rows, so applying
+    // TransformingLazyColumn's height transformation without a matching surface transform
+    // would shrink their bounds while the content stays full-size and overlaps neighbours.
     ScreenScaffold(scrollState = columnState, modifier = modifier) { contentPadding ->
         TransformingLazyColumn(
             state = columnState,
@@ -69,12 +68,10 @@ fun SettingsScreen(
                 ListHeader(
                     modifier =
                         Modifier.fillMaxWidth()
-                            .transformedHeight(this, transformationSpec)
                             .minimumVerticalContentPadding(
                                 ListHeaderDefaults.minimumTopListContentPadding,
                                 ListHeaderDefaults.minimumBottomListContentPadding,
                             ),
-                    transformation = SurfaceTransformation(transformationSpec),
                 ) {
                     Text(text = stringResource(R.string.settings_title))
                 }
@@ -87,11 +84,9 @@ fun SettingsScreen(
                     onCheckedChange = onVoiceButtonEnabledChange,
                     modifier =
                         Modifier.fillMaxWidth()
-                            .transformedHeight(this, transformationSpec)
                             .minimumVerticalContentPadding(
                                 CardDefaults.minimumVerticalListContentPadding,
                             ),
-                    transformation = SurfaceTransformation(transformationSpec),
                 )
             }
             item(key = "auto_translate") {
@@ -103,11 +98,9 @@ fun SettingsScreen(
                     onCheckedChange = onAutoTranslateAfterVoiceChange,
                     modifier =
                         Modifier.fillMaxWidth()
-                            .transformedHeight(this, transformationSpec)
                             .minimumVerticalContentPadding(
                                 CardDefaults.minimumVerticalListContentPadding,
                             ),
-                    transformation = SurfaceTransformation(transformationSpec),
                 )
             }
             item(key = "speak_button") {
@@ -117,11 +110,9 @@ fun SettingsScreen(
                     onClick = { showSpeakModeDialog = true },
                     modifier =
                         Modifier.fillMaxWidth()
-                            .transformedHeight(this, transformationSpec)
                             .minimumVerticalContentPadding(
                                 CardDefaults.minimumVerticalListContentPadding,
                             ),
-                    transformation = SurfaceTransformation(transformationSpec),
                 )
             }
             item(key = "about") {
@@ -129,11 +120,9 @@ fun SettingsScreen(
                     onClick = onAboutClick,
                     modifier =
                         Modifier.fillMaxWidth()
-                            .transformedHeight(this, transformationSpec)
                             .minimumVerticalContentPadding(
                                 ButtonDefaults.minimumVerticalListContentPadding,
                             ),
-                    transformation = SurfaceTransformation(transformationSpec),
                     label = {
                         Text(
                             text = stringResource(R.string.about_title),
@@ -204,7 +193,6 @@ private fun ChoiceSettingRow(
     value: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    transformation: SurfaceTransformation? = null,
 ) {
     val shape = MaterialTheme.shapes.large
     Row(
@@ -239,7 +227,6 @@ private fun ToggleSettingRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    transformation: SurfaceTransformation? = null,
 ) {
     val shape = MaterialTheme.shapes.large
     Row(
