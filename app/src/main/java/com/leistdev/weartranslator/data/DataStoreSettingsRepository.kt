@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.leistdev.weartranslator.model.AppSettings
 import com.leistdev.weartranslator.model.SpeakButtonMode
+import com.leistdev.weartranslator.model.UiLanguage
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -36,6 +37,7 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
                             preferences[Keys.AUTO_TRANSLATE_AFTER_VOICE] ?: false,
                         speakButtonMode =
                             SpeakButtonMode.fromStorageKey(preferences[Keys.SPEAK_BUTTON_MODE]),
+                        uiLanguage = UiLanguage.fromStorageKey(preferences[Keys.UI_LANGUAGE]),
                         recentLanguageCodes = decodeCodes(preferences[Keys.RECENT_LANGUAGES]),
                         favoriteLanguageCodes = decodeCodes(preferences[Keys.FAVORITE_LANGUAGES]),
                     )
@@ -65,6 +67,10 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
         }
     }
 
+    override suspend fun setUiLanguage(language: UiLanguage) {
+        dataStore.edit { preferences -> preferences[Keys.UI_LANGUAGE] = language.storageKey }
+    }
+
     override suspend fun setRecentLanguageCodes(codes: List<String>) {
         dataStore.edit { preferences ->
             preferences[Keys.RECENT_LANGUAGES] = codes.joinToString(",")
@@ -86,6 +92,7 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
         val VOICE_BUTTON_ENABLED = booleanPreferencesKey("voice_button_enabled")
         val AUTO_TRANSLATE_AFTER_VOICE = booleanPreferencesKey("auto_translate_after_voice")
         val SPEAK_BUTTON_MODE = stringPreferencesKey("speak_button_mode")
+        val UI_LANGUAGE = stringPreferencesKey("ui_language")
         val RECENT_LANGUAGES = stringPreferencesKey("recent_languages")
         val FAVORITE_LANGUAGES = stringPreferencesKey("favorite_languages")
     }

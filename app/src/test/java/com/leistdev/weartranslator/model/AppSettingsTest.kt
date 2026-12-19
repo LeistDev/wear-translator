@@ -14,6 +14,7 @@ class AppSettingsTest {
         assertEquals(true, settings.voiceButtonEnabled)
         assertEquals(false, settings.autoTranslateAfterVoice)
         assertEquals(SpeakButtonMode.BOTH, settings.speakButtonMode)
+        assertEquals(UiLanguage.SYSTEM, settings.uiLanguage)
         assertEquals(emptyList<String>(), settings.recentLanguageCodes)
         assertEquals(emptyList<String>(), settings.favoriteLanguageCodes)
     }
@@ -26,6 +27,16 @@ class AppSettingsTest {
         assertEquals(SpeakButtonMode.OFF, SpeakButtonMode.fromStorageKey("off"))
         assertEquals(SpeakButtonMode.BOTH, SpeakButtonMode.fromStorageKey(null))
         assertEquals(SpeakButtonMode.BOTH, SpeakButtonMode.fromStorageKey("unknown"))
+    }
+
+    @Test
+    fun uiLanguage_mapsStorageKeysAndFallsBackToSystem() {
+        for (language in UiLanguage.entries) {
+            assertEquals(language, UiLanguage.fromStorageKey(language.storageKey))
+        }
+        assertEquals(UiLanguage.SYSTEM, UiLanguage.fromStorageKey(null))
+        assertEquals(UiLanguage.SYSTEM, UiLanguage.fromStorageKey("unknown"))
+        assertTrue(UiLanguage.entries.filterNot { it == UiLanguage.SYSTEM }.all { it.nativeName.isNotBlank() })
     }
 
     @Test

@@ -11,6 +11,7 @@ import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.AppSettings
 import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.SpeakButtonMode
+import com.leistdev.weartranslator.model.UiLanguage
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -61,6 +62,7 @@ class TranslatorViewModelTest {
         assertTrue(state.voiceButtonEnabled)
         assertFalse(state.autoTranslateAfterVoice)
         assertEquals(SpeakButtonMode.BOTH, state.speakButtonMode)
+        assertEquals(UiLanguage.SYSTEM, state.uiLanguage)
         assertEquals(emptyList<String>(), state.recentLanguageCodes)
         assertEquals(emptyList<String>(), state.favoriteLanguageCodes)
         assertEquals(emptyList<HistoryEntry>(), state.history)
@@ -84,6 +86,7 @@ class TranslatorViewModelTest {
                     voiceButtonEnabled = false,
                     autoTranslateAfterVoice = true,
                     speakButtonMode = SpeakButtonMode.INPUT_ONLY,
+                    uiLanguage = UiLanguage.GERMAN,
                     recentLanguageCodes = listOf("de", "fr"),
                     favoriteLanguageCodes = listOf("fr"),
                 ),
@@ -97,6 +100,7 @@ class TranslatorViewModelTest {
         assertFalse(state.voiceButtonEnabled)
         assertTrue(state.autoTranslateAfterVoice)
         assertEquals(SpeakButtonMode.INPUT_ONLY, state.speakButtonMode)
+        assertEquals(UiLanguage.GERMAN, state.uiLanguage)
         assertEquals(listOf("de", "fr"), state.recentLanguageCodes)
         assertEquals(listOf("fr"), state.favoriteLanguageCodes)
         assertEquals(1, state.history.size)
@@ -645,6 +649,21 @@ class TranslatorViewModelTest {
         viewModel.onSpeakButtonModeChange(SpeakButtonMode.OFF)
         assertFalse(viewModel.uiState.value.showInputSpeakButton)
         assertFalse(viewModel.uiState.value.showResultSpeakButton)
+    }
+
+    @Test
+    fun uiLanguageChange_updatesStateAndPersists() {
+        val viewModel = createViewModel()
+
+        viewModel.onUiLanguageChange(UiLanguage.JAPANESE)
+
+        assertEquals(UiLanguage.JAPANESE, viewModel.uiState.value.uiLanguage)
+        assertEquals(UiLanguage.JAPANESE, repository.lastSavedUiLanguage)
+
+        viewModel.onUiLanguageChange(UiLanguage.SYSTEM)
+
+        assertEquals(UiLanguage.SYSTEM, viewModel.uiState.value.uiLanguage)
+        assertEquals(UiLanguage.SYSTEM, repository.lastSavedUiLanguage)
     }
 
     @Test

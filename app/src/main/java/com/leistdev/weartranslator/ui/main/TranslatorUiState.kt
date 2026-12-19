@@ -5,6 +5,7 @@ import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.Language
 import com.leistdev.weartranslator.model.SpeakButtonMode
+import com.leistdev.weartranslator.model.UiLanguage
 
 sealed interface TranslationState {
     data object Idle : TranslationState
@@ -43,6 +44,7 @@ data class TranslatorUiState(
     val voiceButtonEnabled: Boolean = true,
     val autoTranslateAfterVoice: Boolean = false,
     val speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
+    val uiLanguage: UiLanguage = UiLanguage.DEFAULT,
     val recentLanguageCodes: List<String> = emptyList(),
     val favoriteLanguageCodes: List<String> = emptyList(),
     val history: List<HistoryEntry> = emptyList(),

@@ -17,6 +17,7 @@ import com.leistdev.weartranslator.model.AppSettings
 import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.Language
 import com.leistdev.weartranslator.model.SpeakButtonMode
+import com.leistdev.weartranslator.model.UiLanguage
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -52,6 +53,7 @@ class TranslatorViewModel(
                         voiceButtonEnabled = clean.voiceButtonEnabled,
                         autoTranslateAfterVoice = clean.autoTranslateAfterVoice,
                         speakButtonMode = clean.speakButtonMode,
+                        uiLanguage = clean.uiLanguage,
                         recentLanguageCodes = clean.recentLanguageCodes,
                         favoriteLanguageCodes = clean.favoriteLanguageCodes,
                     )
@@ -474,6 +476,11 @@ class TranslatorViewModel(
     fun onAutoTranslateAfterVoiceChange(enabled: Boolean) {
         _uiState.update { state -> state.copy(autoTranslateAfterVoice = enabled) }
         viewModelScope.launch { settingsRepository.setAutoTranslateAfterVoice(enabled) }
+    }
+
+    fun onUiLanguageChange(language: UiLanguage) {
+        _uiState.update { state -> state.copy(uiLanguage = language) }
+        viewModelScope.launch { settingsRepository.setUiLanguage(language) }
     }
 
     private fun speak(text: String, languageCode: String, target: SpeakTarget) {
