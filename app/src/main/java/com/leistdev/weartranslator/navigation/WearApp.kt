@@ -21,7 +21,10 @@ import com.leistdev.weartranslator.ui.about.LicenseScreen
 import com.leistdev.weartranslator.ui.history.FavoritesScreen
 import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
+import com.leistdev.weartranslator.ui.main.FullscreenResultScreen
 import com.leistdev.weartranslator.ui.main.MainScreen
+import com.leistdev.weartranslator.ui.main.SpeakTarget
+import com.leistdev.weartranslator.ui.main.TranslationState
 import com.leistdev.weartranslator.ui.main.TranslatorViewModel
 import com.leistdev.weartranslator.ui.models.ModelsScreen
 import com.leistdev.weartranslator.ui.settings.SettingsScreen
@@ -68,6 +71,7 @@ fun WearApp(viewModel: TranslatorViewModel) {
                             onSpeakInput = viewModel::onSpeakInput,
                             onSpeakResult = viewModel::onSpeakResult,
                             onToggleResultFavorite = viewModel::onToggleResultFavorite,
+                            onExpandResult = { backStack.add(FullscreenResultRoute) },
                             onHistoryClick = { backStack.add(HistoryRoute) },
                             onSettingsClick = { backStack.add(SettingsRoute) },
                             modifier = Modifier.fillMaxSize(),
@@ -110,6 +114,19 @@ fun WearApp(viewModel: TranslatorViewModel) {
                                 returnToMain()
                             },
                             onToggleFavorite = viewModel::onToggleHistoryFavorite,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                    entry<FullscreenResultRoute> {
+                        val translatedText =
+                            (state.translationState as? TranslationState.Success)
+                                ?.translatedText
+                                .orEmpty()
+                        FullscreenResultScreen(
+                            translatedText = translatedText,
+                            isSpeaking = state.speakingTarget == SpeakTarget.OUTPUT,
+                            showSpeakButton = state.showResultSpeakButton,
+                            onSpeakClick = viewModel::onSpeakResult,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }

@@ -21,6 +21,7 @@ import com.leistdev.weartranslator.ui.history.FavoritesScreen
 import com.leistdev.weartranslator.ui.history.HistoryScreen
 import com.leistdev.weartranslator.ui.languages.LanguagePickerScreen
 import com.leistdev.weartranslator.ui.main.DownloadedModelsState
+import com.leistdev.weartranslator.ui.main.FullscreenResultScreen
 import com.leistdev.weartranslator.ui.main.MainScreenContent
 import com.leistdev.weartranslator.ui.main.TranslationState
 import com.leistdev.weartranslator.ui.main.TranslatorUiState
@@ -47,6 +48,7 @@ fun MainScreenIdlePreview() {
             onSpeakInput = {},
             onSpeakResult = {},
             onToggleResultFavorite = {},
+            onExpandResult = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -74,6 +76,7 @@ fun MainScreenResultPreview() {
             onSpeakInput = {},
             onSpeakResult = {},
             onToggleResultFavorite = {},
+            onExpandResult = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -101,6 +104,7 @@ fun MainScreenErrorPreview() {
             onSpeakInput = {},
             onSpeakResult = {},
             onToggleResultFavorite = {},
+            onExpandResult = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -129,6 +133,7 @@ fun MainScreenSpeechErrorPreview() {
             onSpeakInput = {},
             onSpeakResult = {},
             onToggleResultFavorite = {},
+            onExpandResult = {},
             onHistoryClick = {},
             onSettingsClick = {},
             modifier = Modifier.fillMaxSize(),
@@ -194,6 +199,21 @@ fun SettingsUiLanguageDialogPreview() {
             selectedLanguage = UiLanguage.SYSTEM,
             onLanguageSelected = {},
             onDismiss = {},
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun FullscreenTranslationPreview() {
+    PreviewScaffold {
+        FullscreenResultScreen(
+            translatedText = "Hi, how are you?",
+            isSpeaking = false,
+            showSpeakButton = true,
+            onSpeakClick = {},
+            modifier = Modifier.fillMaxSize(),
         )
     }
 }

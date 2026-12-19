@@ -15,6 +15,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object FavoritesRoute : NavKey
 
+@Serializable data object FullscreenResultRoute : NavKey
+
 @Serializable data object AboutRoute : NavKey
 
 @Serializable data object LicenseRoute : NavKey

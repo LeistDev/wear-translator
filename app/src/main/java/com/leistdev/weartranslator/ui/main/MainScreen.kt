@@ -77,6 +77,7 @@ fun MainScreen(
     onSpeakInput: () -> Unit,
     onSpeakResult: () -> Unit,
     onToggleResultFavorite: () -> Unit,
+    onExpandResult: () -> Unit,
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -125,6 +126,7 @@ fun MainScreen(
         onSpeakInput = onSpeakInput,
         onSpeakResult = onSpeakResult,
         onToggleResultFavorite = onToggleResultFavorite,
+        onExpandResult = onExpandResult,
         onHistoryClick = onHistoryClick,
         onSettingsClick = onSettingsClick,
         modifier = modifier,
@@ -143,6 +145,7 @@ fun MainScreenContent(
     onSpeakInput: () -> Unit,
     onSpeakResult: () -> Unit,
     onToggleResultFavorite: () -> Unit,
+    onExpandResult: () -> Unit,
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -250,6 +253,7 @@ fun MainScreenContent(
                         onSpeak = onSpeakResult,
                         isFavorite = state.isResultFavorite,
                         onToggleFavorite = onToggleResultFavorite,
+                        onExpand = onExpandResult,
                         modifier =
                             Modifier.fillMaxWidth()
                                 .transformedHeight(this, transformationSpec)
@@ -507,6 +511,7 @@ private fun ResultCard(
     onSpeak: () -> Unit,
     isFavorite: Boolean,
     onToggleFavorite: () -> Unit,
+    onExpand: () -> Unit,
     modifier: Modifier = Modifier,
     transformation: SurfaceTransformation? = null,
 ) {
@@ -584,6 +589,13 @@ private fun ResultCard(
                                     } else {
                                         MaterialTheme.colorScheme.onSurfaceVariant
                                     },
+                            )
+                        }
+                        IconButton(onClick = onExpand) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_fullscreen),
+                                contentDescription = stringResource(R.string.expand_translation),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }

@@ -18,6 +18,9 @@ val OpenMono: FontFamily =
 
 private val BaseTypography = Typography(defaultFontFamily = FontFamily.SansSerif)
 
+/** Large readable sans-serif style for translations shown full screen. */
+val TranslationLargeTextStyle = BaseTypography.displaySmall.copy(fontFamily = FontFamily.SansSerif)
+
 /**
  * OpenCode-inspired typography: OpenMono headings and labels (regular weight, no ligatures),
  * readable system sans-serif for body text and translations.
