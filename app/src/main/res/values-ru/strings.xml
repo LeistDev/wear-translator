@@ -98,4 +98,12 @@
     <string name="download_model">Скачать модель</string>
     <string name="models_available_title">Доступны для скачивания</string>
     <string name="error_model_download_failed">Не удалось скачать модель. Проверьте подключение и попробуйте ещё раз.</string>
+
+    <string name="haptics_setting">Вибрация</string>
+    <string name="haptics_setting_description">Отклик на основные действия</string>
+    <string name="haptics_strength_setting">Сила вибрации</string>
+    <string name="haptics_strength_dialog_text">Выберите силу вибрации</string>
+    <string name="haptics_strength_light">Слабая</string>
+    <string name="haptics_strength_medium">Средняя</string>
+    <string name="haptics_strength_strong">Сильная</string>
 </resources>

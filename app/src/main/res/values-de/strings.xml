@@ -98,4 +98,12 @@
     <string name="download_model">Modell herunterladen</string>
     <string name="models_available_title">Zum Herunterladen verfügbar</string>
     <string name="error_model_download_failed">Das Modell konnte nicht heruntergeladen werden. Prüfe die Verbindung und versuche es erneut.</string>
+
+    <string name="haptics_setting">Haptisches Feedback</string>
+    <string name="haptics_setting_description">Bei Hauptaktionen vibrieren</string>
+    <string name="haptics_strength_setting">Vibrationsstärke</string>
+    <string name="haptics_strength_dialog_text">Wähle die Vibrationsstärke</string>
+    <string name="haptics_strength_light">Leicht</string>
+    <string name="haptics_strength_medium">Mittel</string>
+    <string name="haptics_strength_strong">Stark</string>
 </resources>

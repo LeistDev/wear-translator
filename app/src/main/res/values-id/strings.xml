@@ -98,4 +98,12 @@
     <string name="download_model">Unduh model</string>
     <string name="models_available_title">Tersedia untuk diunduh</string>
     <string name="error_model_download_failed">Tidak dapat mengunduh model. Periksa koneksi lalu coba lagi.</string>
+
+    <string name="haptics_setting">Umpan balik haptik</string>
+    <string name="haptics_setting_description">Bergetar saat aksi utama</string>
+    <string name="haptics_strength_setting">Kekuatan getaran</string>
+    <string name="haptics_strength_dialog_text">Pilih kekuatan getaran</string>
+    <string name="haptics_strength_light">Ringan</string>
+    <string name="haptics_strength_medium">Sedang</string>
+    <string name="haptics_strength_strong">Kuat</string>
 </resources>

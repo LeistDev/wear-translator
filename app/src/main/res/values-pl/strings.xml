@@ -98,4 +98,12 @@
     <string name="download_model">Pobierz model</string>
     <string name="models_available_title">Dostępne do pobrania</string>
     <string name="error_model_download_failed">Nie udało się pobrać modelu. Sprawdź połączenie i spróbuj ponownie.</string>
+
+    <string name="haptics_setting">Wibracje</string>
+    <string name="haptics_setting_description">Wibracje przy głównych działaniach</string>
+    <string name="haptics_strength_setting">Siła wibracji</string>
+    <string name="haptics_strength_dialog_text">Wybierz siłę wibracji</string>
+    <string name="haptics_strength_light">Słaba</string>
+    <string name="haptics_strength_medium">Średnia</string>
+    <string name="haptics_strength_strong">Silna</string>
 </resources>

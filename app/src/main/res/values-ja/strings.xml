@@ -98,4 +98,12 @@
     <string name="download_model">モデルをダウンロード</string>
     <string name="models_available_title">ダウンロード可能</string>
     <string name="error_model_download_failed">モデルをダウンロードできませんでした。接続を確認して再試行してください。</string>
+
+    <string name="haptics_setting">触覚フィードバック</string>
+    <string name="haptics_setting_description">主な操作で振動</string>
+    <string name="haptics_strength_setting">振動の強さ</string>
+    <string name="haptics_strength_dialog_text">振動の強さを選択</string>
+    <string name="haptics_strength_light">弱</string>
+    <string name="haptics_strength_medium">中</string>
+    <string name="haptics_strength_strong">強</string>
 </resources>

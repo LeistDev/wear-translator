@@ -98,4 +98,12 @@
     <string name="download_model">모델 다운로드</string>
     <string name="models_available_title">다운로드 가능</string>
     <string name="error_model_download_failed">모델을 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+
+    <string name="haptics_setting">햅틱 피드백</string>
+    <string name="haptics_setting_description">주요 작업 시 진동</string>
+    <string name="haptics_strength_setting">진동 세기</string>
+    <string name="haptics_strength_dialog_text">진동 세기 선택</string>
+    <string name="haptics_strength_light">약</string>
+    <string name="haptics_strength_medium">중</string>
+    <string name="haptics_strength_strong">강</string>
 </resources>

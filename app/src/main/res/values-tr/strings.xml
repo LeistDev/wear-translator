@@ -98,4 +98,12 @@
     <string name="download_model">Modeli indir</string>
     <string name="models_available_title">İndirilebilir</string>
     <string name="error_model_download_failed">Model indirilemedi. Bağlantıyı kontrol edip tekrar deneyin.</string>
+
+    <string name="haptics_setting">Titreşim geri bildirimi</string>
+    <string name="haptics_setting_description">Ana işlemlerde titreşim</string>
+    <string name="haptics_strength_setting">Titreşim gücü</string>
+    <string name="haptics_strength_dialog_text">Titreşim gücünü seçin</string>
+    <string name="haptics_strength_light">Hafif</string>
+    <string name="haptics_strength_medium">Orta</string>
+    <string name="haptics_strength_strong">Güçlü</string>
 </resources>

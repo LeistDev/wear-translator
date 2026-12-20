@@ -98,4 +98,12 @@
     <string name="download_model">下载模型</string>
     <string name="models_available_title">可下载</string>
     <string name="error_model_download_failed">无法下载模型。请检查连接后重试。</string>
+
+    <string name="haptics_setting">触觉反馈</string>
+    <string name="haptics_setting_description">主要操作时振动</string>
+    <string name="haptics_strength_setting">振动强度</string>
+    <string name="haptics_strength_dialog_text">选择振动强度</string>
+    <string name="haptics_strength_light">轻</string>
+    <string name="haptics_strength_medium">中</string>
+    <string name="haptics_strength_strong">强</string>
 </resources>
