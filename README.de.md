@@ -2,9 +2,9 @@
 
 [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | **Deutsch** | [Français](README.fr.md) | [Italiano](README.it.md) | [Português](README.pt.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Türkçe](README.tr.md) | [Українська](README.uk.md) | [Polski](README.pl.md) | [Bahasa Indonesia](README.id.md)
 
-Wear Translator ist ein kostenloser Open-Source-Übersetzer für Smartwatches mit Wear OS (Wear OS 3 oder neuer). Die App läuft komplett auf der Uhr: keine Telefon-App, kein Konto, keine Werbung und keine Analysen. Wähle ein Sprachpaar, tippe Text über die Tastatur der Uhr ein oder diktiere ihn per Sprache, tippe auf **Übersetzen** und höre dir die Eingabe oder die Übersetzung mit der Sprachausgabe der Uhr an.
+Wear Translator ist ein kostenloser Open-Source-Übersetzer für Smartwatches mit Wear OS (Wear OS 3 oder neuer). Die App läuft für sich auf der Uhr: keine Telefon-App, kein Konto, keine Werbung und keine Analysen. Wähle ein Sprachpaar, tippe Text über die Tastatur der Uhr ein oder diktiere ihn per Sprache, tippe auf **Übersetzen** und höre dir die Eingabe oder die Übersetzung mit der Sprachausgabe der Uhr an.
 
-Die Übersetzung erledigt Google ML Kit direkt auf der Uhr. Sobald die Sprachmodelle heruntergeladen sind, funktioniert die App auch offline.
+Die Übersetzung übernimmt Google ML Kit direkt auf der Uhr. Sobald die Sprachmodelle heruntergeladen sind, funktioniert die App auch offline.
 
 ## Screenshots
 
@@ -14,18 +14,17 @@ Die Übersetzung erledigt Google ML Kit direkt auf der Uhr. Sobald die Sprachmod
 
 ## Funktionen
 
-- Übersetzung auf dem Gerät mit Google ML Kit Translate: 59 Sprachen, ohne Cloud-Dienst.
-- Beliebiges Sprachpaar. Oben in der Sprachliste stehen die Bereiche Favoriten und Zuletzt verwendet, die Taste ⇄ tauscht die Sprachen und als Ausgangssprache lässt sich Sprache erkennen wählen (ML Kit Language Identification auf dem Gerät).
-- Texteingabe über die Tastatur der Uhr mit einer Löschtaste, dazu Spracheingabe über die Spracherkennung des Systems. Die optionale Einstellung Automatisch übersetzen schickt erkannte Sprache direkt in die Übersetzung.
-- Sprachausgabe (TTS) liest den eingegebenen Text in der Ausgangssprache und die Übersetzung in der Zielsprache vor. Tippe auf die Lautsprecher-Taste zum Abspielen und noch einmal zum Stoppen. Ein Wechsel zur anderen Lautsprecher-Taste ersetzt die Wiedergabe; eine Änderung von Text oder Sprachpaar oder das Verlassen der App stoppt sie.
-- Der Dialogmodus ist ein eigener Bildschirm mit einer großen Taste pro Sprache: Sprache antippen, sprechen, und die Übersetzung erscheint und wird automatisch vorgelesen. Die Dialog-Taste auf dem Hauptbildschirm lässt sich in den Einstellungen ausblenden.
-- Der Verlauf speichert die letzten 30 erfolgreichen Übersetzungen auf der Uhr. Tippe einen Eintrag an, um Sprachpaar, Text und Ergebnis wiederherzustellen. Mit dem Stern landen Übersetzungen in Lieblingsübersetzungen, und der ganze Verlauf lässt sich mit einer Taste löschen.
-- Die Vollbildansicht zeigt die Übersetzung groß und zentriert, damit du sie jemandem zeigen kannst.
-- Übersetzungsmodelle werden beim ersten Gebrauch automatisch geladen (~30 MB pro Sprache, über jedes Netz) oder vorab in den Einstellungen. Dort kannst du einzelne Modelle oder alle auf einmal löschen, jeweils mit Bestätigung. Englisch ist in ML Kit integriert. Das Vorlesen nutzt die System-Sprachausgabe der Uhr und speichert keine Modelle in der App.
-- Wear-OS-Kachel mit zwei Verknüpfungen: Übersetzen (Hauptbildschirm) und Dialog.
-- Haptisches Feedback bei Hauptaktionen (Übersetzen, Tauschen, Auswählen, Favoriten, Vorlesen, Fehler), mit Schalter und drei Stärken in den Einstellungen.
-- 14 Sprachen für die Oberfläche: Englisch, Russisch, Spanisch, Deutsch, Französisch, Italienisch, Portugiesisch, vereinfachtes Chinesisch, Japanisch, Koreanisch, Türkisch, Ukrainisch, Polnisch und Indonesisch. Standardmäßig folgt die App der Sprache der Uhr; in den Einstellungen kannst du jede Sprache wählen, und die Änderung gilt sofort.
-- Einstellungen, Sprachpaare, zuletzt verwendete und Lieblingssprachen sowie der Verlauf werden lokal auf der Uhr gespeichert.
+Google ML Kit Translate übersetzt 59 Sprachen auf dem Gerät und braucht keinen Cloud-Dienst. Jedes Sprachpaar ist möglich. Oben in der Sprachliste stehen die Bereiche Favoriten und Zuletzt verwendet, die Taste ⇄ tauscht die Sprachen, und als Ausgangssprache lässt sich Sprache erkennen wählen. Dafür nutzt die App ML Kit Language Identification auf dem Gerät.
+
+Text gibst du über die Tastatur der Uhr ein (mit einer Löschtaste) oder diktierst ihn über die Spracherkennung des Systems. Ist Automatisch übersetzen aktiv, geht erkannte Sprache direkt in die Übersetzung. Die Sprachausgabe (TTS) liest den eingegebenen Text in der Ausgangssprache und die Übersetzung in der Zielsprache vor. Tippe auf die Lautsprecher-Taste zum Abspielen und noch einmal zum Stoppen. Ein Wechsel zur anderen Lautsprecher-Taste ersetzt die Wiedergabe; eine Änderung von Text oder Sprachpaar oder das Verlassen der App stoppt sie.
+
+Der Dialogmodus ist ein eigener Bildschirm mit einer großen Taste pro Sprache. Tippe eine Sprache an, sprich, und die Übersetzung erscheint und wird automatisch vorgelesen. Die Dialog-Taste auf dem Hauptbildschirm lässt sich in den Einstellungen ausblenden.
+
+Der Verlauf speichert die letzten 30 erfolgreichen Übersetzungen auf der Uhr. Tippe einen Eintrag an, um Sprachpaar, Text und Ergebnis wiederherzustellen. Der Stern speichert einen Eintrag unter Lieblingsübersetzungen, die einen eigenen Bildschirm haben, und eine Taste löscht den ganzen Verlauf. Jede Übersetzung lässt sich außerdem im Vollbild groß und zentriert anzeigen, praktisch, wenn du sie jemandem zeigen willst.
+
+Übersetzungsmodelle werden beim ersten Gebrauch automatisch geladen (~30 MB pro Sprache, über jedes Netz) oder vorab in den Einstellungen. Auf demselben Bildschirm kannst du ein Modell oder alle geladenen Modelle löschen, jeweils mit Bestätigung. Englisch ist in ML Kit integriert. Das Vorlesen nutzt die System-Sprachausgabe der Uhr und speichert keine Modelle in der App.
+
+Eine Wear-OS-Kachel bietet zwei Verknüpfungen: Übersetzen öffnet den Hauptbildschirm, Dialog führt direkt in den Dialogmodus. Hauptaktionen (Übersetzen, Tauschen, Auswählen, Favoriten, Vorlesen und Fehler) geben eine kurze Vibration, die sich in den Einstellungen abschalten oder auf eine von drei Stärken einstellen lässt. Die Oberfläche gibt es in 14 Sprachen: Englisch, Russisch, Spanisch, Deutsch, Französisch, Italienisch, Portugiesisch, vereinfachtes Chinesisch, Japanisch, Koreanisch, Türkisch, Ukrainisch, Polnisch und Indonesisch. Standardmäßig folgt sie der Sprache der Uhr, eine manuelle Auswahl gilt sofort. Einstellungen, gewählte Sprachen, zuletzt verwendete und Lieblingssprachen sowie der Verlauf werden lokal auf der Uhr gespeichert.
 
 ## Schnellstart
 
@@ -58,21 +57,9 @@ Modelle lassen sich bei der ersten Übersetzung laden oder vorab unter Einstellu
 
 ## Datenschutz
 
-- Die Übersetzung läuft auf der Uhr. Dein Text wird an keinen Server geschickt.
-- Keine Konten, keine Werbung, keine Analysen, keine Absturzberichte.
-- Das Internet wird nur zum Herunterladen der ML-Kit-Sprachmodelle verwendet.
-- Das Vorlesen übernimmt die System-Sprachausgabe der Uhr; die App schickt den Text dafür nirgendwohin.
-- Spracheingabe und Vorlesen hängen von den Sprachdiensten des Systems auf der Uhr ab; ob sie online oder offline arbeiten, liegt an der Uhr und ihren System-Apps.
+Die Übersetzung läuft auf der Uhr, dein Text wird an keinen Server geschickt. Konten, Werbung, Analysen und Absturzberichte gibt es nicht. Das Internet wird nur zum Herunterladen der ML-Kit-Sprachmodelle verwendet.
 
-## FAQ
-
-**Funktioniert die App ohne Telefon?** Ja. Wear Translator ist eine eigenständige Uhr-App und braucht keine Begleit-App.
-
-**Funktioniert sie offline?** Ja, sobald die nötigen Sprachmodelle geladen sind. Spracheingabe und Vorlesen sind Systemdienste und brauchen je nach Uhr vielleicht eine Verbindung.
-
-**Warum sind Spracheingabe oder Vorlesen nicht verfügbar?** Beide nutzen die Systemdienste der Uhr. Hat die Uhr keine Spracherkennung oder keine Sprachausgabe für diese Sprache, zeigt die App eine klare Fehlermeldung. Die Mikrofon-Taste lässt sich in den Einstellungen ausblenden.
-
-**Werden meine Übersetzungen irgendwohin geschickt?** Nein. Die Übersetzung läuft über ML Kit auf der Uhr, Verlauf und Favoriten bleiben im lokalen Speicher.
+Das Vorlesen übernimmt die System-Sprachausgabe der Uhr; die App schickt den Text dafür nirgendwohin. Spracheingabe und Vorlesen hängen von den Sprachdiensten des Systems auf der Uhr ab, brauchen also möglicherweise eine Verbindung, und ob sie online oder offline arbeiten, liegt an der Uhr und ihren System-Apps. Hat die Uhr für eine Sprache keine Spracherkennung oder keine Sprachausgabe, zeigt die App eine klare Fehlermeldung. Die Mikrofon-Taste lässt sich in den Einstellungen ausblenden.
 
 ## Installation
 
@@ -118,21 +105,11 @@ Linux/macOS:
 
 Die Debug-APK landet in `app/build/outputs/apk/debug/app-debug.apk`. Sie ist nur für die Entwicklung gedacht: Compose im Debug-Build ist auf der Uhr spürbar langsamer, für den Alltag und Leistungstests also einen Release-Build verwenden (`./gradlew assembleRelease`, signiert mit deinem Release-Schlüssel oder einem temporären lokalen Keystore).
 
-Weitere Entwicklerdokumente:
-- [AGENTS.md](AGENTS.md): Projektspezifikation, Architektur, Regeln und Test-Checkliste (auf Russisch).
-- [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md): Wear-OS-Uhr per WLAN verbinden (auf Russisch).
-- [docs/RELEASING.md](docs/RELEASING.md): Signatur-Secrets und eine Version veröffentlichen (auf Russisch).
+Weitere Entwicklerdokumente: [AGENTS.md](AGENTS.md) enthält Projektspezifikation, Architektur, Regeln und Test-Checkliste (auf Russisch); [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md) erklärt, wie du eine Wear-OS-Uhr per WLAN verbindest (auf Russisch); und [docs/RELEASING.md](docs/RELEASING.md) behandelt Signatur-Secrets und das Veröffentlichen einer Version (auf Russisch).
 
 ## Technik
 
-- Kotlin + Jetpack Compose for Wear OS Material 3
-- Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`)
-- Wear-OS-Kacheln + ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`)
-- Google ML Kit Translate (Modelle auf dem Gerät) und ML Kit Language Identification (auf dem Gerät)
-- DataStore Preferences für gewählte Sprachen, Einstellungen, zuletzt verwendete und Lieblingssprachen sowie den Verlauf mit Favoriten
-- System-`RecognizerIntent` für Sprache zu Text
-- Android-`TextToSpeech` für die Sprachausgabe (ohne Cloud-Dienst, ohne zusätzliche Berechtigungen)
-- Android-`VibratorManager`/`Vibrator` für haptisches Feedback (mit Amplitudensteuerung, wenn vorhanden)
+Die App ist in Kotlin mit Jetpack Compose for Wear OS Material 3 geschrieben. Die Navigation nutzt Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`), die Kachel Wear OS Tiles mit ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`). Übersetzung und Spracherkennung laufen auf dem Gerät über Google ML Kit Translate und ML Kit Language Identification. Gewählte Sprachen, Einstellungen, zuletzt verwendete und Lieblingssprachen sowie der Verlauf mit Favoriten liegen in DataStore Preferences. Sprache zu Text läuft über den System-`RecognizerIntent`, die Sprachausgabe über Android-`TextToSpeech` (ohne Cloud-Dienst und ohne zusätzliche Berechtigungen) und die Vibration über `VibratorManager`/`Vibrator` mit Amplitudensteuerung, wo vorhanden.
 
 ## Gestaltung
 
