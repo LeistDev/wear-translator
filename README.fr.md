@@ -2,9 +2,9 @@
 
 [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | [Deutsch](README.de.md) | **Français** | [Italiano](README.it.md) | [Português](README.pt.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Türkçe](README.tr.md) | [Українська](README.uk.md) | [Polski](README.pl.md) | [Bahasa Indonesia](README.id.md)
 
-Wear Translator est un traducteur gratuit et open source pour montres connectées Wear OS (Wear OS 3 ou plus récent). Il fonctionne entièrement sur la montre : pas d'application téléphone, pas de compte, pas de publicité ni d'analyse. Choisissez une paire de langues, saisissez du texte avec le clavier de la montre ou dictez-le à la voix, touchez **Traduire** et écoutez la saisie ou la traduction grâce à la synthèse vocale de la montre.
+Wear Translator est un traducteur gratuit et open source pour montres connectées Wear OS (Wear OS 3 ou plus récent). Il fonctionne seul sur la montre : pas d'application téléphone, pas de compte, pas de publicité ni d'analyse. Choisissez une paire de langues, saisissez du texte avec le clavier de la montre ou dictez-le à la voix, touchez **Traduire** et écoutez la saisie ou la traduction grâce à la synthèse vocale de la montre.
 
-La traduction est assurée par Google ML Kit directement sur la montre. Une fois les modèles de langue téléchargés, l'application fonctionne hors ligne.
+La traduction utilise Google ML Kit directement sur la montre. Une fois les modèles de langue téléchargés, l'application fonctionne hors ligne.
 
 ## Captures d'écran
 
@@ -14,18 +14,17 @@ La traduction est assurée par Google ML Kit directement sur la montre. Une fois
 
 ## Fonctionnalités
 
-- Traduction sur l'appareil avec Google ML Kit Translate : 59 langues, sans service cloud.
-- N'importe quelle paire de langues. Les sections Favoris et Récents sont en haut de la liste, le bouton ⇄ inverse les langues et la langue source peut être réglée sur Détecter la langue (ML Kit Language Identification sur l'appareil).
-- Saisie de texte avec le clavier de la montre et un bouton d'effacement rapide, plus la saisie vocale via la reconnaissance vocale du système. L'option Traduire automatiquement (désactivée par défaut) envoie la parole reconnue directement à la traduction.
-- La lecture à voix haute (TTS) lit le texte saisi dans la langue source et la traduction dans la langue cible. Touchez le bouton haut-parleur pour écouter, touchez-le à nouveau pour arrêter. Passer à l'autre bouton haut-parleur remplace la lecture ; modifier le texte ou la paire de langues, ou quitter l'application, l'arrête.
-- Le mode Dialogue est un écran à part avec un grand bouton par langue : touchez une langue, parlez, et la traduction s'affiche et est lue automatiquement. Le bouton Dialogue de l'écran principal peut être masqué dans Paramètres.
-- L'historique conserve les 30 dernières traductions réussies sur la montre. Touchez une entrée pour retrouver la paire de langues, le texte et le résultat. L'étoile enregistre une entrée dans Traductions favorites, et tout l'historique se vide d'un bouton.
-- La vue plein écran affiche la traduction en grand et au centre pour la montrer à quelqu'un.
-- Les modèles de traduction se téléchargent automatiquement à la première utilisation (~30 Mo par langue, sur n'importe quel réseau) ou à l'avance dans Paramètres. Vous pouvez y supprimer un modèle ou tous les modèles d'un coup, avec confirmation. L'anglais est intégré à ML Kit. La lecture utilise la synthèse vocale du système et ne stocke aucun modèle dans l'application.
-- Tuile Wear OS avec deux raccourcis : Traduire (écran principal) et Dialogue.
-- Retour haptique sur les actions principales (traduire, inverser, sélectionner, favoris, lecture, erreurs), avec un interrupteur et trois intensités dans Paramètres.
-- 14 langues d'interface : anglais, russe, espagnol, allemand, français, italien, portugais, chinois simplifié, japonais, coréen, turc, ukrainien, polonais et indonésien. Par défaut, l'application suit la langue de la montre ; vous pouvez aussi en choisir une dans Paramètres, et le changement s'applique immédiatement.
-- Les paramètres, les paires de langues, les langues récentes et favorites et l'historique sont stockés sur la montre.
+Google ML Kit Translate traduit 59 langues sur l'appareil, sans service cloud. Toutes les paires de langues sont possibles. Les sections Favoris et Récents sont en haut de la liste, le bouton ⇄ inverse les langues et la langue source peut être réglée sur Détecter la langue, qui utilise ML Kit Language Identification sur l'appareil.
+
+Vous pouvez saisir du texte avec le clavier de la montre (un bouton permet de l'effacer) ou le dicter via la reconnaissance vocale du système. Si Traduire automatiquement est activé, la parole reconnue part directement en traduction. La lecture à voix haute (TTS) lit le texte saisi dans la langue source et la traduction dans la langue cible. Touchez le bouton haut-parleur pour écouter, touchez-le à nouveau pour arrêter. Passer à l'autre bouton haut-parleur remplace la lecture ; modifier le texte ou la paire de langues, ou quitter l'application, l'arrête.
+
+Le mode Dialogue est un écran à part avec un grand bouton par langue. Touchez une langue, parlez, et la traduction s'affiche et est lue automatiquement. Le bouton Dialogue de l'écran principal peut être masqué dans Paramètres.
+
+L'historique conserve les 30 dernières traductions réussies sur la montre. Touchez une entrée pour retrouver sa paire de langues, son texte et son résultat. L'étoile enregistre l'entrée dans Traductions favorites, qui a son propre écran, et un bouton vide tout l'historique. Chaque traduction peut aussi s'ouvrir en plein écran, en grand et au centre, pratique pour la montrer à quelqu'un.
+
+Les modèles de traduction se téléchargent automatiquement à la première utilisation (~30 Mo par langue, sur n'importe quel réseau) ou à l'avance dans Paramètres. Le même écran permet de supprimer un modèle ou tous les modèles téléchargés, avec confirmation. L'anglais est intégré à ML Kit. La lecture utilise la synthèse vocale du système de la montre et ne stocke aucun modèle dans l'application.
+
+Une tuile Wear OS propose deux raccourcis : Traduire ouvre l'écran principal et Dialogue mène directement au mode Dialogue. Les actions principales (traduire, inverser, sélectionner, favoris, lecture et erreurs) donnent une courte vibration, qu'on peut couper ou régler sur l'une des trois intensités dans Paramètres. L'interface existe en 14 langues : anglais, russe, espagnol, allemand, français, italien, portugais, chinois simplifié, japonais, coréen, turc, ukrainien, polonais et indonésien. Par défaut, elle suit la langue de la montre et un choix manuel s'applique immédiatement. Les paramètres, les langues choisies, les langues récentes et favorites et l'historique sont stockés sur la montre.
 
 ## Démarrage rapide
 
@@ -58,21 +57,9 @@ Les modèles peuvent être téléchargés à la première traduction ou à l'ava
 
 ## Confidentialité
 
-- La traduction se fait sur la montre. Votre texte n'est envoyé à aucun serveur.
-- Aucun compte, aucune publicité, aucune analyse, aucun rapport de plantage.
-- Internet sert uniquement à télécharger les modèles de langue ML Kit.
-- La lecture est assurée par la synthèse vocale du système de la montre ; l'application n'envoie le texte nulle part pour cela.
-- La saisie vocale et la lecture reposent sur les services vocaux du système de la montre ; leur fonctionnement en ligne ou hors ligne dépend de la montre et de ses applications système.
+La traduction se fait sur la montre et votre texte n'est envoyé à aucun serveur. Il n'y a ni compte, ni publicité, ni analyse, ni rapport de plantage. Internet sert uniquement à télécharger les modèles de langue ML Kit.
 
-## FAQ
-
-**L'application fonctionne-t-elle sans téléphone ?** Oui. Wear Translator est une application autonome pour la montre et n'a pas besoin d'application compagnon.
-
-**Fonctionne-t-elle hors ligne ?** Oui, une fois les modèles nécessaires téléchargés. La saisie vocale et la lecture sont des services système et peuvent demander une connexion selon la montre.
-
-**Pourquoi la saisie vocale ou la lecture ne sont-elles pas disponibles ?** Les deux utilisent les services système de la montre. Si la montre n'a pas de reconnaissance vocale ou de synthèse vocale pour cette langue, l'application affiche une erreur claire. Le bouton micro peut être masqué dans Paramètres.
-
-**Mes traductions sont-elles envoyées quelque part ?** Non. La traduction se fait sur la montre via ML Kit, et l'historique et les favoris restent dans le stockage local.
+La lecture est assurée par la synthèse vocale du système de la montre ; l'application n'envoie le texte nulle part pour cela. La saisie vocale et la lecture reposent sur les services vocaux du système de la montre : ils peuvent donc avoir besoin d'une connexion, et leur fonctionnement en ligne ou hors ligne dépend de la montre et de ses applications système. Si la montre n'a pas de reconnaissance vocale ou de synthèse vocale pour une langue, l'application affiche une erreur claire. Le bouton micro peut être masqué dans Paramètres.
 
 ## Installation
 
@@ -118,21 +105,11 @@ Linux/macOS :
 
 L'APK debug est généré dans `app/build/outputs/apk/debug/app-debug.apk`. Il est réservé au développement : Compose en debug est nettement plus lent sur une montre ; pour un usage réel et les mesures de performances, utilisez une version release (`./gradlew assembleRelease`, signée avec votre clé de release ou un keystore local temporaire).
 
-Autres documents pour développeurs :
-- [AGENTS.md](AGENTS.md) : spécification du projet, architecture, règles et liste de vérification (en russe).
-- [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md) : connecter une montre Wear OS en Wi-Fi (en russe).
-- [docs/RELEASING.md](docs/RELEASING.md) : secrets de signature et publication d'une version (en russe).
+Autres documents pour développeurs : [AGENTS.md](AGENTS.md) couvre la spécification du projet, l'architecture, les règles et la liste de vérification (en russe) ; [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md) explique comment connecter une montre Wear OS en Wi-Fi (en russe) ; et [docs/RELEASING.md](docs/RELEASING.md) détaille les secrets de signature et la publication d'une version (en russe).
 
 ## Technologies
 
-- Kotlin + Jetpack Compose for Wear OS Material 3
-- Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`)
-- Tuiles Wear OS + ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`)
-- Google ML Kit Translate (modèles sur l'appareil) et ML Kit Language Identification (sur l'appareil)
-- DataStore Preferences pour les langues choisies, les paramètres, les langues récentes et favorites et l'historique avec favoris
-- `RecognizerIntent` du système pour la reconnaissance vocale
-- `TextToSpeech` d'Android pour la lecture (sans service cloud ni permission supplémentaire)
-- `VibratorManager`/`Vibrator` d'Android pour le retour haptique (avec contrôle d'amplitude si disponible)
+L'application est écrite en Kotlin avec Jetpack Compose for Wear OS Material 3. La navigation utilise Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`) et la tuile repose sur Wear OS Tiles avec ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`). La traduction et la détection de langue fonctionnent sur l'appareil via Google ML Kit Translate et ML Kit Language Identification. Les langues choisies, les paramètres, les langues récentes et favorites et l'historique avec favoris vivent dans DataStore Preferences. La reconnaissance vocale passe par `RecognizerIntent` du système, la lecture par `TextToSpeech` d'Android (sans service cloud ni permission supplémentaire) et le retour haptique par `VibratorManager`/`Vibrator`, avec contrôle d'amplitude si disponible.
 
 ## Apparence
 
@@ -142,4 +119,4 @@ Les titres, boutons et libellés utilisent la police officielle **OpenMono** (Op
 
 ## Licence
 
-MIT — voir [LICENSE](LICENSE).
+MIT. Voir [LICENSE](LICENSE).
