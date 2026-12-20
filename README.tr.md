@@ -2,7 +2,7 @@
 
 [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português](README.pt.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | **Türkçe** | [Українська](README.uk.md) | [Polski](README.pl.md) | [Bahasa Indonesia](README.id.md)
 
-Wear Translator, Wear OS akıllı saatler için ücretsiz ve açık kaynaklı bir çeviri uygulamasıdır (Wear OS 3 veya üzeri gerekir). Tamamen saatte çalışır: telefon uygulaması, hesap, reklam ve analiz yoktur. Bir dil çifti seçin, metni saatin klavyesiyle yazın veya sesle söyleyin, **Çevir** düğmesine dokunun ve girdiyi ya da çeviriyi saatin sesli çıkışıyla dinleyin.
+Wear Translator, Wear OS akıllı saatler için ücretsiz ve açık kaynaklı bir çeviri uygulamasıdır (Wear OS 3 veya üzeri gerekir). Tamamen saatte, kendi başına çalışır: telefon uygulaması, hesap, reklam ve analiz yoktur. Bir dil çifti seçin, metni saatin klavyesiyle yazın veya sesle söyleyin, **Çevir** düğmesine dokunun ve girdiyi ya da çeviriyi saatin sesli çıkışıyla dinleyin.
 
 Çeviriyi Google ML Kit doğrudan saatte yapar. Dil modelleri indirildikten sonra uygulama çevrimdışı da çalışır.
 
@@ -14,18 +14,17 @@ Wear Translator, Wear OS akıllı saatler için ücretsiz ve açık kaynaklı bi
 
 ## Özellikler
 
-- Google ML Kit Translate ile cihaz üzerinde çeviri: 59 dil, bulut hizmeti yok.
-- Herhangi bir dil çifti. Dil listesinin başında Favoriler ve Son kullanılanlar bölümleri bulunur, ⇄ düğmesi dilleri değiştirir ve kaynak dil olarak Dili algıla seçilebilir (cihaz üzerinde ML Kit Language Identification).
-- Saatin klavyesiyle metin girişi ve hızlı temizleme düğmesi; ayrıca sistemin konuşma tanımasıyla sesli giriş. İsteğe bağlı Otomatik çevir ayarı, tanınan konuşmayı doğrudan çeviriye gönderir.
-- Seslendirme (TTS), yazılan metni kaynak dilde, çeviriyi hedef dilde okur. Dinlemek için hoparlör düğmesine dokunun, durdurmak için tekrar dokunun. Diğer hoparlör düğmesine geçmek oynatmayı değiştirir; metni veya dil çiftini değiştirmek ya da uygulamadan çıkmak oynatmayı durdurur.
-- Diyalog modu, her dil için büyük bir düğmenin bulunduğu ayrı bir ekrandır: dile dokunun, konuşun; çeviri görünür ve otomatik olarak seslendirilir. Ana ekrandaki Diyalog düğmesi Ayarlar'dan gizlenebilir.
-- Geçmiş, son 30 başarılı çeviriyi saatte saklar. Bir kayda dokunmak dil çiftini, metni ve sonucu geri getirir. Yıldız bir kaydı Favori çeviriler'e kaydeder, tüm geçmiş tek düğmeyle temizlenir.
-- Tam ekran görünüm, çeviriyi büyük ve ortalanmış gösterir; böylece birine göstermek kolaydır.
-- Çeviri modelleri ilk kullanımda otomatik indirilir (dil başına ~30 MB, her ağda) veya Ayarlar'dan önceden indirilir. Aynı yerden bir model ya da tüm modeller onay alınarak silinebilir. İngilizce ML Kit'e yerleşiktir. Seslendirme, saatin sistem metin okuma motorunu kullanır ve uygulamada model saklamaz.
-- Wear OS kutucuğunda iki kısayol: Çevir (ana ekran) ve Diyalog.
-- Ana işlemlerde (çevirme, dil değiştirme, seçme, favoriler, seslendirme, hatalar) titreşim geri bildirimi; Ayarlar'da açma/kapama ve üç güç düzeyi vardır.
-- 14 arayüz dili: İngilizce, Rusça, İspanyolca, Almanca, Fransızca, İtalyanca, Portekizce, Basitleştirilmiş Çince, Japonca, Korece, Türkçe, Ukraynaca, Lehçe ve Endonezce. Varsayılan olarak uygulama saatin dilini izler; Ayarlar'dan herhangi birini seçebilirsiniz ve değişiklik hemen uygulanır.
-- Ayarlar, dil çiftleri, son kullanılan ve favori diller ile geçmiş saatte yerel olarak saklanır.
+Google ML Kit Translate, 59 dili cihaz üzerinde çevirir ve bulut hizmetine ihtiyaç duymaz. Herhangi bir dil çifti kullanılabilir. Dil listesinin başında Favoriler ve Son kullanılanlar bölümleri bulunur, ⇄ düğmesi dilleri değiştirir ve kaynak dil olarak Dili algıla seçilebilir. Bunun için cihaz üzerindeki ML Kit Language Identification kullanılır.
+
+Metni saatin klavyesiyle yazabilir (hızlıca temizleme düğmesi vardır) ya da sistemin konuşma tanımasıyla söyleyebilirsiniz. Otomatik çevir açıksa tanınan konuşma doğrudan çeviriye gider. Seslendirme (TTS), yazılan metni kaynak dilde, çeviriyi hedef dilde okur. Dinlemek için hoparlör düğmesine dokunun, durdurmak için tekrar dokunun. Diğer hoparlör düğmesine geçmek oynatmayı değiştirir; metni veya dil çiftini değiştirmek ya da uygulamadan çıkmak oynatmayı durdurur.
+
+Diyalog modu, her dil için büyük bir düğmenin bulunduğu ayrı bir ekrandır. Dile dokunun, konuşun; çeviri görünür ve otomatik olarak seslendirilir. Ana ekrandaki Diyalog düğmesi Ayarlar'dan gizlenebilir.
+
+Geçmiş, son 30 başarılı çeviriyi saatte saklar. Bir kayda dokunmak dil çiftini, metni ve sonucu geri getirir. Yıldız kaydı Favori çeviriler'e kaydeder; bunların ayrı bir ekranı vardır. Tüm geçmiş tek düğmeyle temizlenir. Her çeviri tam ekranda büyük ve ortalanmış olarak da açılabilir, birine göstermek için kullanışlıdır.
+
+Çeviri modelleri ilk kullanımda otomatik indirilir (dil başına ~30 MB, her ağda) veya Ayarlar'dan önceden indirilir. Aynı ekrandan bir model ya da indirilen tüm modeller onay alınarak silinebilir. İngilizce ML Kit'e yerleşiktir. Seslendirme, saatin sistem metin okuma motorunu kullanır ve uygulamada model saklamaz.
+
+Wear OS kutucuğu iki kısayol sunar: Çevir ana ekranı açar, Diyalog doğrudan diyalog moduna gider. Ana işlemler (çevirme, dil değiştirme, seçme, favoriler, seslendirme ve hatalar) kısa bir titreşim verir; bu, Ayarlar'da kapatılabilir veya üç güç düzeyinden birine ayarlanabilir. Arayüz 14 dilde mevcuttur: İngilizce, Rusça, İspanyolca, Almanca, Fransızca, İtalyanca, Portekizce, Basitleştirilmiş Çince, Japonca, Korece, Türkçe, Ukraynaca, Lehçe ve Endonezce. Varsayılan olarak saatin dilini izler, elle yapılan seçim hemen uygulanır. Ayarlar, seçilen diller, son kullanılan ve favori diller ile geçmiş saatte yerel olarak saklanır.
 
 ## Hızlı başlangıç
 
@@ -58,21 +57,9 @@ Modeller ilk çeviride ya da önceden Ayarlar → İndirilen modeller bölümün
 
 ## Gizlilik
 
-- Çeviri saatte yapılır. Metniniz hiçbir sunucuya gönderilmez.
-- Hesap, reklam, analiz ve çökme raporu yoktur.
-- İnternet yalnızca ML Kit dil modellerini indirmek için kullanılır.
-- Seslendirmeyi saatin sistem metin okuma motoru yapar; uygulama bunun için metni hiçbir yere göndermez.
-- Sesli giriş ve seslendirme saatin sistem konuşma hizmetlerine bağlıdır; çevrimiçi mi çevrimdışı mı çalışacakları saate ve sistem uygulamalarına bağlıdır.
+Çeviri saatte yapılır ve metniniz hiçbir sunucuya gönderilmez. Hesap, reklam, analiz ve çökme raporu yoktur. İnternet yalnızca ML Kit dil modellerini indirmek için kullanılır.
 
-## SSS
-
-**Telefonsuz çalışır mı?** Evet. Wear Translator saatin kendi başına çalışan bir uygulamasıdır ve eşlik eden bir uygulamaya ihtiyaç duymaz.
-
-**Çevrimdışı çalışır mı?** Evet, gerekli dil modelleri indirildiyse. Sesli giriş ve seslendirme sistem hizmetleridir; saate göre bağlantı gerekebilir.
-
-**Sesli giriş veya seslendirme neden kullanılamıyor?** İkisi de saatin sistem hizmetlerini kullanır. Saatte o dil için konuşma tanıma veya metin okuma motoru yoksa uygulama anlaşılır bir hata gösterir. Mikrofon düğmesi Ayarlar'dan gizlenebilir.
-
-**Çevirilerim bir yere gönderiliyor mu?** Hayır. Çeviri ML Kit ile saatte çalışır, geçmiş ve favoriler yerel depolamada kalır.
+Seslendirmeyi saatin sistem metin okuma motoru yapar; uygulama bunun için metni hiçbir yere göndermez. Sesli giriş ve seslendirme saatin sistem konuşma hizmetlerine bağlıdır, bu yüzden bağlantı gerekebilir ve çevrimiçi mi çevrimdışı mı çalışacakları saate ve sistem uygulamalarına bağlıdır. Saatte bir dil için konuşma tanıma veya metin okuma motoru yoksa uygulama anlaşılır bir hata gösterir. Mikrofon düğmesi Ayarlar'dan gizlenebilir.
 
 ## Kurulum
 
@@ -118,21 +105,11 @@ Linux/macOS:
 
 Hata ayıklama APK'sı `app/build/outputs/apk/debug/app-debug.apk` konumuna yazılır. Yalnızca geliştirme içindir: Compose hata ayıklama derlemeleri saatte belirgin biçimde yavaştır; gerçek kullanım ve performans ölçümü için sürüm derlemesi kullanın (`./gradlew assembleRelease`; sürüm anahtarınızla ya da geçici bir yerel keystore ile imzalanır).
 
-Daha fazla geliştirici belgesi:
-- [AGENTS.md](AGENTS.md): proje tanımı, mimari, kurallar ve test listesi (Rusça).
-- [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md): Wear OS saatini Wi-Fi ile bağlama (Rusça).
-- [docs/RELEASING.md](docs/RELEASING.md): imzalama gizli değerleri ve sürüm yayınlama (Rusça).
+Daha fazla geliştirici belgesi: [AGENTS.md](AGENTS.md) proje tanımını, mimariyi, kuralları ve test listesini anlatır (Rusça); [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md) Wear OS saatini Wi-Fi ile bağlamayı (Rusça); [docs/RELEASING.md](docs/RELEASING.md) imzalama gizli değerlerini ve sürüm yayınlamayı anlatır (Rusça).
 
 ## Teknolojiler
 
-- Kotlin + Jetpack Compose for Wear OS Material 3
-- Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`)
-- Wear OS kutucukları + ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`)
-- Google ML Kit Translate (cihaz üzerindeki modeller) ve ML Kit Language Identification (cihaz üzerinde)
-- Seçilen diller, ayarlar, son kullanılan ve favori diller ile favori işaretli çeviri geçmişi için DataStore Preferences
-- Konuşmadan metne için sistem `RecognizerIntent`
-- Seslendirme için Android sistem `TextToSpeech` (bulut hizmeti yok, ek izin yok)
-- Titreşim geri bildirimi için Android `VibratorManager`/`Vibrator` (destekleniyorsa genlik denetimiyle)
+Uygulama Kotlin ve Jetpack Compose for Wear OS Material 3 ile yazılmıştır. Gezinme Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`), kutucuk Wear OS kutucukları ve ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`) kullanır. Çeviri ve dil algılama, cihaz üzerinde Google ML Kit Translate ve ML Kit Language Identification ile çalışır. Seçilen diller, ayarlar, son kullanılan ve favori diller ile favori işaretli çeviri geçmişi DataStore Preferences'ta saklanır. Konuşma tanıma sistemin `RecognizerIntent`'ini, seslendirme Android'in `TextToSpeech`'ini (bulut hizmeti yok, ek izin yok), titreşim geri bildirimi ise `VibratorManager`/`Vibrator`'ü kullanır; destekleniyorsa genlik denetimi de uygulanır.
 
 ## Tasarım
 
@@ -142,4 +119,4 @@ Başlıklar, düğmeler ve etiketler resmi **OpenMono** yazı tipini kullanır (
 
 ## Lisans
 
-MIT — bkz. [LICENSE](LICENSE).
+MIT. Bkz. [LICENSE](LICENSE).
