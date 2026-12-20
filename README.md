@@ -19,7 +19,8 @@ Translation runs entirely on the watch using Google ML Kit — no accounts, no a
 - **Full-screen translation view**: open the result large and centered to show it to someone.
 - **Automatic and manual model download**: models download on first use (~30 MB per language, any network) or ahead of time from Settings; manage downloaded translation models in Settings — delete unused language models one by one or all at once, with confirmation. English is built into ML Kit. Speech output uses the watch's system text-to-speech engine and stores no models in the app.
 - **Wear OS Tile**: quick-launch tile with **Translate** and **Dialogue** actions.
-- **Settings**: show or hide the voice input and dialogue buttons, toggle auto-translate after voice input, choose how the speak buttons are shown (input and translation by default, input only, translation only, or hidden), choose the interface language, manage downloaded models, plus an About screen with privacy and licenses. Everything is saved locally.
+- **Haptic feedback**: subtle vibration on main actions (translate, swap, select, favorite, speech, errors), with an on/off switch and three strength levels in Settings.
+- **Settings**: show or hide the voice input and dialogue buttons, toggle haptic feedback and choose its strength (light, medium, strong), toggle auto-translate after voice input, choose how the speak buttons are shown (input and translation by default, input only, translation only, or hidden), choose the interface language, manage downloaded models, plus an About screen with privacy and licenses. Everything is saved locally.
 - **Multilingual UI**: English, Russian, Spanish, German, French, Italian, Portuguese, Simplified Chinese, Japanese, Korean, Turkish, Ukrainian, Polish and Indonesian. The language follows the watch system by default and can also be chosen manually in Settings (System default or any of the 14 languages), applied instantly without restarting; English is the fallback.
 - **Offline after models are downloaded.**
 
@@ -87,6 +88,7 @@ or a temporary local keystore).
 - DataStore Preferences for the selected languages, settings, recent/favorite languages and translation history with favorites
 - System `RecognizerIntent` for speech-to-text
 - System Android `TextToSpeech` for speech output (no cloud service, no extra permissions)
+- Android `VibratorManager`/`Vibrator` for haptic feedback (with optional amplitude control)
 
 ## Privacy
 
