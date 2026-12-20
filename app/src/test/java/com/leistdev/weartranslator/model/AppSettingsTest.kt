@@ -13,6 +13,8 @@ class AppSettingsTest {
         assertEquals("en", settings.targetLanguageCode)
         assertEquals(true, settings.voiceButtonEnabled)
         assertEquals(true, settings.dialogueButtonEnabled)
+        assertEquals(true, settings.hapticsEnabled)
+        assertEquals(HapticStrength.MEDIUM, settings.hapticStrength)
         assertEquals(false, settings.autoTranslateAfterVoice)
         assertEquals(SpeakButtonMode.BOTH, settings.speakButtonMode)
         assertEquals(UiLanguage.SYSTEM, settings.uiLanguage)
@@ -28,6 +30,17 @@ class AppSettingsTest {
         assertEquals(SpeakButtonMode.OFF, SpeakButtonMode.fromStorageKey("off"))
         assertEquals(SpeakButtonMode.BOTH, SpeakButtonMode.fromStorageKey(null))
         assertEquals(SpeakButtonMode.BOTH, SpeakButtonMode.fromStorageKey("unknown"))
+    }
+
+    @Test
+    fun hapticStrength_mapsStorageKeysAndFallsBackToMedium() {
+        for (strength in HapticStrength.entries) {
+            assertEquals(strength, HapticStrength.fromStorageKey(strength.storageKey))
+        }
+        assertEquals(HapticStrength.MEDIUM, HapticStrength.fromStorageKey(null))
+        assertEquals(HapticStrength.MEDIUM, HapticStrength.fromStorageKey("unknown"))
+        assertTrue(HapticStrength.LIGHT.amplitude < HapticStrength.MEDIUM.amplitude)
+        assertTrue(HapticStrength.MEDIUM.amplitude < HapticStrength.STRONG.amplitude)
     }
 
     @Test

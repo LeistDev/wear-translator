@@ -38,6 +38,7 @@ import androidx.wear.compose.material3.RadioButton
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import com.leistdev.weartranslator.R
+import com.leistdev.weartranslator.model.HapticStrength
 import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.model.UiLanguage
 import com.leistdev.weartranslator.ui.components.OpenCodeSwitch
@@ -48,6 +49,10 @@ fun SettingsScreen(
     onVoiceButtonEnabledChange: (Boolean) -> Unit,
     dialogueButtonEnabled: Boolean = true,
     onDialogueButtonEnabledChange: (Boolean) -> Unit = {},
+    hapticsEnabled: Boolean = true,
+    onHapticsEnabledChange: (Boolean) -> Unit = {},
+    hapticStrength: HapticStrength = HapticStrength.DEFAULT,
+    onHapticStrengthChange: (HapticStrength) -> Unit = {},
     autoTranslateAfterVoice: Boolean,
     onAutoTranslateAfterVoiceChange: (Boolean) -> Unit,
     speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
@@ -61,6 +66,7 @@ fun SettingsScreen(
     val columnState = rememberTransformingLazyColumnState()
     var showSpeakModeDialog by rememberSaveable { mutableStateOf(false) }
     var showUiLanguageDialog by rememberSaveable { mutableStateOf(false) }
+    var showHapticStrengthDialog by rememberSaveable { mutableStateOf(false) }
 
     // Settings rows keep a fixed height while scrolling: they are custom Rows, so applying
     // TransformingLazyColumn's height transformation without a matching surface transform
@@ -102,6 +108,31 @@ fun SettingsScreen(
                     description = stringResource(R.string.voice_button_setting_description),
                     checked = dialogueButtonEnabled,
                     onCheckedChange = onDialogueButtonEnabledChange,
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .minimumVerticalContentPadding(
+                                CardDefaults.minimumVerticalListContentPadding,
+                            ),
+                )
+            }
+            item(key = "haptics") {
+                ToggleSettingRow(
+                    label = stringResource(R.string.haptics_setting),
+                    description = stringResource(R.string.haptics_setting_description),
+                    checked = hapticsEnabled,
+                    onCheckedChange = onHapticsEnabledChange,
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .minimumVerticalContentPadding(
+                                CardDefaults.minimumVerticalListContentPadding,
+                            ),
+                )
+            }
+            item(key = "haptic_strength") {
+                ChoiceSettingRow(
+                    label = stringResource(R.string.haptics_strength_setting),
+                    value = stringResource(hapticStrengthLabelRes(hapticStrength)),
+                    onClick = { showHapticStrengthDialog = true },
                     modifier =
                         Modifier.fillMaxWidth()
                             .minimumVerticalContentPadding(
@@ -203,7 +234,57 @@ fun SettingsScreen(
             onDismiss = { showUiLanguageDialog = false },
         )
     }
+    if (showHapticStrengthDialog) {
+        HapticStrengthDialog(
+            selectedStrength = hapticStrength,
+            onStrengthSelected = { strength ->
+                onHapticStrengthChange(strength)
+                showHapticStrengthDialog = false
+            },
+            onDismiss = { showHapticStrengthDialog = false },
+        )
+    }
 }
+
+@Composable
+internal fun HapticStrengthDialog(
+    selectedStrength: HapticStrength,
+    onStrengthSelected: (HapticStrength) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        visible = true,
+        onDismissRequest = onDismiss,
+        title = { Text(text = stringResource(R.string.haptics_strength_setting)) },
+        text = { Text(text = stringResource(R.string.haptics_strength_dialog_text)) },
+        confirmButton = { AlertDialogDefaults.ConfirmButton(onClick = onDismiss) },
+    ) {
+        HapticStrength.entries.forEach { strength ->
+            item(key = strength.name) {
+                RadioButton(
+                    label = {
+                        Text(
+                            text = stringResource(hapticStrengthLabelRes(strength)),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    selected = strength == selectedStrength,
+                    onSelect = { onStrengthSelected(strength) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}
+
+@StringRes
+private fun hapticStrengthLabelRes(strength: HapticStrength): Int =
+    when (strength) {
+        HapticStrength.LIGHT -> R.string.haptics_strength_light
+        HapticStrength.MEDIUM -> R.string.haptics_strength_medium
+        HapticStrength.STRONG -> R.string.haptics_strength_strong
+    }
 
 @Composable
 internal fun UiLanguageDialog(

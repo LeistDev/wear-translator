@@ -1,6 +1,7 @@
 package com.leistdev.weartranslator.data
 
 import com.leistdev.weartranslator.model.AppSettings
+import com.leistdev.weartranslator.model.HapticStrength
 import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.model.UiLanguage
 import kotlinx.coroutines.flow.Flow
@@ -16,6 +17,10 @@ class FakeSettingsRepository(initial: AppSettings = AppSettings()) : SettingsRep
     var lastSavedVoiceButtonEnabled: Boolean? = null
         private set
     var lastSavedDialogueButtonEnabled: Boolean? = null
+        private set
+    var lastSavedHapticsEnabled: Boolean? = null
+        private set
+    var lastSavedHapticStrength: HapticStrength? = null
         private set
     var lastSavedAutoTranslateAfterVoice: Boolean? = null
         private set
@@ -46,6 +51,16 @@ class FakeSettingsRepository(initial: AppSettings = AppSettings()) : SettingsRep
     override suspend fun setDialogueButtonEnabled(enabled: Boolean) {
         lastSavedDialogueButtonEnabled = enabled
         state.value = state.value.copy(dialogueButtonEnabled = enabled)
+    }
+
+    override suspend fun setHapticsEnabled(enabled: Boolean) {
+        lastSavedHapticsEnabled = enabled
+        state.value = state.value.copy(hapticsEnabled = enabled)
+    }
+
+    override suspend fun setHapticStrength(strength: HapticStrength) {
+        lastSavedHapticStrength = strength
+        state.value = state.value.copy(hapticStrength = strength)
     }
 
     override suspend fun setAutoTranslateAfterVoice(enabled: Boolean) {

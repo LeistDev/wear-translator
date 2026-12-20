@@ -2,6 +2,7 @@ package com.leistdev.weartranslator.ui.main
 
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
+import com.leistdev.weartranslator.model.HapticStrength
 import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.Language
 import com.leistdev.weartranslator.model.SpeakButtonMode
@@ -72,6 +73,8 @@ data class TranslatorUiState(
     val targetLanguage: Language = LanguageCatalog.defaultTarget,
     val voiceButtonEnabled: Boolean = true,
     val dialogueButtonEnabled: Boolean = true,
+    val hapticsEnabled: Boolean = true,
+    val hapticStrength: HapticStrength = HapticStrength.DEFAULT,
     val autoTranslateAfterVoice: Boolean = false,
     val speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
     val uiLanguage: UiLanguage = UiLanguage.DEFAULT,

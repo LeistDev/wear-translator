@@ -38,6 +38,7 @@ class MainActivity : ComponentActivity() {
                                 container.textSpeaker,
                                 container.translationModels,
                                 container.languageDetector,
+                                container.hapticFeedback,
                             ),
                     )
                 val state by viewModel.uiState.collectAsStateWithLifecycle()

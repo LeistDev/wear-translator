@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.leistdev.weartranslator.data.HapticEvent
+import com.leistdev.weartranslator.data.HapticFeedback
 import com.leistdev.weartranslator.data.HistoryCodec
 import com.leistdev.weartranslator.data.HistoryRepository
 import com.leistdev.weartranslator.data.LanguageCatalog
@@ -16,6 +18,7 @@ import com.leistdev.weartranslator.data.TranslationModels
 import com.leistdev.weartranslator.data.TranslationOutcome
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.AppSettings
+import com.leistdev.weartranslator.model.HapticStrength
 import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.Language
 import com.leistdev.weartranslator.model.SpeakButtonMode
@@ -34,6 +37,7 @@ class TranslatorViewModel(
     private val textSpeaker: TextSpeaker,
     private val translationModels: TranslationModels,
     private val languageDetector: LanguageDetector,
+    private val hapticFeedback: HapticFeedback,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TranslatorUiState())
@@ -62,6 +66,8 @@ class TranslatorViewModel(
                         targetLanguage = target,
                         voiceButtonEnabled = clean.voiceButtonEnabled,
                         dialogueButtonEnabled = clean.dialogueButtonEnabled,
+                        hapticsEnabled = clean.hapticsEnabled,
+                        hapticStrength = clean.hapticStrength,
                         autoTranslateAfterVoice = clean.autoTranslateAfterVoice,
                         speakButtonMode = clean.speakButtonMode,
                         uiLanguage = clean.uiLanguage,
@@ -114,6 +120,7 @@ class TranslatorViewModel(
     fun onClearInput() {
         cancelTranslation()
         clearSpeech()
+        haptic()
         _uiState.update { state ->
             state.copy(inputText = "", translationState = TranslationState.Idle)
         }
@@ -134,6 +141,7 @@ class TranslatorViewModel(
                         if (pairChanged) TranslationState.Idle else state.translationState,
                 )
             }
+            haptic()
             if (pairChanged) {
                 persistLanguages(LanguageCatalog.AUTO_DETECT_CODE, current.targetLanguage.code)
             }
@@ -181,6 +189,7 @@ class TranslatorViewModel(
                 recentLanguageCodes = newRecent,
             )
         }
+        haptic()
         if (pairChanged) {
             persistLanguages(newSource.code, newTarget.code)
         }
@@ -193,6 +202,7 @@ class TranslatorViewModel(
         val success = current.translationState as? TranslationState.Success
         cancelTranslation()
         clearSpeech()
+        haptic()
         val newInput = success?.translatedText ?: current.inputText
         val newSource = current.targetLanguage
         val newTarget =
@@ -224,6 +234,7 @@ class TranslatorViewModel(
             } else {
                 current + language.code
             }
+        haptic()
         _uiState.update { state -> state.copy(favoriteLanguageCodes = newFavorites) }
         viewModelScope.launch { settingsRepository.setFavoriteLanguageCodes(newFavorites) }
     }
@@ -233,6 +244,7 @@ class TranslatorViewModel(
         val target = LanguageCatalog.byCode(entry.targetLanguageCode) ?: return
         cancelTranslation()
         clearSpeech()
+        haptic()
         _uiState.update { state ->
             state.copy(
                 sourceLanguage = source,
@@ -246,11 +258,13 @@ class TranslatorViewModel(
     }
 
     fun onClearHistory() {
+        haptic()
         viewModelScope.launch { historyRepository.clear() }
     }
 
     fun onToggleHistoryFavorite(entry: HistoryEntry) {
         val newFavorite = !entry.favorite
+        haptic()
         _uiState.update { state ->
             state.copy(history = HistoryCodec.setFavorite(state.history, entry, newFavorite))
         }
@@ -262,6 +276,7 @@ class TranslatorViewModel(
         val success = state.translationState as? TranslationState.Success ?: return
         val sourceCode = state.effectiveSourceCode ?: return
         val targetCode = state.targetLanguage.code
+        haptic()
         val sourceText = state.inputText.trim()
         val existing =
             state.history.firstOrNull {
@@ -349,6 +364,7 @@ class TranslatorViewModel(
                     ),
             )
         }
+        haptic()
         viewModelScope.launch {
             val downloaded = translationModels.downloadLanguageModel(language.code)
             _uiState.update { state ->
@@ -395,6 +411,7 @@ class TranslatorViewModel(
                     ),
             )
         }
+        haptic()
         viewModelScope.launch {
             val deleted = translationModels.deleteLanguageModel(language.code)
             _uiState.update { state ->
@@ -430,6 +447,7 @@ class TranslatorViewModel(
                     ),
             )
         }
+        haptic()
         viewModelScope.launch {
             val remaining = mutableListOf<Language>()
             var failed = false
@@ -456,11 +474,13 @@ class TranslatorViewModel(
     fun onSpeakInput() {
         val current = _uiState.value
         if (current.speakingTarget == SpeakTarget.INPUT) {
+            haptic()
             stopSpeaking()
             return
         }
         val text = current.inputText.trim()
         if (text.isEmpty()) return
+        haptic()
         if (current.sourceLanguage.code == LanguageCatalog.AUTO_DETECT_CODE) {
             speakWithAutoDetect(text)
             return
@@ -471,12 +491,14 @@ class TranslatorViewModel(
     fun onSpeakResult() {
         val current = _uiState.value
         if (current.speakingTarget == SpeakTarget.OUTPUT) {
+            haptic()
             stopSpeaking()
             return
         }
         val translatedText =
             (current.translationState as? TranslationState.Success)?.translatedText?.trim()
         if (translatedText.isNullOrEmpty()) return
+        haptic()
         speak(
             text = translatedText,
             languageCode = current.targetLanguage.code,
@@ -514,6 +536,7 @@ class TranslatorViewModel(
         cancelTranslation()
         stopSpeaking()
         clearSpeech()
+        haptic()
         val current = _uiState.value
         var source = current.sourceLanguage
         var target = current.targetLanguage
@@ -554,6 +577,7 @@ class TranslatorViewModel(
         if (text.isNullOrBlank()) {
             cancelDialogue()
             stopSpeaking()
+            haptic(HapticEvent.ERROR)
             _uiState.update { state ->
                 state.copy(
                     dialogue =
@@ -618,6 +642,7 @@ class TranslatorViewModel(
                 if (_uiState.value.dialogue.busySide != side) return@launch
                 when (outcome) {
                     is TranslationOutcome.Success -> {
+                        haptic(HapticEvent.SUCCESS)
                         _uiState.update { state ->
                             state.copy(
                                 dialogue =
@@ -644,6 +669,7 @@ class TranslatorViewModel(
                         speakDialogueTranslation(outcome.translatedText, target.code)
                     }
                     is TranslationOutcome.Failure -> {
+                        haptic(HapticEvent.ERROR)
                         _uiState.update { state ->
                             state.copy(
                                 dialogue =
@@ -663,6 +689,7 @@ class TranslatorViewModel(
     fun onDialogueVoiceUnavailable() {
         cancelDialogue()
         stopSpeaking()
+        haptic(HapticEvent.ERROR)
         _uiState.update { state ->
             state.copy(
                 dialogue =
@@ -680,18 +707,15 @@ class TranslatorViewModel(
     fun onDialogueSpeakResult() {
         val dialogue = _uiState.value.dialogue
         if (dialogue.speaking) {
+            haptic()
             stopSpeaking()
             return
         }
         val text = dialogue.translatedText.trim()
         val languageCode = dialogue.translatedLanguageCode ?: return
         if (text.isEmpty()) return
+        haptic()
         speakDialogueTranslation(text, languageCode)
-    }
-
-    fun onDialogueButtonEnabledChange(enabled: Boolean) {
-        _uiState.update { state -> state.copy(dialogueButtonEnabled = enabled) }
-        viewModelScope.launch { settingsRepository.setDialogueButtonEnabled(enabled) }
     }
 
     fun onSpeakButtonModeChange(mode: SpeakButtonMode) {
@@ -705,6 +729,7 @@ class TranslatorViewModel(
         if (!targetStillVisible) {
             clearSpeech()
         }
+        haptic()
         _uiState.update { state -> state.copy(speakButtonMode = mode) }
         viewModelScope.launch { settingsRepository.setSpeakButtonMode(mode) }
     }
@@ -717,6 +742,7 @@ class TranslatorViewModel(
         val text = current.inputText.trim()
         translationJob?.cancel()
         clearSpeech()
+        haptic()
         _uiState.update { state ->
             state.copy(
                 translationState = TranslationState.Translating,
@@ -744,6 +770,7 @@ class TranslatorViewModel(
                                     state
                                 }
                             }
+                            haptic(HapticEvent.ERROR)
                             return@launch
                         }
                         _uiState.update { state ->
@@ -780,6 +807,7 @@ class TranslatorViewModel(
                 }
                 when (outcome) {
                     is TranslationOutcome.Success -> {
+                        haptic(HapticEvent.SUCCESS)
                         _uiState.update { state ->
                             state.copy(
                                 translationState =
@@ -797,6 +825,7 @@ class TranslatorViewModel(
                         )
                     }
                     is TranslationOutcome.Failure -> {
+                        haptic(HapticEvent.ERROR)
                         _uiState.update { state ->
                             state.copy(translationState = TranslationState.Error(outcome.error))
                         }
@@ -809,6 +838,7 @@ class TranslatorViewModel(
         if (text.isNullOrBlank()) {
             cancelTranslation()
             clearSpeech()
+            haptic(HapticEvent.ERROR)
             _uiState.update { state ->
                 state.copy(
                     translationState = TranslationState.Error(AppError.VOICE_NOT_RECOGNIZED),
@@ -830,6 +860,7 @@ class TranslatorViewModel(
     fun onVoiceUnavailable() {
         cancelTranslation()
         clearSpeech()
+        haptic(HapticEvent.ERROR)
         _uiState.update { state ->
             state.copy(
                 translationState = TranslationState.Error(AppError.VOICE_UNAVAILABLE),
@@ -840,16 +871,37 @@ class TranslatorViewModel(
 
     fun onVoiceButtonEnabledChange(enabled: Boolean) {
         _uiState.update { state -> state.copy(voiceButtonEnabled = enabled) }
+        haptic()
         viewModelScope.launch { settingsRepository.setVoiceButtonEnabled(enabled) }
+    }
+
+    fun onDialogueButtonEnabledChange(enabled: Boolean) {
+        _uiState.update { state -> state.copy(dialogueButtonEnabled = enabled) }
+        haptic()
+        viewModelScope.launch { settingsRepository.setDialogueButtonEnabled(enabled) }
+    }
+
+    fun onHapticsEnabledChange(enabled: Boolean) {
+        _uiState.update { state -> state.copy(hapticsEnabled = enabled) }
+        if (enabled) haptic()
+        viewModelScope.launch { settingsRepository.setHapticsEnabled(enabled) }
+    }
+
+    fun onHapticStrengthChange(strength: HapticStrength) {
+        _uiState.update { state -> state.copy(hapticStrength = strength) }
+        haptic()
+        viewModelScope.launch { settingsRepository.setHapticStrength(strength) }
     }
 
     fun onAutoTranslateAfterVoiceChange(enabled: Boolean) {
         _uiState.update { state -> state.copy(autoTranslateAfterVoice = enabled) }
+        haptic()
         viewModelScope.launch { settingsRepository.setAutoTranslateAfterVoice(enabled) }
     }
 
     fun onUiLanguageChange(language: UiLanguage) {
         _uiState.update { state -> state.copy(uiLanguage = language) }
+        haptic()
         viewModelScope.launch { settingsRepository.setUiLanguage(language) }
     }
 
@@ -873,6 +925,7 @@ class TranslatorViewModel(
             viewModelScope.launch {
                 val detected = detectSourceLanguage(text)
                 if (detected == null) {
+                    haptic(HapticEvent.ERROR)
                     _uiState.update { state ->
                         state.copy(
                             speakingTarget = null,
@@ -898,6 +951,12 @@ class TranslatorViewModel(
                     }
                 }
             }
+    }
+
+    private fun haptic(event: HapticEvent = HapticEvent.TAP) {
+        val state = _uiState.value
+        if (!state.hapticsEnabled) return
+        hapticFeedback.perform(event, state.hapticStrength)
     }
 
     private fun speak(text: String, languageCode: String, target: SpeakTarget) {
@@ -1007,6 +1066,7 @@ class TranslatorViewModel(
             textSpeaker: TextSpeaker,
             translationModels: TranslationModels,
             languageDetector: LanguageDetector,
+            hapticFeedback: HapticFeedback,
         ): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 TranslatorViewModel(
@@ -1016,6 +1076,7 @@ class TranslatorViewModel(
                     textSpeaker,
                     translationModels,
                     languageDetector,
+                    hapticFeedback,
                 )
             }
         }

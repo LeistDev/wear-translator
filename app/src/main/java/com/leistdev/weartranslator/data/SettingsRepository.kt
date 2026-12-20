@@ -1,6 +1,7 @@
 package com.leistdev.weartranslator.data
 
 import com.leistdev.weartranslator.model.AppSettings
+import com.leistdev.weartranslator.model.HapticStrength
 import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.model.UiLanguage
 import kotlinx.coroutines.flow.Flow
@@ -13,6 +14,10 @@ interface SettingsRepository {
     suspend fun setVoiceButtonEnabled(enabled: Boolean)
 
     suspend fun setDialogueButtonEnabled(enabled: Boolean)
+
+    suspend fun setHapticsEnabled(enabled: Boolean)
+
+    suspend fun setHapticStrength(strength: HapticStrength)
 
     suspend fun setAutoTranslateAfterVoice(enabled: Boolean)
 

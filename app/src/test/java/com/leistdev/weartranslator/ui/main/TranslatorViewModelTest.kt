@@ -1,15 +1,18 @@
 package com.leistdev.weartranslator.ui.main
 
+import com.leistdev.weartranslator.data.FakeHapticFeedback
 import com.leistdev.weartranslator.data.FakeHistoryRepository
 import com.leistdev.weartranslator.data.FakeLanguageDetector
 import com.leistdev.weartranslator.data.FakeSettingsRepository
 import com.leistdev.weartranslator.data.FakeTextSpeaker
 import com.leistdev.weartranslator.data.FakeTranslationEngine
 import com.leistdev.weartranslator.data.FakeTranslationModels
+import com.leistdev.weartranslator.data.HapticEvent
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.data.TranslationOutcome
 import com.leistdev.weartranslator.model.AppError
 import com.leistdev.weartranslator.model.AppSettings
+import com.leistdev.weartranslator.model.HapticStrength
 import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.model.UiLanguage
@@ -35,6 +38,7 @@ class TranslatorViewModelTest {
     private lateinit var speaker: FakeTextSpeaker
     private lateinit var models: FakeTranslationModels
     private lateinit var detector: FakeLanguageDetector
+    private lateinit var haptics: FakeHapticFeedback
 
     @Before
     fun setUp() {
@@ -45,6 +49,7 @@ class TranslatorViewModelTest {
         speaker = FakeTextSpeaker()
         models = FakeTranslationModels()
         detector = FakeLanguageDetector()
+        haptics = FakeHapticFeedback()
     }
 
     @After
@@ -53,7 +58,15 @@ class TranslatorViewModelTest {
     }
 
     private fun createViewModel() =
-        TranslatorViewModel(repository, historyRepository, engine, speaker, models, detector)
+        TranslatorViewModel(
+            repository,
+            historyRepository,
+            engine,
+            speaker,
+            models,
+            detector,
+            haptics,
+        )
 
     @Test
     fun initialState_usesDefaults() {
@@ -64,6 +77,8 @@ class TranslatorViewModelTest {
         assertEquals("en", state.targetLanguage.code)
         assertTrue(state.voiceButtonEnabled)
         assertTrue(state.dialogueButtonEnabled)
+        assertTrue(state.hapticsEnabled)
+        assertEquals(HapticStrength.MEDIUM, state.hapticStrength)
         assertFalse(state.autoTranslateAfterVoice)
         assertEquals(SpeakButtonMode.BOTH, state.speakButtonMode)
         assertEquals(UiLanguage.SYSTEM, state.uiLanguage)
@@ -89,6 +104,8 @@ class TranslatorViewModelTest {
                     "fr",
                     voiceButtonEnabled = false,
                     dialogueButtonEnabled = false,
+                    hapticsEnabled = false,
+                    hapticStrength = HapticStrength.STRONG,
                     autoTranslateAfterVoice = true,
                     speakButtonMode = SpeakButtonMode.INPUT_ONLY,
                     uiLanguage = UiLanguage.GERMAN,
@@ -104,6 +121,8 @@ class TranslatorViewModelTest {
         assertEquals("fr", state.targetLanguage.code)
         assertFalse(state.voiceButtonEnabled)
         assertFalse(state.dialogueButtonEnabled)
+        assertFalse(state.hapticsEnabled)
+        assertEquals(HapticStrength.STRONG, state.hapticStrength)
         assertTrue(state.autoTranslateAfterVoice)
         assertEquals(SpeakButtonMode.INPUT_ONLY, state.speakButtonMode)
         assertEquals(UiLanguage.GERMAN, state.uiLanguage)
@@ -490,6 +509,104 @@ class TranslatorViewModelTest {
 
         assertTrue(viewModel.uiState.value.dialogueButtonEnabled)
         assertEquals(true, repository.lastSavedDialogueButtonEnabled)
+    }
+
+    @Test
+    fun hapticsEnabledToggle_updatesStateAndPersists() {
+        val viewModel = createViewModel()
+
+        viewModel.onHapticsEnabledChange(false)
+
+        assertFalse(viewModel.uiState.value.hapticsEnabled)
+        assertEquals(false, repository.lastSavedHapticsEnabled)
+        assertTrue(haptics.calls.isEmpty())
+
+        viewModel.onHapticsEnabledChange(true)
+
+        assertTrue(viewModel.uiState.value.hapticsEnabled)
+        assertEquals(true, repository.lastSavedHapticsEnabled)
+        assertEquals(
+            FakeHapticFeedback.Call(HapticEvent.TAP, HapticStrength.MEDIUM),
+            haptics.calls.single(),
+        )
+    }
+
+    @Test
+    fun hapticStrengthChange_updatesPersistsAndPreviewsStrength() {
+        val viewModel = createViewModel()
+
+        viewModel.onHapticStrengthChange(HapticStrength.STRONG)
+
+        assertEquals(HapticStrength.STRONG, viewModel.uiState.value.hapticStrength)
+        assertEquals(HapticStrength.STRONG, repository.lastSavedHapticStrength)
+        assertEquals(
+            FakeHapticFeedback.Call(HapticEvent.TAP, HapticStrength.STRONG),
+            haptics.calls.single(),
+        )
+    }
+
+    @Test
+    fun translate_triggersTapThenSuccessFeedbackWithConfiguredStrength() {
+        repository =
+            FakeSettingsRepository(
+                AppSettings(hapticStrength = HapticStrength.STRONG),
+            )
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+
+        assertEquals(
+            listOf(
+                FakeHapticFeedback.Call(HapticEvent.TAP, HapticStrength.STRONG),
+                FakeHapticFeedback.Call(HapticEvent.SUCCESS, HapticStrength.STRONG),
+            ),
+            haptics.calls,
+        )
+    }
+
+    @Test
+    fun failedTranslationAndVoiceErrors_triggerErrorFeedback() {
+        engine.outcome = TranslationOutcome.Failure(AppError.TRANSLATION_FAILED)
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+        assertEquals(HapticEvent.ERROR, haptics.calls.last().event)
+
+        haptics.clear()
+        viewModel.onVoiceUnavailable()
+        assertEquals(HapticEvent.ERROR, haptics.calls.last().event)
+    }
+
+    @Test
+    fun hapticsDisabled_suppressesAllFeedback() {
+        repository = FakeSettingsRepository(AppSettings(hapticsEnabled = false))
+        engine.outcome = TranslationOutcome.Success("Hello")
+        val viewModel = createViewModel()
+
+        viewModel.onInputTextChange("Привет")
+        viewModel.onTranslate()
+        viewModel.onSwapLanguages()
+        viewModel.onSpeakResult()
+
+        assertTrue(haptics.calls.isEmpty())
+    }
+
+    @Test
+    fun coreActions_triggerHapticFeedback() {
+        val viewModel = createViewModel()
+
+        viewModel.onLanguageSelected(
+            forSource = false,
+            language = LanguageCatalog.byCode("fr")!!,
+        )
+        viewModel.onToggleFavorite(LanguageCatalog.byCode("fr")!!)
+        viewModel.onSwapLanguages()
+
+        assertTrue(haptics.calls.all { it.event == HapticEvent.TAP })
+        assertEquals(3, haptics.calls.size)
     }
 
     @Test

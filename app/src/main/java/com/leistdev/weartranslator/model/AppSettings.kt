@@ -7,6 +7,8 @@ data class AppSettings(
     val targetLanguageCode: String = LanguageCatalog.DEFAULT_TARGET_CODE,
     val voiceButtonEnabled: Boolean = true,
     val dialogueButtonEnabled: Boolean = true,
+    val hapticsEnabled: Boolean = true,
+    val hapticStrength: HapticStrength = HapticStrength.DEFAULT,
     val autoTranslateAfterVoice: Boolean = false,
     val speakButtonMode: SpeakButtonMode = SpeakButtonMode.DEFAULT,
     val uiLanguage: UiLanguage = UiLanguage.DEFAULT,

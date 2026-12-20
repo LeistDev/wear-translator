@@ -12,6 +12,7 @@ import androidx.wear.compose.ui.tooling.preview.WearPreviewFontScales
 import com.leistdev.weartranslator.R
 import com.leistdev.weartranslator.data.LanguageCatalog
 import com.leistdev.weartranslator.model.AppError
+import com.leistdev.weartranslator.model.HapticStrength
 import com.leistdev.weartranslator.model.HistoryEntry
 import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.model.UiLanguage
@@ -29,6 +30,7 @@ import com.leistdev.weartranslator.ui.main.TranslationState
 import com.leistdev.weartranslator.ui.main.TranslatorUiState
 import com.leistdev.weartranslator.ui.models.ConfirmModelDeletionDialog
 import com.leistdev.weartranslator.ui.models.ModelsScreen
+import com.leistdev.weartranslator.ui.settings.HapticStrengthDialog
 import com.leistdev.weartranslator.ui.settings.SettingsScreen
 import com.leistdev.weartranslator.ui.settings.SpeakButtonModeDialog
 import com.leistdev.weartranslator.ui.settings.UiLanguageDialog
@@ -204,6 +206,19 @@ fun SettingsUiLanguageDialogPreview() {
         UiLanguageDialog(
             selectedLanguage = UiLanguage.SYSTEM,
             onLanguageSelected = {},
+            onDismiss = {},
+        )
+    }
+}
+
+@WearPreviewDevices
+@WearPreviewFontScales
+@Composable
+fun SettingsHapticStrengthDialogPreview() {
+    PreviewScaffold {
+        HapticStrengthDialog(
+            selectedStrength = HapticStrength.MEDIUM,
+            onStrengthSelected = {},
             onDismiss = {},
         )
     }

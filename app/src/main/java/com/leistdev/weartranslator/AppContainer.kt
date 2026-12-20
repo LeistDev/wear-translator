@@ -1,9 +1,11 @@
 package com.leistdev.weartranslator
 
 import android.content.Context
+import com.leistdev.weartranslator.data.AndroidHapticFeedback
 import com.leistdev.weartranslator.data.AndroidTextSpeaker
 import com.leistdev.weartranslator.data.DataStoreHistoryRepository
 import com.leistdev.weartranslator.data.DataStoreSettingsRepository
+import com.leistdev.weartranslator.data.HapticFeedback
 import com.leistdev.weartranslator.data.HistoryRepository
 import com.leistdev.weartranslator.data.LanguageDetector
 import com.leistdev.weartranslator.data.MlKitLanguageDetector
@@ -32,4 +34,6 @@ class AppContainer(context: Context) {
     val textSpeaker: TextSpeaker = AndroidTextSpeaker(appContext)
 
     val languageDetector: LanguageDetector = MlKitLanguageDetector()
+
+    val hapticFeedback: HapticFeedback = AndroidHapticFeedback(appContext)
 }

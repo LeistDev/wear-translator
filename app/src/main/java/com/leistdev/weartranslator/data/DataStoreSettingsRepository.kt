@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.leistdev.weartranslator.model.AppSettings
+import com.leistdev.weartranslator.model.HapticStrength
 import com.leistdev.weartranslator.model.SpeakButtonMode
 import com.leistdev.weartranslator.model.UiLanguage
 import java.io.IOException
@@ -35,6 +36,9 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
                         voiceButtonEnabled = preferences[Keys.VOICE_BUTTON_ENABLED] ?: true,
                         dialogueButtonEnabled =
                             preferences[Keys.DIALOGUE_BUTTON_ENABLED] ?: true,
+                        hapticsEnabled = preferences[Keys.HAPTICS_ENABLED] ?: true,
+                        hapticStrength =
+                            HapticStrength.fromStorageKey(preferences[Keys.HAPTIC_STRENGTH]),
                         autoTranslateAfterVoice =
                             preferences[Keys.AUTO_TRANSLATE_AFTER_VOICE] ?: false,
                         speakButtonMode =
@@ -59,6 +63,14 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
 
     override suspend fun setDialogueButtonEnabled(enabled: Boolean) {
         dataStore.edit { preferences -> preferences[Keys.DIALOGUE_BUTTON_ENABLED] = enabled }
+    }
+
+    override suspend fun setHapticsEnabled(enabled: Boolean) {
+        dataStore.edit { preferences -> preferences[Keys.HAPTICS_ENABLED] = enabled }
+    }
+
+    override suspend fun setHapticStrength(strength: HapticStrength) {
+        dataStore.edit { preferences -> preferences[Keys.HAPTIC_STRENGTH] = strength.storageKey }
     }
 
     override suspend fun setAutoTranslateAfterVoice(enabled: Boolean) {
@@ -97,6 +109,8 @@ class DataStoreSettingsRepository(context: Context) : SettingsRepository {
         val TARGET_LANGUAGE = stringPreferencesKey("target_language")
         val VOICE_BUTTON_ENABLED = booleanPreferencesKey("voice_button_enabled")
         val DIALOGUE_BUTTON_ENABLED = booleanPreferencesKey("dialogue_button_enabled")
+        val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
+        val HAPTIC_STRENGTH = stringPreferencesKey("haptic_strength")
         val AUTO_TRANSLATE_AFTER_VOICE = booleanPreferencesKey("auto_translate_after_voice")
         val SPEAK_BUTTON_MODE = stringPreferencesKey("speak_button_mode")
         val UI_LANGUAGE = stringPreferencesKey("ui_language")

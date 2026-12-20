@@ -163,6 +163,10 @@ fun WearApp(viewModel: TranslatorViewModel, openDialogueRequest: Int = 0) {
                             dialogueButtonEnabled = state.dialogueButtonEnabled,
                             onDialogueButtonEnabledChange =
                                 viewModel::onDialogueButtonEnabledChange,
+                            hapticsEnabled = state.hapticsEnabled,
+                            onHapticsEnabledChange = viewModel::onHapticsEnabledChange,
+                            hapticStrength = state.hapticStrength,
+                            onHapticStrengthChange = viewModel::onHapticStrengthChange,
                             autoTranslateAfterVoice = state.autoTranslateAfterVoice,
                             onAutoTranslateAfterVoiceChange =
                                 viewModel::onAutoTranslateAfterVoiceChange,
