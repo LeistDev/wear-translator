@@ -2,7 +2,7 @@
 
 [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Italiano](README.it.md) | **Português** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Türkçe](README.tr.md) | [Українська](README.uk.md) | [Polski](README.pl.md) | [Bahasa Indonesia](README.id.md)
 
-Wear Translator é um tradutor gratuito e de código aberto para smartwatches com Wear OS (requer Wear OS 3 ou mais recente). Ele funciona inteiramente no relógio: sem app no celular, sem conta, sem anúncios e sem análises. Escolha um par de idiomas, digite o texto no teclado do relógio ou dite por voz, toque em **Traduzir** e ouça o texto ou a tradução com a saída de voz do relógio.
+Wear Translator é um tradutor gratuito e de código aberto para smartwatches com Wear OS (requer Wear OS 3 ou mais recente). Ele funciona sozinho no relógio: sem app no celular, sem conta, sem anúncios e sem análises. Escolha um par de idiomas, digite o texto no teclado do relógio ou dite por voz, toque em **Traduzir** e ouça o texto ou a tradução com a saída de voz do relógio.
 
 A tradução é feita pelo Google ML Kit direto no relógio. Depois que os modelos de idioma são baixados, o app funciona sem internet.
 
@@ -14,18 +14,17 @@ A tradução é feita pelo Google ML Kit direto no relógio. Depois que os model
 
 ## Recursos
 
-- Tradução no dispositivo com Google ML Kit Translate: 59 idiomas, sem serviço na nuvem.
-- Qualquer par de idiomas. As seções Favoritos e Recentes ficam no topo da lista, o botão ⇄ troca os idiomas e o idioma de origem pode ser definido como Detectar idioma (ML Kit Language Identification no dispositivo).
-- Entrada de texto pelo teclado do relógio com um botão para limpar rápido, além de entrada de voz pelo reconhecimento de fala do sistema. A opção Traduzir automaticamente (desativada por padrão) manda a fala reconhecida direto para a tradução.
-- A leitura em voz alta (TTS) lê o texto digitado no idioma de origem e a tradução no idioma de destino. Toque no botão de alto-falante para ouvir e de novo para parar. Trocar para o outro alto-falante substitui a reprodução; mudar o texto ou o par de idiomas, ou sair do app, interrompe a leitura.
-- O modo Diálogo é uma tela separada com um botão grande para cada idioma: toque em um, fale, e a tradução aparece e é lida em voz alta automaticamente. O botão de diálogo da tela principal pode ser ocultado em Configurações.
-- O histórico guarda as últimas 30 traduções bem-sucedidas no relógio. Toque em uma entrada para restaurar o par de idiomas, o texto e o resultado. A estrela salva a entrada em Traduções favoritas, e todo o histórico é apagado com um botão.
-- A visualização em tela cheia mostra a tradução grande e centralizada para você mostrar a alguém.
-- Os modelos de tradução são baixados automaticamente no primeiro uso (~30 MB por idioma, em qualquer rede) ou com antecedência em Configurações. Lá você pode excluir um modelo ou todos de uma vez, com confirmação. O inglês é integrado ao ML Kit. A leitura usa o sintetizador de voz do sistema e não armazena modelos no app.
-- Bloco do Wear OS com dois atalhos: Traduzir (tela principal) e Diálogo.
-- Retorno tátil nas ações principais (traduzir, trocar, selecionar, favoritos, leitura, erros), com chave liga/desliga e três níveis de intensidade em Configurações.
-- 14 idiomas de interface: inglês, russo, espanhol, alemão, francês, italiano, português, chinês simplificado, japonês, coreano, turco, ucraniano, polonês e indonésio. Por padrão o app segue o idioma do relógio; você também pode escolher qualquer um em Configurações, e a mudança vale na hora.
-- Configurações, pares de idiomas, idiomas recentes e favoritos e o histórico ficam salvos no relógio.
+O Google ML Kit Translate traduz 59 idiomas no dispositivo e não precisa de serviço na nuvem. Qualquer par de idiomas funciona. As seções Favoritos e Recentes ficam no topo da lista, o botão ⇄ troca os idiomas e o idioma de origem pode ser definido como Detectar idioma, que usa o ML Kit Language Identification no dispositivo.
+
+Você pode digitar o texto no teclado do relógio (há um botão para limpar) ou ditar pelo reconhecimento de fala do sistema. Com Traduzir automaticamente ligado, a fala reconhecida vai direto para a tradução. A leitura em voz alta (TTS) lê o texto digitado no idioma de origem e a tradução no idioma de destino. Toque no botão de alto-falante para ouvir e de novo para parar. Trocar para o outro alto-falante substitui a reprodução; mudar o texto ou o par de idiomas, ou sair do app, interrompe a leitura.
+
+O modo Diálogo é uma tela separada com um botão grande para cada idioma. Toque em um idioma, fale e a tradução aparece e é lida em voz alta automaticamente. O botão de diálogo da tela principal pode ser ocultado em Configurações.
+
+O histórico guarda as últimas 30 traduções bem-sucedidas no relógio. Toque em uma entrada para restaurar o par de idiomas, o texto e o resultado. A estrela salva a entrada em Traduções favoritas, que têm uma tela própria, e um botão apaga todo o histórico. Qualquer tradução também pode ser aberta em tela cheia, grande e centralizada, para mostrar a alguém.
+
+Os modelos de tradução são baixados automaticamente no primeiro uso (~30 MB por idioma, em qualquer rede) ou com antecedência em Configurações. Na mesma tela você pode excluir um modelo ou todos os modelos baixados, com confirmação. O inglês é integrado ao ML Kit. A leitura usa o sintetizador de voz do sistema do relógio e não armazena modelos no app.
+
+O bloco do Wear OS oferece dois atalhos: Traduzir abre a tela principal e Diálogo vai direto para o modo Diálogo. As ações principais (traduzir, trocar, selecionar, favoritos, leitura e erros) dão uma vibração curta, que pode ser desligada ou ajustada em uma de três intensidades em Configurações. A interface está disponível em 14 idiomas: inglês, russo, espanhol, alemão, francês, italiano, português, chinês simplificado, japonês, coreano, turco, ucraniano, polonês e indonésio. Por padrão ela segue o idioma do relógio, e uma escolha manual vale na hora. Configurações, idiomas escolhidos, idiomas recentes e favoritos e histórico ficam salvos no relógio.
 
 ## Primeiros passos
 
@@ -58,21 +57,9 @@ Os modelos podem ser baixados na primeira tradução ou com antecedência em Con
 
 ## Privacidade
 
-- A tradução acontece no relógio. Seu texto não é enviado a nenhum servidor.
-- Sem contas, sem anúncios, sem análises e sem relatórios de falhas.
-- A internet é usada só para baixar os modelos de idioma do ML Kit.
-- A leitura é feita pelo sintetizador de voz do sistema do relógio; o app não envia o texto a lugar nenhum para isso.
-- A entrada de voz e a leitura dependem dos serviços de voz do sistema do relógio; funcionar online ou offline depende do relógio e dos apps do sistema.
+A tradução acontece no relógio e seu texto não é enviado a nenhum servidor. Não há contas, anúncios, análises nem relatórios de falhas. A internet é usada só para baixar os modelos de idioma do ML Kit.
 
-## Perguntas frequentes
-
-**Funciona sem celular?** Sim. O Wear Translator é um app independente para o relógio e não precisa de app complementar.
-
-**Funciona sem internet?** Sim, depois que os modelos necessários estão baixados. Entrada de voz e leitura são serviços do sistema e podem precisar de conexão, dependendo do relógio.
-
-**Por que a entrada de voz ou a leitura não está disponível?** As duas usam os serviços do sistema do relógio. Se o relógio não tiver reconhecimento de fala ou sintetizador para aquele idioma, o app mostra um erro claro. O botão do microfone pode ser ocultado em Configurações.
-
-**Minhas traduções são enviadas para algum lugar?** Não. A tradução roda no relógio pelo ML Kit, e o histórico e os favoritos ficam no armazenamento local.
+A leitura é feita pelo sintetizador de voz do sistema do relógio; o app não envia o texto a lugar nenhum para isso. A entrada de voz e a leitura dependem dos serviços de voz do sistema do relógio, então podem precisar de conexão, e funcionar online ou offline depende do relógio e dos apps do sistema. Se o relógio não tiver reconhecimento de fala ou sintetizador para um idioma, o app mostra um erro claro. O botão do microfone pode ser ocultado em Configurações.
 
 ## Instalação
 
@@ -118,21 +105,11 @@ Linux/macOS:
 
 O APK debug é gerado em `app/build/outputs/apk/debug/app-debug.apk`. Ele serve só para desenvolvimento: o Compose em debug fica bem mais lento no relógio, então para uso real e testes de desempenho use uma build release (`./gradlew assembleRelease`, assinada com sua chave de release ou um keystore local temporário).
 
-Mais documentos para desenvolvedores:
-- [AGENTS.md](AGENTS.md): especificação do projeto, arquitetura, regras e lista de verificação (em russo).
-- [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md): como conectar um relógio Wear OS por Wi-Fi (em russo).
-- [docs/RELEASING.md](docs/RELEASING.md): segredos de assinatura e publicação de uma versão (em russo).
+Mais documentos para desenvolvedores: [AGENTS.md](AGENTS.md) traz a especificação do projeto, a arquitetura, as regras e a lista de verificação (em russo); [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md) mostra como conectar um relógio Wear OS por Wi-Fi (em russo); e [docs/RELEASING.md](docs/RELEASING.md) explica os segredos de assinatura e a publicação de uma versão (em russo).
 
 ## Tecnologias
 
-- Kotlin + Jetpack Compose for Wear OS Material 3
-- Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`)
-- Blocos do Wear OS + ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`)
-- Google ML Kit Translate (modelos no dispositivo) e ML Kit Language Identification (no dispositivo)
-- DataStore Preferences para idiomas selecionados, configurações, idiomas recentes e favoritos e histórico com favoritos
-- `RecognizerIntent` do sistema para fala em texto
-- `TextToSpeech` do Android para leitura em voz alta (sem serviço na nuvem e sem permissões extras)
-- `VibratorManager`/`Vibrator` do Android para retorno tátil (com controle de amplitude, se houver)
+O app é escrito em Kotlin com Jetpack Compose for Wear OS Material 3. A navegação usa Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`) e o bloco usa Wear OS Tiles com ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`). Tradução e identificação de idioma rodam no dispositivo com Google ML Kit Translate e ML Kit Language Identification. Idiomas selecionados, configurações, idiomas recentes e favoritos e histórico com favoritos ficam no DataStore Preferences. O reconhecimento de fala usa o `RecognizerIntent` do sistema, a leitura usa o `TextToSpeech` do Android (sem serviço na nuvem e sem permissões extras) e a vibração usa `VibratorManager`/`Vibrator` com controle de amplitude quando disponível.
 
 ## Design
 
@@ -142,4 +119,4 @@ Títulos, botões e rótulos usam a fonte oficial **OpenMono** (OpenMono 1.001, 
 
 ## Licença
 
-MIT — veja [LICENSE](LICENSE).
+MIT. Veja [LICENSE](LICENSE).
