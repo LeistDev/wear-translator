@@ -2,7 +2,7 @@
 
 [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Português](README.pt.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Türkçe](README.tr.md) | [Українська](README.uk.md) | **Polski** | [Bahasa Indonesia](README.id.md)
 
-Wear Translator to darmowy tłumacz open source na smartwatche z Wear OS (wymaga Wear OS 3 lub nowszego). Działa w całości na zegarku: bez aplikacji w telefonie, bez konta, bez reklam i analityki. Wybierz parę języków, wpisz tekst z klawiatury zegarka albo podyktuj go głosem, dotknij **Przetłumacz** i posłuchaj tekstu lub tłumaczenia przez wbudowaną syntezę mowy zegarka.
+Wear Translator to darmowy tłumacz open source na smartwatche z Wear OS (wymaga Wear OS 3 lub nowszego). Działa sam na zegarku: bez aplikacji w telefonie, bez konta, bez reklam i analityki. Wybierz parę języków, wpisz tekst z klawiatury zegarka albo podyktuj go głosem, dotknij **Przetłumacz** i posłuchaj tekstu lub tłumaczenia przez wbudowaną syntezę mowy zegarka.
 
 Tłumaczenie wykonuje Google ML Kit bezpośrednio na zegarku. Po pobraniu modeli językowych aplikacja działa też offline.
 
@@ -14,18 +14,17 @@ Tłumaczenie wykonuje Google ML Kit bezpośrednio na zegarku. Po pobraniu modeli
 
 ## Funkcje
 
-- Tłumaczenie na urządzeniu z Google ML Kit Translate: 59 języków, bez usług w chmurze.
-- Dowolna para języków. Na górze listy języków są sekcje Ulubione i Ostatnie, przycisk ⇄ zamienia języki miejscami, a jako język źródłowy można wybrać Wykryj język (ML Kit Language Identification na urządzeniu).
-- Wprowadzanie tekstu z klawiatury zegarka z przyciskiem szybkiego czyszczenia oraz wprowadzanie głosowe przez systemowe rozpoznawanie mowy. Opcjonalne ustawienie Tłumacz od razu wysyła rozpoznaną mowę prosto do tłumaczenia.
-- Czytanie na głos (TTS) odczytuje wpisany tekst w języku źródłowym, a tłumaczenie w języku docelowym. Dotknij przycisku głośnika, aby odsłuchać, i dotknij ponownie, aby zatrzymać. Przełączenie na drugi głośnik zastępuje odtwarzanie; zmiana tekstu lub pary języków albo wyjście z aplikacji je zatrzymuje.
-- Tryb dialogu to osobny ekran z dużym przyciskiem dla każdego języka: dotknij języka, mów, a tłumaczenie pojawi się i zostanie automatycznie odczytane. Przycisk dialogu na ekranie głównym można ukryć w ustawieniach.
-- Historia zapisuje na zegarku ostatnie 30 udanych tłumaczeń. Dotknij wpisu, aby przywrócić parę języków, tekst i wynik. Gwiazdka zapisuje wpis w Ulubionych tłumaczeniach, a całą historię czyści się jednym przyciskiem.
-- Widok pełnoekranowy pokazuje tłumaczenie duże i wyśrodkowane, żeby można je było komuś pokazać.
-- Modele tłumaczenia pobierają się automatycznie przy pierwszym użyciu (~30 MB na język, dowolna sieć) albo wcześniej z ustawień. Tam można usunąć jeden model lub wszystkie naraz, z potwierdzeniem. Angielski jest wbudowany w ML Kit. Czytanie korzysta z systemowego syntezatora mowy zegarka i nie zapisuje modeli w aplikacji.
-- Kafelek Wear OS z dwoma skrótami: Przetłumacz (ekran główny) i Dialog.
-- Wibracje przy głównych działaniach (tłumaczenie, zamiana, wybór, ulubione, czytanie, błędy), z przełącznikiem i trzema poziomami siły w ustawieniach.
-- 14 języków interfejsu: angielski, rosyjski, hiszpański, niemiecki, francuski, włoski, portugalski, chiński uproszczony, japoński, koreański, turecki, ukraiński, polski i indonezyjski. Domyślnie aplikacja idzie za językiem zegarka; można też wybrać dowolny w ustawieniach, a zmiana działa od razu.
-- Ustawienia, pary języków, ostatnie i ulubione języki oraz historia są zapisywane lokalnie na zegarku.
+Google ML Kit Translate tłumaczy 59 języków na urządzeniu i nie potrzebuje usługi w chmurze. Każda para języków jest możliwa. Na górze listy języków są sekcje Ulubione i Ostatnie, przycisk ⇄ zamienia języki miejscami, a jako język źródłowy można wybrać Wykryj język, który korzysta z ML Kit Language Identification na urządzeniu.
+
+Tekst wpiszesz z klawiatury zegarka (jest przycisk szybkiego czyszczenia) albo podyktujesz przez systemowe rozpoznawanie mowy. Przy włączonym Tłumacz od razu rozpoznana mowa trafia prosto do tłumaczenia. Czytanie na głos (TTS) odczytuje wpisany tekst w języku źródłowym, a tłumaczenie w języku docelowym. Dotknij przycisku głośnika, aby odsłuchać, i dotknij ponownie, aby zatrzymać. Przełączenie na drugi głośnik zastępuje odtwarzanie; zmiana tekstu lub pary języków albo wyjście z aplikacji je zatrzymuje.
+
+Tryb dialogu to osobny ekran z dużym przyciskiem dla każdego języka. Dotknij języka, mów, a tłumaczenie pojawi się i zostanie automatycznie odczytane. Przycisk Dialog na ekranie głównym można ukryć w ustawieniach.
+
+Historia zapisuje na zegarku ostatnie 30 udanych tłumaczeń. Dotknij wpisu, aby przywrócić parę języków, tekst i wynik. Gwiazdka zapisuje wpis w Ulubionych tłumaczeniach, które mają własny ekran, a całą historię czyści się jednym przyciskiem. Każde tłumaczenie można też otworzyć na pełnym ekranie, duże i wyśrodkowane, żeby pokazać je komuś.
+
+Modele tłumaczenia pobierają się automatycznie przy pierwszym użyciu (~30 MB na język, dowolna sieć) albo wcześniej z ustawień. Na tym samym ekranie można usunąć jeden model lub wszystkie pobrane modele, z potwierdzeniem. Angielski jest wbudowany w ML Kit. Czytanie korzysta z systemowego syntezatora mowy zegarka i nie zapisuje modeli w aplikacji.
+
+Kafelek Wear OS daje dwa skróty: Przetłumacz otwiera ekran główny, a Dialog prowadzi prosto do trybu dialogu. Główne działania (tłumaczenie, zamiana, wybór, ulubione, czytanie i błędy) dają krótką wibrację, którą można wyłączyć albo ustawić na jeden z trzech poziomów siły w ustawieniach. Interfejs jest dostępny w 14 językach: angielskim, rosyjskim, hiszpańskim, niemieckim, francuskim, włoskim, portugalskim, chińskim uproszczonym, japońskim, koreańskim, tureckim, ukraińskim, polskim i indonezyjskim. Domyślnie idzie za językiem zegarka, a ręczny wybór działa od razu. Ustawienia, wybrane języki, ostatnie i ulubione języki oraz historia są zapisywane lokalnie na zegarku.
 
 ## Szybki start
 
@@ -58,21 +57,9 @@ Modele można pobrać przy pierwszym tłumaczeniu lub wcześniej w Ustawienia �
 
 ## Prywatność
 
-- Tłumaczenie odbywa się na zegarku. Twój tekst nie jest wysyłany na żaden serwer.
-- Bez kont, reklam, analityki i raportów o awariach.
-- Internet służy tylko do pobierania modeli językowych ML Kit.
-- Czytanie wykonuje systemowy syntezator mowy zegarka; aplikacja nie wysyła tekstu w tym celu nigdzie indziej.
-- Wprowadzanie głosowe i czytanie korzystają z systemowych usług mowy zegarka; ich działanie online lub offline zależy od zegarka i jego aplikacji systemowych.
+Tłumaczenie odbywa się na zegarku, a twój tekst nie jest wysyłany na żaden serwer. Nie ma kont, reklam, analityki ani raportów o awariach. Internet służy tylko do pobierania modeli językowych ML Kit.
 
-## Najczęstsze pytania
-
-**Czy działa bez telefonu?** Tak. Wear Translator to samodzielna aplikacja na zegarek i nie potrzebuje aplikacji towarzyszącej.
-
-**Czy działa offline?** Tak, po pobraniu potrzebnych modeli językowych. Wprowadzanie głosowe i czytanie to usługi systemowe i mogą potrzebować połączenia, zależnie od zegarka.
-
-**Dlaczego wprowadzanie głosowe lub czytanie są niedostępne?** Oba korzystają z usług systemowych zegarka. Jeśli zegarek nie ma rozpoznawania mowy ani syntezatora dla danego języka, aplikacja pokaże czytelny błąd. Przycisk mikrofonu można ukryć w ustawieniach.
-
-**Czy moje tłumaczenia są gdzieś wysyłane?** Nie. Tłumaczenie dzieje się na zegarku przez ML Kit, a historia i ulubione zostają w pamięci lokalnej.
+Czytanie wykonuje systemowy syntezator mowy zegarka; aplikacja nie wysyła tekstu w tym celu nigdzie indziej. Wprowadzanie głosowe i czytanie korzystają z systemowych usług mowy zegarka, więc mogą potrzebować połączenia, a ich działanie online lub offline zależy od zegarka i jego aplikacji systemowych. Jeśli zegarek nie ma rozpoznawania mowy ani syntezatora dla danego języka, aplikacja pokaże czytelny błąd. Przycisk mikrofonu można ukryć w ustawieniach.
 
 ## Instalacja
 
@@ -118,21 +105,11 @@ Linux/macOS:
 
 APK debug trafia do `app/build/outputs/apk/debug/app-debug.apk`. Służy tylko do developmentu: Compose w wersji debug jest na zegarku wyraźnie wolniejsze, więc do codziennego użytku i testów wydajności użyj wersji release (`./gradlew assembleRelease`, podpisanej swoim kluczem release albo tymczasowym lokalnym keystore).
 
-Więcej dokumentów dla programistów:
-- [AGENTS.md](AGENTS.md): specyfikacja projektu, architektura, zasady i lista kontrolna testów (po rosyjsku).
-- [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md): łączenie zegarka Wear OS przez Wi-Fi (po rosyjsku).
-- [docs/RELEASING.md](docs/RELEASING.md): sekrety podpisywania i publikacja wersji (po rosyjsku).
+Więcej dokumentów dla programistów: [AGENTS.md](AGENTS.md) opisuje specyfikację projektu, architekturę, zasady i listę kontrolną testów (po rosyjsku); [docs/CONNECT_WATCH.md](docs/CONNECT_WATCH.md) pokazuje, jak połączyć zegarek Wear OS przez Wi-Fi (po rosyjsku); [docs/RELEASING.md](docs/RELEASING.md) omawia sekrety podpisywania i publikację wersji (po rosyjsku).
 
 ## Technologie
 
-- Kotlin + Jetpack Compose for Wear OS Material 3
-- Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`)
-- Kafelki Wear OS + ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`)
-- Google ML Kit Translate (modele na urządzeniu) i ML Kit Language Identification (na urządzeniu)
-- DataStore Preferences na wybrane języki, ustawienia, ostatnie i ulubione języki oraz historię tłumaczeń z ulubionymi
-- Systemowy `RecognizerIntent` do zamiany mowy na tekst
-- Systemowy Android `TextToSpeech` do czytania na głos (bez usług w chmurze i dodatkowych uprawnień)
-- Android `VibratorManager`/`Vibrator` do wibracji (z kontrolą amplitudy, jeśli jest dostępna)
+Aplikacja jest napisana w Kotlinie z Jetpack Compose for Wear OS Material 3. Nawigacja korzysta z Wear Navigation 3 (`androidx.wear.compose:compose-navigation3`), a kafelek z Wear OS Tiles i ProtoLayout (`androidx.wear.tiles:tiles`, `androidx.wear.protolayout:protolayout`). Tłumaczenie i wykrywanie języka działają na urządzeniu dzięki Google ML Kit Translate i ML Kit Language Identification. Wybrane języki, ustawienia, ostatnie i ulubione języki oraz historia z ulubionymi mieszkają w DataStore Preferences. Rozpoznawanie mowy idzie przez systemowy `RecognizerIntent`, czytanie przez Android `TextToSpeech` (bez usług w chmurze i dodatkowych uprawnień), a wibracje przez `VibratorManager`/`Vibrator` z kontrolą amplitudy, jeśli jest dostępna.
 
 ## Wygląd
 
@@ -142,4 +119,4 @@ Nagłówki, przyciski i etykiety są złożone oficjalną czcionką **OpenMono**
 
 ## Licencja
 
-MIT — zobacz [LICENSE](LICENSE).
+MIT. Zobacz [LICENSE](LICENSE).
